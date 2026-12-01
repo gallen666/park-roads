@@ -14,9 +14,16 @@ test('首页与经营系统导航可直接打开律序独立模块', () => {
   }
 });
 
-test('律序公开模块提供成员登录和官网返回入口', () => {
+test('首页首屏有可独立打开的律序快捷入口', () => {
+  const page = read('index.html');
+  const actions = page.match(/<div class="cta-row">([\s\S]*?)<\/div>/)?.[1] ?? '';
+  assert.match(actions, /<a\b[^>]*href="\/legalflow\/"[^>]*>[^<]*律序[^<]*<\/a>/);
+});
+
+test('律序公开模块提供成员登录、律所邀请激活和官网返回入口', () => {
   const page = read('legalflow/index.html');
   assert.match(page, /href="https:\/\/lvxu-legalflow\.yiledai\.chatgpt\.site\/join"/);
+  assert.match(page, /href="https:\/\/lvxu-legalflow\.yiledai\.chatgpt\.site\/join\?mode=activate"/);
   assert.match(page, /href="\/"/);
 });
 
