@@ -3,116 +3,125 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#07111f">
+  <meta name="theme-color" content="#0a1019">
   <meta name="description" content="OpenFlowOne 律序 LegalFlow 法律协作模块。免费注册进入私有工作台，使用 openflowone系统合同审查，复核意见并导出 Word 报告。">
   <title>律序 LegalFlow · 合同审查工作台 | OpenFlowOne</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <a class="skip" href="#main">跳到主要内容</a>
-  <header>
-    <div class="shell topbar">
-      <a class="brand" href="/" aria-label="返回 OpenFlowOne 首页">
-        <span aria-hidden="true" class="brand-mark">O</span>
-        <span>OpenFlowOne<small>律序 LegalFlow</small></span>
-      </a>
-      <nav aria-label="页面导航">
-        <a href="/">返回主站</a>
-        <a href="/privacy/">隐私说明</a>
-      </nav>
-    </div>
+  <header class="topbar">
+    <a class="logo" href="/" aria-label="返回 OpenFlowOne 主站 Park-ROADS 首页">
+      <span aria-hidden="true">🛠</span><span>Park-<span class="accent">ROADS</span></span>
+    </a>
+    <nav aria-label="主导航">
+      <a class="navlink" href="/">首页</a>
+      <a class="navlink" href="/management-os/">十大经营系统</a>
+      <a class="navlink" href="/government-parks/">政府与园区</a>
+      <a class="navlink" href="/growth-os/">Growth OS</a>
+      <a class="navlink active" href="/legalflow/" aria-current="page">律序合同审查</a>
+    </nav>
+    <a class="btn member-link" href="https://lvxu-legalflow.yiledai.chatgpt.site/join">成员登录</a>
   </header>
   <main id="main">
-    <section class="shell hero" aria-labelledby="title">
-      <div class="hero-copy">
-        <p class="product-name"><span aria-hidden="true"></span>LEGALFLOW</p>
-        <h1 id="title">律序<span>合同审查工作台</span></h1>
-        <p class="lead">使用 openflowone系统合同审查，从客户立场出发核对合同原文与审查意见，由律师决定修改建议，导出可复核的 Word 报告。</p>
-        <div class="actions">
-          <a class="button primary" href="https://lvxu-legalflow.yiledai.chatgpt.site/join?mode=register">免费注册试用</a>
-          <a class="button secondary" href="https://lvxu-legalflow.yiledai.chatgpt.site/join">登录工作台</a>
-        </div>
-        <p class="access-note"><span class="lock" aria-hidden="true"></span>个人免费试用 · 10 次审查 · 30 天　<a href="https://lvxu-legalflow.yiledai.chatgpt.site/join?mode=activate">激活律所邀请</a></p>
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow" lang="en">OpenFlowOne · LegalFlow</p>
+      <h1 id="title" class="headline">律序<span class="glow">合同审查工作台</span></h1>
+      <p class="lead">从委托方立场审查合同，逐条核对原文、风险与修改建议。<br>使用 openflowone系统合同审查生成初稿，复核后导出 Word 报告。</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://lvxu-legalflow.yiledai.chatgpt.site/join?mode=register">免费注册试用</a>
+        <a class="btn" href="https://lvxu-legalflow.yiledai.chatgpt.site/join">登录工作台</a>
+        <a class="btn" href="https://lvxu-legalflow.yiledai.chatgpt.site/join?mode=activate">激活律所邀请</a>
       </div>
-      <article class="case-file" id="sample" aria-labelledby="sample-title">
+      <dl class="hero-stats" aria-label="个人免费试用额度">
+        <div><dt>免费审查次数</dt><dd>10 <span>次</span></dd></div>
+        <div><dt>试用有效期</dt><dd>30 <span>天</span></dd></div>
+      </dl>
+    </section>
+    <div class="container">
+      <section class="case-file" id="sample" aria-labelledby="sample-title">
         <div class="file-heading">
-          <div class="file-icon" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div><p class="file-type">虚构合同示例</p><h2 id="sample-title">软件服务合同</h2></div>
+          <div>
+            <p class="file-type">虚构合同示例</p>
+            <h2 id="sample-title">软件服务合同</h2>
+          </div>
+          <p class="stance">审查立场 <strong>乙方 · 服务提供方</strong></p>
         </div>
         <fieldset class="sample-control">
           <legend class="sr-only">选择要查看的合同条款</legend>
-          <input class="sr-only clause-choice" type="radio" id="payment" name="clause" checked aria-controls="payment-detail">
-          <input class="sr-only clause-choice" type="radio" id="delivery" name="clause" aria-controls="delivery-detail">
-          <input class="sr-only clause-choice" type="radio" id="ip" name="clause" aria-controls="ip-detail">
+          <input class="sr-only" type="radio" id="payment" name="clause" checked aria-controls="payment-detail">
+          <input class="sr-only" type="radio" id="delivery" name="clause" aria-controls="delivery-detail">
+          <input class="sr-only" type="radio" id="ip" name="clause" aria-controls="ip-detail">
           <div class="clause-tabs">
             <label for="payment">付款条件</label>
             <label for="delivery">交付验收</label>
             <label for="ip">知识产权</label>
           </div>
           <div class="panels">
-            <section id="payment-detail" aria-label="付款条件示例">
-              <p class="reference">第 4.2 条 · 合同原文</p>
-              <blockquote>“服务费于项目结束后，<mark>视甲方资金安排</mark>支付。”</blockquote>
-              <dl>
-                <dt>审查立场</dt><dd>乙方 · 服务提供方</dd>
-                <dt>关注问题</dt><dd>付款日期由甲方单方决定，乙方难以确定何时可以催款。</dd>
-                <dt>修改建议</dt><dd>将付款期限写为验收完成且甲方收到合规发票后 15 个工作日内，并明确逾期处理方式。</dd>
-              </dl>
-            </section>
-            <section id="delivery-detail" aria-label="交付验收示例">
-              <p class="reference">第 5.1 条 · 合同原文</p>
-              <blockquote>“交付成果应达到<mark>甲方满意</mark>的标准。”</blockquote>
-              <dl>
-                <dt>审查立场</dt><dd>乙方 · 服务提供方</dd>
-                <dt>关注问题</dt><dd>条文依赖主观判断，双方难以据此确认交付是否合格。</dd>
-                <dt>修改建议</dt><dd>以附件列明功能、测试方法和通过条件，约定甲方反馈期限及乙方修正后的复验流程。</dd>
-              </dl>
-            </section>
-            <section id="ip-detail" aria-label="知识产权示例">
-              <p class="reference">第 7.3 条 · 合同原文</p>
-              <blockquote>“项目涉及的<mark>全部技术及工具</mark>均归甲方所有。”</blockquote>
-              <dl>
-                <dt>审查立场</dt><dd>乙方 · 服务提供方</dd>
-                <dt>关注问题</dt><dd>权属范围可能涵盖乙方已有工具，影响其在其他项目中继续使用。</dd>
-                <dt>修改建议</dt><dd>区分项目定制成果、乙方既有工具和第三方组件，分别约定归属与许可范围。</dd>
-              </dl>
-            </section>
+              <section id="payment-detail" aria-label="付款条件示例">
+                <div class="source-pane">
+                  <h3>第 4.2 条 · 合同原文</h3>
+                  <blockquote>“服务费于项目结束后，<mark>视甲方资金安排</mark>支付。”</blockquote>
+                </div>
+                <div class="review-pane">
+                  <h3>条款审查意见</h3>
+                  <dl>
+                    <dt>关注问题</dt><dd>付款日期由甲方单方决定，乙方难以确定何时可以催款。</dd>
+                    <dt>修改建议</dt><dd>将付款期限写为验收完成且甲方收到合规发票后 15 个工作日内，并明确逾期处理方式。</dd>
+                  </dl>
+                </div>
+              </section>
+              <section id="delivery-detail" aria-label="交付验收示例">
+                <div class="source-pane">
+                  <h3>第 5.1 条 · 合同原文</h3>
+                  <blockquote>“交付成果应达到<mark>甲方满意</mark>的标准。”</blockquote>
+                </div>
+                <div class="review-pane">
+                  <h3>条款审查意见</h3>
+                  <dl>
+                    <dt>关注问题</dt><dd>条文依赖主观判断，双方难以据此确认交付是否合格。</dd>
+                    <dt>修改建议</dt><dd>以附件列明功能、测试方法和通过条件，约定甲方反馈期限及乙方修正后的复验流程。</dd>
+                  </dl>
+                </div>
+              </section>
+              <section id="ip-detail" aria-label="知识产权示例">
+                <div class="source-pane">
+                  <h3>第 7.3 条 · 合同原文</h3>
+                  <blockquote>“项目涉及的<mark>全部技术及工具</mark>均归甲方所有。”</blockquote>
+                </div>
+                <div class="review-pane">
+                  <h3>条款审查意见</h3>
+                  <dl>
+                    <dt>关注问题</dt><dd>权属范围可能涵盖乙方已有工具，影响其在其他项目中继续使用。</dd>
+                    <dt>修改建议</dt><dd>区分项目定制成果、乙方既有工具和第三方组件，分别约定归属与许可范围。</dd>
+                  </dl>
+                </div>
+              </section>
           </div>
         </fieldset>
-        <p class="sample-note">以上条款和意见为预设示例。</p>
-      </article>
-    </section>
-
-    <section class="workflow" id="workflow" aria-labelledby="workflow-title">
-      <div class="shell">
+      </section>
+      <section class="workflow" id="workflow" aria-labelledby="workflow-title">
         <h2 id="workflow-title">从上传合同到导出报告</h2>
         <ol class="steps">
-          <li>
-            <h3>建立项目</h3>
-            <p>填写客户、代理立场和审查要求，确定本次审查关注的问题。</p>
-          </li>
-          <li>
-            <h3>导入材料</h3>
-            <p>上传 Word、文本型 PDF 或纯文本材料，核对提取的正文和版本。</p>
-          </li>
-          <li>
-            <h3>核对意见</h3>
-            <p>发起 openflowone系统合同审查，回看条款引文，记录采纳理由或待确认事项。</p>
-          </li>
-          <li>
-            <h3>导出报告</h3>
-            <p>下载带复核状态的 Word 审查报告，在正式交付前完成律师复核。</p>
-          </li>
+          <li><h3>建立项目</h3><p>填写客户、代理立场和审查要求，确定本次要解决的问题。</p></li>
+          <li><h3>导入合同</h3><p>上传 Word、文本型 PDF 或纯文本材料，核对提取的正文与版本。</p></li>
+          <li><h3>逐条复核</h3><p>对照原文查看审查意见，记录采纳理由和待确认事项。</p></li>
+          <li><h3>导出报告</h3><p>下载包含复核状态的 Word 报告，由律师确认后交付。</p></li>
         </ol>
-      </div>
-    </section>
-    <section class="shell private-access" aria-labelledby="private-title">
-      <div><h2 id="private-title">个人免费试用</h2>
-        <p>注册后即可进入私有工作台，上传合同、复核意见并导出 Word 报告。每个个人账号可免费试用一次，含 10 次 openflowone系统合同审查，自首次启用起 30 天内有效。</p>
-      </div>
-      <a class="button secondary" href="https://lvxu-legalflow.yiledai.chatgpt.site/join?mode=register">免费注册试用</a>
-    </section>
+      </section>
+      <section class="access" aria-labelledby="access-title">
+        <div>
+          <h2 id="access-title">个人免费试用</h2>
+          <p>每个个人账号可免费试用一次，含 10 次 openflowone系统合同审查，自首次启用起 30 天内有效。</p>
+        </div>
+        <a class="btn" href="https://lvxu-legalflow.yiledai.chatgpt.site/join?mode=register">免费注册试用</a>
+      </section>
+    </div>
   </main>
-  <footer><div class="shell"><span>OpenFlowOne · 律序 LegalFlow</span><a href="https://lvxu-legalflow.yiledai.chatgpt.site/privacy">律序数据与隐私</a></div></footer>
+  <footer>
+    <span>OpenFlowOne · 律序 LegalFlow</span>
+    <a href="/">返回主站</a>
+    <a href="https://lvxu-legalflow.yiledai.chatgpt.site/privacy">律序数据与隐私</a>
+  </footer>
 </body>
 </html>
