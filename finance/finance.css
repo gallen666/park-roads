@@ -1,5 +1,8 @@
 .hero { padding-bottom: 34px; }
 .headline { margin-top: 0; }
+.research-entry { margin-bottom: 22px; }
+.research-entry p { font-size: 1rem; }
+.research-entry .btn { flex-shrink: 0; min-height: 44px; font-size: .9rem; }
 #example { scroll-margin-top: 72px; }
 #voucher:checked ~ .clause-tabs [for="voucher"],
 #account:checked ~ .clause-tabs [for="account"] { color: #0b1220; background: var(--accent); border-color: var(--accent); font-weight: 700; }
