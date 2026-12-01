@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1019">
+  <meta name="description" content="导入凭证明细，核对每张凭证的借贷差额，并与当期科目发生额表逐项勾稽。逐条复核异常，导出 Word 财务审查报告。">
+  <title>财务管理审查 | OpenFlowOne</title>
+  <link rel="stylesheet" href="/legalflow/style.css">
+  <link rel="stylesheet" href="./finance.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="topbar">
+    <a class="logo" href="/" aria-label="返回 OpenFlowOne 主站 Park-ROADS 首页"><span aria-hidden="true">🛠</span><span>Park-<span class="accent">ROADS</span></span></a>
+    <nav aria-label="主导航">
+      <a class="navlink" href="/">首页</a>
+      <a class="navlink" href="/management-os/">十大经营系统</a>
+      <a class="navlink" href="/legalflow/">律序合同审查</a>
+      <a class="navlink active" href="/finance/" aria-current="page">财务管理审查</a>
+    </nav>
+    <a class="btn member-link" href="https://finance.openflowone.hk/finance-login">账号登录</a>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <h1 id="title" class="headline">财务管理<span class="glow">审查工作台</span></h1>
+      <p class="lead">导入凭证明细，核对借贷平衡与科目发生额。<br>从差额回查原表行号，逐项记录复核意见，再导出 Word 报告。</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://finance.openflowone.hk/finance-login?mode=register">免费注册</a>
+        <a class="btn" href="https://finance.openflowone.hk/finance">进入工作台</a>
+        <a class="btn" href="#example">查看核对示例</a>
+      </div>
+    </section>
+    <div class="container">
+      <section id="example" class="case-file" aria-labelledby="example-title">
+        <div class="file-heading"><div><p class="file-type">虚构账务示例</p><h2 id="example-title">11 月设备维护费</h2></div><p class="stance">账期 <strong>2026 年 11 月</strong></p></div>
+        <fieldset class="sample-control finance-controls">
+          <legend class="sr-only">选择核对方式</legend>
+          <input class="sr-only" type="radio" name="example" id="voucher" aria-controls="voucher-result" checked>
+          <input class="sr-only" type="radio" name="example" id="account" aria-controls="account-result">
+          <div class="clause-tabs"><label for="voucher">凭证借贷平衡</label><label for="account">科目跨表核对</label></div>
+          <div class="finance-results">
+            <section id="voucher-result" aria-labelledby="voucher-title">
+              <div class="journal"><h3 id="voucher-title">凭证明细 · 记-001</h3>
+                <table><thead><tr><th scope="col">行号</th><th scope="col">科目</th><th scope="col">借方（元）</th><th scope="col">贷方（元）</th></tr></thead>
+                  <tbody><tr><td>2</td><th scope="row">管理费用</th><td>1,200.00</td><td>0.00</td></tr><tr><td>3</td><th scope="row">银行存款</th><td>0.00</td><td>1,000.00</td></tr></tbody>
+                </table>
+              </div>
+              <div class="variance"><h3>借方多于贷方</h3><p class="amount">200.00 <small>元</small></p><p>核对第 2、3 行及原始票据，查明是金额录入差异，还是漏录了一条分录。</p></div>
+            </section>
+            <section id="account-result" aria-labelledby="account-title">
+              <div class="journal"><h3 id="account-title">银行存款 · 贷方发生额</h3>
+                <table><thead><tr><th scope="col">来源</th><th scope="col">行号</th><th scope="col">金额（元）</th></tr></thead>
+                  <tbody><tr><th scope="row">凭证明细</th><td>3</td><td>1,000.00</td></tr><tr><th scope="row">科目发生额表</th><td>3</td><td>1,200.00</td></tr></tbody>
+                </table>
+              </div>
+              <div class="variance"><h3>明细低于对照表</h3><p class="amount">200.00 <small>元</small></p><p>两张表均指向银行存款。复核同一期间的凭证是否齐全，再记录差异原因。</p></div>
+            </section>
+          </div>
+        </fieldset>
+        <div class="sample-download"><span>下载示例数据</span><a download href="./sample-ledger.csv">凭证明细 CSV ↓</a><a download href="./sample-totals.csv">科目发生额 CSV ↓</a></div>
+      </section>
+      <section class="workflow" aria-labelledby="workflow-title">
+        <h2 id="workflow-title">从账表到审查报告</h2>
+        <ol class="steps">
+          <li><h3>导入账表</h3><p>按年月建立项目，上传凭证明细。另附科目发生额表可启动双表勾稽。</p></li>
+          <li><h3>定位差额</h3><p>按凭证与科目核算金额，查看相关原表行号，下载原件核对。</p></li>
+          <li><h3>记录复核</h3><p>财务人员逐条确认或排除疑点，填写处理意见。需要时可主动调用 DeepSeek 辅助解释。</p></li>
+          <li><h3>导出报告</h3><p>汇总计算差额、来源行和人工复核结果，下载 Word 报告。</p></li>
+        </ol>
+      </section>
+      <section class="import-guide" aria-labelledby="format-title">
+        <h2 id="format-title">账表格式</h2>
+        <div class="format-grid"><article><h3>凭证明细 <small>必填表</small></h3><p>表头为日期、凭证号、科目、借方、贷方、摘要。每行一条分录，同一张凭证使用相同日期和凭证号。</p></article><article><h3>科目发生额 <small>可选表</small></h3><p>表头为科目、借方、贷方。使用同一账期、同一记账币种，每个科目在表中保留一行。</p></article></div>
+        <p class="format-note">支持 UTF-8 CSV 或单工作表 XLSX。Excel 中的公式请先转换为值，金额以人民币元填列，最多两位小数。</p>
+      </section>
+    </div>
+  </main>
+  <footer><a href="/">OpenFlowOne 首页</a><a href="https://finance.openflowone.hk/finance">财务审查工作台</a></footer>
+</body>
+</html>
