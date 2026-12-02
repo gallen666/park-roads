@@ -16,7 +16,8 @@ test('finance public entry points target its branded login, registration and wor
   const page = read('finance/index.html');
   const links = [...page.matchAll(/href="(https?:\/\/[^"]+)"/g)].map(m => new URL(m[1]));
   assert.ok(links.every(link=>link.origin === 'https://finance.openflowone.hk'));
-  assert.deepEqual(new Set(links.map(link=>link.pathname+link.search)),new Set(['/finance','/finance?view=research','/finance-login','/finance-login?mode=register']));
+  assert.deepEqual(new Set(links.map(link=>link.pathname+link.search)),new Set(['/finance','/finance?view=research','/finance?view=cash','/finance-login','/finance-login?mode=register']));
+  assert.match(page, /<h2 id="cash-title">盈利质量与现金流<\/h2>[\s\S]*?href="https:\/\/finance\.openflowone\.hk\/finance\?view=cash">打开盈利质量底稿<\/a>/);
   for (const name of ['sample-ledger.csv','sample-totals.csv']) assert.ok(page.includes('download href="./'+name+'"'));
   assert.match(page,/每行一条分录/);
   assert.match(page,/主动调用 DeepSeek/);
