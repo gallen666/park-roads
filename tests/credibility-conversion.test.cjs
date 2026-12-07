@@ -17,7 +17,7 @@ test('主站移除占位身份与激进商业预测', () => {
     '5 年累计 ¥9.3 亿',
     'A 轮 ¥1 亿'
   ]) assert.ok(!home.includes(forbidden), `主站不应包含：${forbidden}`);
-  assert.ok(home.includes('OpenFlowOne · Hong Kong Bandgap Quantum Technology Limited'));
+  assert.ok(home.includes('OpenFlowOne · 太能控股有限公司'));
   assert.ok(home.includes('不公开预测营收、估值或融资金额'));
   assert.ok(home.includes('先证据，后规模'));
 });
