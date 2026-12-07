@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="按园区数字化转型标准登记七方证据、计算成熟度，并查看分阶段实施任务。">
+<title>园区标准 · OpenFlowOne</title>
+<style>:root{color-scheme:dark;--bg:#0a1725;--surface:#102338;--text:#f4f8fb;--muted:#b5c7d7;--edge:#30475a;--blue:#83d9eb;--aqua:#5ad8c0;--gold:#efd19b}
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--blue)}button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}:focus-visible{outline:3px solid var(--gold);outline-offset:4px}a,button{-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}.shell{width:min(1160px,calc(100% - 64px));margin-inline:auto}.skip{position:fixed;left:12px;top:-80px;z-index:5;background:#fff;color:#123;padding:8px}.skip:focus{top:8px}.mast{background:#081421;border-bottom:1px solid #243746}.mast-inner{display:flex;align-items:center;gap:22px;min-height:69px}.wordmark{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-size:1.25rem;font-weight:760;letter-spacing:-.04em}.brandmark{display:grid;place-items:center;width:31px;height:31px;color:#0a1c26;background:var(--aqua);border-radius:7px;font-weight:850;font-size:.88rem;letter-spacing:-.07em}.mast-trail{border-left:1px solid var(--edge);padding-left:20px;color:var(--muted);font-size:.95rem}.portal{margin-left:auto;font-size:.9rem;color:var(--muted);text-decoration:none}.switcher{background:#0b1928;border-bottom:1px solid var(--edge)}.switcher>.shell{display:flex;gap:32px}.switcher a{display:inline-block;text-decoration:none;color:var(--muted);padding:15px 0 12px;border-bottom:3px solid transparent;font-size:.94rem}.switcher a[aria-current=page]{color:var(--text);border-color:var(--aqua);font-weight:650}.page{padding:clamp(28px,4vw,52px) 0 48px}.lead-grid{display:grid;grid-template-columns:1.13fr .87fr;align-items:center;gap:clamp(28px,6vw,96px)}.lead-copy{padding:6px 0}.eyebrow{margin:0 0 14px;font-size:.84rem;font-weight:650;letter-spacing:.075em;color:var(--aqua)}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(2.45rem,5.6vw,4.9rem);line-height:1.16;letter-spacing:-.055em;font-weight:720}.dek{margin-top:18px;font-size:clamp(1.02rem,1.6vw,1.2rem);line-height:1.85;max-width:44em;color:var(--muted)}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}.button,.stage-select{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border:1px solid #4d697d;border-radius:6px;color:var(--text);background:transparent;text-decoration:none;cursor:pointer;font-weight:620;font-size:.95rem}.button:hover,.stage-select:hover{background:#1b3347}.primary,.primary:hover{background:var(--aqua);color:#082b2e;border-color:var(--aqua)}.primary:hover{background:#88ead3}.standard-source,.fine{color:var(--muted);font-size:.86rem}.panel{background:var(--surface);border:1px solid var(--edge);border-radius:12px}.weights{padding:22px 28px 18px;box-shadow:inset 0 3px 0 var(--aqua)}.weights figcaption{display:grid}.weights figcaption .eyebrow{margin:0 0 3px}.weights figcaption strong{font-size:1.45rem;letter-spacing:-.025em}.weights .fine{margin-top:15px}.weights-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px}.weight{display:grid;align-items:center;grid-template-columns:minmax(6.2em,auto) 1fr 3.5em;gap:12px;font-size:.92rem}.weight span:last-child{font-variant-numeric:tabular-nums;text-align:right;color:var(--muted)}.bar{height:6px;border-radius:4px;background:#21394c;overflow:hidden}.fill{display:block;height:100%;background:var(--aqua);border-radius:4px}.guidegrid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin-top:38px}.guide,.stage-body{padding:22px 25px}.guide h2,.stage-body h2{font-size:1.22rem}.guide p,.stage-body p{color:var(--muted);margin-top:10px}.levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:20px;gap:4px}.level{border-top:3px solid var(--blue);padding-top:7px;display:grid}.level b{font-size:.97rem}.level small{color:var(--muted);font-size:.8rem;white-space:nowrap}.guide p.example{color:#d6e8ef}.page-heading{margin-bottom:24px;max-width:820px}.page-heading h1{font-size:clamp(2.15rem,4vw,3.55rem)}.page-heading .dek{margin-top:10px}.stage-layout{display:grid;grid-template-columns:minmax(156px,240px) 1fr;gap:24px}#stage-nav{display:flex;flex-direction:column;gap:8px}.stage-select{justify-content:flex-start;width:100%;text-align:left;font-weight:500}.stage-select[aria-pressed=true]{background:#173e44;border-color:var(--aqua);color:#c7f8ed}.tasks{padding:0;list-style:none;margin:16px 0 0}.tasks li{padding:12px 0;border-top:1px solid var(--edge);display:grid;grid-template-columns:5.2em 1fr;gap:14px}.tasks strong{color:var(--aqua)}#stages>.fine{margin-top:17px}.muted{color:var(--muted)}input,textarea,select{max-width:100%;color:var(--text);background:#0a1928;border:1px solid #496071;border-radius:5px;padding:8px 10px}select{color-scheme:dark}footer{border-top:1px solid var(--edge)}.foot{display:flex;justify-content:space-between;gap:12px;padding-block:20px;color:var(--muted);font-size:.87rem}.foot a{color:var(--muted)}@media(max-width:760px){.shell{width:calc(100% - 36px)}.lead-grid,.guidegrid,.stage-layout{grid-template-columns:minmax(0,1fr)}.weights{padding:20px}.guidegrid{margin-top:20px}.mast-inner{gap:12px;min-height:58px}.mast-trail{padding-left:12px}.switcher>.shell{gap:24px}.stage-layout{gap:15px}#stage-nav{display:grid;grid-template-columns:1fr 1fr}.page{padding-top:26px}.guide,.stage-body{padding:17px}.stage-select{font-size:.91rem;padding:10px}.levels{gap:3px}.level small{font-size:.78rem}.foot{flex-wrap:wrap}}
+@media(max-width:370px){.mast-trail{display:none}.weight{gap:7px}.shell{width:calc(100% - 24px)}.actions{gap:7px}.levels{grid-template-columns:repeat(3,1fr);row-gap:9px}}
+</style><style>#assessment-app { color:inherit; min-width:0; }
+#assessment-app .ast-toolbar { display:flex; align-items:center; gap:.85rem 1.1rem; flex-wrap:wrap; margin-bottom:1.45rem; }
+#assessment-app .ast-storage { color:var(--muted,#9eb0c6); font-size:.9rem; }
+#assessment-app .ast-sheet h3,#assessment-app .ast-result h3 { margin:0 0 1rem; font-size:1.25rem; }
+#assessment-app .ast-project { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-bottom:1.25rem; }
+#assessment-app .ast-field { display:flex; flex-direction:column; gap:.35rem; min-width:0; margin:0; font-size:.9rem; }
+#assessment-app .ast-field > span { font-weight:600; }
+#assessment-app .ast-field input,#assessment-app .ast-field select { width:100%; min-width:0; box-sizing:border-box; font:inherit; line-height:1.4; min-height:42px; }
+#assessment-app .ast-select { max-width:27rem; }
+#assessment-app .ast-hint { margin:.75rem 0 1.1rem; font-size:.9rem; }
+#assessment-app .ast-record { margin:0 0 1rem; min-width:0; border:1px solid var(--line,#34506a); border-radius:.6rem; padding:.85rem .9rem 1rem; }
+#assessment-app .ast-record legend { padding:0 .35rem; margin-left:-.18rem; font-weight:650; }
+#assessment-app .ast-code { margin-right:.45rem; color:var(--blue-2,#7dd3fc); font-family:ui-monospace,monospace; font-size:.92em; }
+#assessment-app .ast-fields { display:grid; grid-template-columns:minmax(7rem,.43fr) minmax(11rem,1fr) minmax(11rem,1fr) minmax(11rem,1fr); gap:.65rem; }
+#assessment-app .ast-result { border-top:1px solid var(--line,#34506a); padding-top:1.2rem; margin-top:1.5rem; }
+#assessment-app .ast-progress { margin:.3rem 0; font-weight:650; }
+#assessment-app .ast-result > .button { margin-top:.8rem; }
+#assessment-app .ast-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; margin:1rem 0; }
+#assessment-app .ast-metrics > div { padding:.7rem .85rem; border-left:2px solid var(--blue,#38bdf8); }
+#assessment-app .ast-metrics dt { font-size:.9rem; color:var(--muted,#9eb0c6); }
+#assessment-app .ast-metrics dd { margin:.18rem 0 0; font-size:1.05rem; font-weight:650; }
+#assessment-app .ast-result summary { cursor:pointer; }
+@media(max-width:880px) { #assessment-app .ast-fields {grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media(max-width:650px) { #assessment-app .ast-project {grid-template-columns:1fr;} }
+@media(max-width:470px) { #assessment-app .ast-fields,#assessment-app .ast-metrics {grid-template-columns:1fr;} #assessment-app .ast-record {padding:.6rem .7rem .8rem;} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast"><div class="shell mast-inner"><a class="wordmark" href="https://openflowone.hk/"><span class="brandmark" aria-hidden="true">OF</span>OpenFlowOne</a><span class="mast-trail">园区标准</span><a class="portal" href="https://openflowone.hk/government-parks/">政府与园区</a></div></header>
+<nav class="switcher" aria-label="园区标准栏目"><div class="shell"><a href="#overview">标准概览</a><a href="#assessment">园区自评</a><a href="#stages">实施路径</a></div></nav>
+<main class="shell" id="main">
+<section id="overview" class="page" aria-labelledby="overview-title">
+<div class="lead-grid"><div class="lead-copy"><p class="eyebrow">T/YSZJJ 004—2026</p><h1 id="overview-title">产业园区数字化<br>转型实施指南</h1>
+<p class="dek">以七方主体的证据评估园区现状，找出协同差距，再为下一阶段安排任务。</p>
+<div class="actions"><a class="button primary" href="#assessment">开始园区自评</a><a class="button" href="#stages">查看实施路径</a></div>
+<p class="standard-source">河南省数字经济产业协会团体标准<br>发布稿封面载明 2026 年 12 月 7 日发布、实施。</p></div>
+<figure class="panel weights"><figcaption><span class="eyebrow">附录 A · 评价体系</span><strong>七方主体权重</strong></figcaption><div id="weights"></div><p class="fine">各主体按其 5 项三级指标加权评分。</p></figure></div>
+<div class="guidegrid"><section class="panel guide"><h2>如何理解自评结果</h2><p>综合指数 DTSI 衡量园区整体成效。下表按实际计算值划分自评等级。</p>
+<div id="levels" class="levels"></div></section><section class="panel guide"><h2>如何使用协同差距</h2><p>Gap 等于七方主体得分的最高值减去最低值。差距越大，越需要核查得分较低主体的证据和资源需求。</p><p class="example">例如，最高 75 分、最低 52 分，Gap 为 23 分。按附录 A.4，这时宜调整资源配置，补齐短板。</p></section></div></section>
+<section id="assessment" class="page" aria-labelledby="assessment-title" hidden>
+<header class="page-heading"><p class="eyebrow">附录 A · 评价指标与分级</p><h1 id="assessment-title">园区自评</h1><p class="dek">按评估期记录 35 项指标的得分、换算依据和证据。可先查看虚构样例，了解完整报告的样子。</p></header><div id="assessment-app"></div>
+</section>
+<section id="stages" class="page" aria-labelledby="stages-title" hidden>
+<header class="page-heading"><p class="eyebrow">附录 B · 转型内容</p><h1 id="stages-title">实施路径</h1><p class="dek">先选当前建设阶段，再从五个方面安排工作。实施阶段根据建设情况判断，与 DTSI 的五个成熟度等级分别记录。</p></header>
+<div class="stage-layout"><nav id="stage-nav" aria-label="选择建设阶段"></nav><section id="stage-body" class="panel stage-body" aria-live="polite"></section></div>
+<p class="fine">任务为 OpenFlowOne 根据附录 B 编写的实施示例。信息安全与数据保障应贯穿各阶段。</p></section>
+<noscript>请启用浏览器 JavaScript 使用标准自评、指标表和实施路径。</noscript>
+</main><footer><div class="shell foot"><span>OpenFlowOne · 园区标准</span><a href="https://openflowone.hk/rights/">内容使用与权利说明</a></div></footer>
+<script>/* T/YSZJJ 004—2026, Annex A tables A.1–A.4. Stage examples are editorial. */
+(() => {
+  'use strict';
+  const groups = [
+    { id: 'X1', name: '地方政府', weight: 0.257, indicators: [
+      { id: 'G1', name: '数字经济发展环境指数', weight: 0.444 },
+      { id: 'G2', name: '数字基础设施建设指数', weight: 0.249 },
+      { id: 'G3', name: '人才吸引和培养指数', weight: 0.152 },
+      { id: 'G4', name: '数字经济生态体系指数', weight: 0.101 },
+      { id: 'G5', name: '创新与技术企业比例', weight: 0.054 },
+    ] },
+    { id: 'X2', name: '资产持有方', weight: 0.187, indicators: [
+      { id: 'G6', name: '资产增值率', weight: 0.561 },
+      { id: 'G7', name: '品牌影响力指标', weight: 0.122 },
+      { id: 'G8', name: '投资回报率', weight: 0.117 },
+      { id: 'G9', name: '维护和运营成本比', weight: 0.108 },
+      { id: 'G10', name: '租赁率和租金水平', weight: 0.092 },
+    ] },
+    { id: 'X3', name: '园区运营方', weight: 0.143, indicators: [
+      { id: 'G11', name: '数字化服务满意度', weight: 0.420 },
+      { id: 'G12', name: '数字化运营效率提升率', weight: 0.267 },
+      { id: 'G13', name: '数字化服务创新指数', weight: 0.160 },
+      { id: 'G14', name: '合作伙伴网络密度', weight: 0.090 },
+      { id: 'G15', name: '数字化应用覆盖率', weight: 0.063 },
+    ] },
+    { id: 'X4', name: '入驻企业', weight: 0.120, indicators: [
+      { id: 'G16', name: '数字化转型程度', weight: 0.377 },
+      { id: 'G17', name: '市场竞争力指数', weight: 0.221 },
+      { id: 'G18', name: '数字化技术创新产出率', weight: 0.153 },
+      { id: 'G19', name: '客户体验满意度', weight: 0.150 },
+      { id: 'G20', name: '员工数字化技能提升率', weight: 0.099 },
+    ] },
+    { id: 'X5', name: '科研院所', weight: 0.110, indicators: [
+      { id: 'G21', name: '科研成果转化率', weight: 0.484 },
+      { id: 'G22', name: '产学研合作项目数量', weight: 0.221 },
+      { id: 'G23', name: '学术影响力指数', weight: 0.156 },
+      { id: 'G24', name: '数字化技术创新率', weight: 0.094 },
+      { id: 'G25', name: '人才培养贡献率', weight: 0.045 },
+    ] },
+    { id: 'X6', name: '入驻企业员工', weight: 0.093, indicators: [
+      { id: 'G26', name: '技能提升与适应性', weight: 0.521 },
+      { id: 'G27', name: '数字化工具使用熟练度', weight: 0.238 },
+      { id: 'G28', name: '工作满意度与效率提升', weight: 0.114 },
+      { id: 'G29', name: '数字化创新参与度指数', weight: 0.079 },
+      { id: 'G30', name: '职业发展机会感知指数', weight: 0.048 },
+    ] },
+    { id: 'X7', name: '周边居民', weight: 0.090, indicators: [
+      { id: 'G31', name: '数字化服务接入度指数', weight: 0.503 },
+      { id: 'G32', name: '生活质量提升指数', weight: 0.254 },
+      { id: 'G33', name: '社区互动与参与度指数', weight: 0.137 },
+      { id: 'G34', name: '社会包容度指数', weight: 0.064 },
+      { id: 'G35', name: '公共安全度指数', weight: 0.042 },
+    ] },
+  ];
+
+  const levels = [
+    { min: 0, code: 'L1', name: '起步级' },
+    { min: 40, code: 'L2', name: '转型级' },
+    { min: 50, code: 'L3', name: '跃升级' },
+    { min: 60, code: 'L4', name: '卓越级' },
+    { min: 70, code: 'L5', name: '引领级' },
+  ];
+  const gapBands = [
+    { min: 0, name: '极高', action: '维持现有协同安排，整理可供其他园区参考的做法。' },
+    { min: 10, name: '高', action: '选定薄弱项持续监测，并验证局部改进效果。' },
+    { min: 15, name: '中', action: '由各主体分别提出行动，下一季度核查进展。' },
+    { min: 20, name: '较低', action: '调整预算或服务资源配置，优先支持落后主体。' },
+    { min: 25, name: '低', action: '启动跨主体的系统性转型，统筹关联任务。' },
+    { min: 35, name: '严重', action: '重新审视顶层设计，重设目标、责任和推进机制。' },
+  ];
+
+  const areas = ['战略规划', '基础设施', '服务能力', '运营管理', '绿色低碳'];
+  function makeStage(name, example, texts) {
+    return { name, example, tasks: texts.map((text, i) => ({ area: areas[i], text })) };
+  }
+  const stages = [
+    makeStage('单场景数字化', '从一栋楼的照明报修入手，走通接单、派工、修复和能耗记录。', [
+      '为照明报修选定试点楼宇、负责人和基线日期。',
+      '登记试点楼的电表、网关与台账编号，抽查一周读数。',
+      '用同一张工单记录报修、到场和修复时间。',
+      '按岗位限定工单权限，演练系统中断时的人工派工。',
+      '按楼层核对用电读数，标记缺测时段。',
+    ]),
+    makeStage('业务线系统化', '沿设备运维业务线串接物业、维修和备件，形成跨部门服务记录。', [
+      '安排运营、采购和物业共同确认交接时限。',
+      '让工单、设备及备件系统共用设备编码。',
+      '将报障、领料、维修和用户反馈串成一条记录。',
+      '按角色授权跨部门看板，抽查交接是否留痕。',
+      '核对自有燃气设备的燃料台账，试行能耗超限提示。',
+    ]),
+    makeStage('全业务融合化', '把租户服务、设备、合同和能源数据按楼栋关联，支持跨业务复核。', [
+      '由园区负责人确认跨业务责任与培训计划。',
+      '统一房间、企业、设备主数据，保留跨系统对账记录。',
+      '用统一服务入口跟踪租户报修和能耗查询。',
+      '建立跨业务质量检查清单，预约独立复评。',
+      '对园区燃料与外购电分别归集，核对核算边界和期间。',
+    ]),
+    makeStage('产业链协同化', '与获得授权的上下游伙伴协作，试做订单履约和产品碳数据核对。', [
+      '与合作企业商定共享目标、责任人和退出安排。',
+      '选择一个跨组织接口，测试授权、更新与撤回。',
+      '围绕一次订单建立可回溯的跨企业服务记录。',
+      '让上下游按协议核对异常，并保留修订和确认记录。',
+      '选择一个供应链环节试算范围三排放，注明数据出处。',
+    ]),
+  ];
+
+  const power10 = places => 10n ** BigInt(places);
+
+  // Use integer decimal arithmetic so a percentage on a boundary is classified
+  // before display rounding. Each published weight has three decimal places.
+  function readScore(value) {
+    if (typeof value !== 'number' && typeof value !== 'string') return null;
+    const raw = String(value).trim();
+    if (raw.length > 350 || !raw.length) return null;
+    const match = /^\+?(\d+|\d*\.\d+|\d+\.)(?:e([+-]?\d+))?$/i.exec(raw);
+    if (!match) return null;
+    const exponent = Number(match[2] || 0);
+    if (Math.abs(exponent) > 324) return null;
+    const [whole, fraction = ''] = match[1].split('.');
+    let units = BigInt(whole + fraction);
+    let places = fraction.length - exponent;
+    if (places < 0) {
+      units *= power10(-places);
+      places = 0;
+    }
+    if (units > 100n * power10(places)) return null;
+    return { units, places };
+  }
+  function rescale(decimal, places) {
+    return decimal.units * power10(places - decimal.places);
+  }
+  function bandFor(value, unit, bands) {
+    return [...bands].reverse().find(band => value >= BigInt(band.min) * unit);
+  }
+  function exactText(value, places) {
+    const text = value.toString().padStart(places + 1, '0');
+    if (!places) return text;
+    const decimal = text.slice(-places).replace(/0+$/, '');
+    return text.slice(0, -places) + (decimal ? '.' + decimal : '');
+  }
+  function asWeight(weight) {
+    return BigInt(Math.round(weight * 1000));
+  }
+  function evaluate(scores = {}) {
+    const missing = [], invalid = [];
+    const normalized = new Map();
+    let places = 0;
+    for (const group of groups) {
+      for (const { id } of group.indicators) {
+        const raw = scores?.[id];
+        if (raw == null || (typeof raw === 'string' && !raw.trim())) {
+          missing.push(id);
+          continue;
+        }
+        const parsed = readScore(raw);
+        if (!parsed) {
+          invalid.push(id);
+          continue;
+        }
+        normalized.set(id, parsed);
+        places = Math.max(places, parsed.places);
+      }
+    }
+
+    const totals = [];
+    const subjects = groups.map(group => {
+      const complete = group.indicators.every(item => normalized.has(item.id));
+      if (!complete) return { id: group.id, name: group.name, score: null };
+      const total = group.indicators.reduce((sum, { id, weight }) =>
+        sum + rescale(normalized.get(id), places) * asWeight(weight), 0n);
+      totals.push(total);
+      return { id: group.id, name: group.name, score: Number(exactText(total, places + 3)) };
+    });
+    const result = {
+      complete: totals.length === groups.length, filled: normalized.size, missing, invalid, subjects,
+      dtsi: null, dtsiExact: null, level: null, gap: null, gapBand: null,
+    };
+    if (!result.complete) return result;
+    const composite = totals.reduce((sum, total, i) => sum + total * asWeight(groups[i].weight), 0n);
+    const max = totals.reduce((a, b) => a > b ? a : b);
+    const min = totals.reduce((a, b) => a < b ? a : b);
+    const gap = max - min;
+    result.dtsiExact = exactText(composite, places + 6);
+    result.dtsi = Number(result.dtsiExact);
+    result.level = bandFor(composite, power10(places + 6), levels);
+    result.gap = Number(exactText(gap, places + 3));
+    result.gapBand = bandFor(gap, power10(places + 3), gapBands);
+    return result;
+  }
+  function needsReview(self, thirdParty) {
+    const a = readScore(self), b = readScore(thirdParty);
+    if (!a || !b) return null;
+    const places = Math.max(a.places, b.places);
+    const difference = rescale(a, places) - rescale(b, places);
+    return (difference >= 0n ? difference : -difference) > 5n * power10(places);
+  }
+
+  globalThis.ParkStandard = { groups, stages, levels, gapBands, evaluate, isValidScore: value => readScore(value) !== null, needsReview };
+})();
+</script><script>(() => {
+  'use strict';
+  const { groups, levels, stages } = window.ParkStandard;
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+  if (location.pathname === '/park-standard/' || location.pathname === '/park-standard/index.html') {
+    document.querySelector('.wordmark').href = '/';
+    document.querySelector('.portal').href = '/government-parks/';
+  }
+  const weights = element('ul', '', 'weights-list');
+  const largest = Math.max(...groups.map(group => group.weight));
+  for (const group of groups) {
+    const row = element('li', '', 'weight');
+    const bar = element('span', '', 'bar');
+    bar.setAttribute('aria-hidden', 'true');
+    const fill = element('span', '', 'fill');
+    fill.style.width = (100 * group.weight / largest) + '%';
+    bar.append(fill);
+    row.append(element('span', group.name), bar, element('span', (100 * group.weight).toFixed(1) + '%'));
+    weights.append(row);
+  }
+  document.getElementById('weights').append(weights);
+  const ranges = ['＜40', '40 至 <50', '50 至 <60', '60 至 <70', '≥70'];
+  for (const [i, level] of levels.entries()) {
+    const band = element('div', '', 'level');
+    band.append(element('b', level.code), element('span', level.name), element('small', ranges[i]));
+    document.getElementById('levels').append(band);
+  }
+  const controls = document.getElementById('stage-nav');
+  const body = document.getElementById('stage-body');
+  function selectStage(index) {
+    const stage = stages[index];
+    for (const [i, button] of Array.from(controls.children).entries()) button.setAttribute('aria-pressed', String(i === index));
+    const list = element('ul', '', 'tasks');
+    for (const task of stage.tasks) {
+      const item = element('li');
+      item.append(element('strong', task.area), element('span', task.text));
+      list.append(item);
+    }
+    body.replaceChildren(element('h2', stage.name), element('p', stage.example), list);
+  }
+  stages.forEach((stage, index) => {
+    const button = element('button', stage.name, 'stage-select');
+    button.type = 'button';
+    button.addEventListener('click', () => selectStage(index));
+    controls.append(button);
+  });
+  selectStage(0);
+  const pages = Array.from(document.querySelectorAll('main .page'));
+  function showPage(moveFocus) {
+    const selected = pages.find(p => '#' + p.id === location.hash) || pages[0];
+    for (const page of pages) page.hidden = page !== selected;
+    for (const link of document.querySelectorAll('.switcher a')) {
+      if (link.hash === '#' + selected.id) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    if (moveFocus) {
+      const title = selected.querySelector('h1');
+      title.tabIndex = -1;
+      title.focus({preventScroll: true});
+      window.scrollTo(0, 0);
+    }
+  }
+  window.addEventListener('hashchange', () => showPage(true));
+  showPage(false);
+})();
+</script><script>(() => {
+  'use strict';
+  const root = document.getElementById('assessment-app');
+  const method = window.ParkStandard;
+  if (!root || !method || root.dataset.ready) return;
+  root.dataset.ready = 'true';
+  const key = 'openflowone.park-standard.004.2026.draft.v1';
+  const indicators = method.groups.flatMap(group => group.indicators);
+  const fields = [
+    ['score', '自评分', '0 至 100 分'],
+    ['observation', '原始观测', '填写实际数据、单位或调查结果'],
+    ['source', '证据出处', '文件／系统名称、日期与页码或记录号'],
+    ['basis', '评分依据', '量表条目或从原始观测换算分数的步骤'],
+  ];
+  const empty = () => ({project:'', period:'', rubric:'', rows:{}});
+  const clean = value => typeof value === 'string' ? value.trim() : '';
+  function el(tag, attrs = {}, content) {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    if (content !== undefined) node.textContent = content;
+    return node;
+  }
+  function input(id, value, hint, callback, extra = {}) {
+    const node = el('input',{type:'text',id, placeholder:hint, maxlength:450,...extra});
+    node.value = value || '';
+    node.addEventListener('input', () => callback(node.value));
+    return node;
+  }
+  function labeled(title, control, className = '') {
+    const label = el('label',{class:'ast-field '+className,for:control.id});
+    label.append(el('span',{},title),control);
+    return label;
+  }
+  function button(name, callback, primary = false) {
+    const node = el('button',{type:'button',class:'button'+(primary?' primary':'')},name);
+    node.addEventListener('click',callback);
+    return node;
+  }
+  function stored() {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return {data:empty()};
+      const data = JSON.parse(raw);
+      if (!data || typeof data.rows !== 'object' || !data.rows || Array.isArray(data.rows) ||
+          ['project','period','rubric'].some(name => typeof data[name] !== 'string')) throw Error('format');
+      const result = {project:data.project,period:data.period,rubric:data.rubric,rows:{}};
+      for (const {id} of indicators) {
+        const saved = data.rows[id];
+        if (saved && typeof saved === 'object') result.rows[id] = Object.fromEntries(fields.map(([f]) => [f, clean(saved[f])]));
+      }
+      return {data:result};
+    } catch {
+      return {data:empty(),blocked:true};
+    }
+  }
+  function makeSample() {
+    const data = {project:'云桥产业园（虚构样例）',period:'2026 年第四季度（模拟）',rubric:'教学量表 v1（虚构）',rows:{}};
+    const samples = [[62,66,60,64,63],[65,64,65,60,62],[72,76,69,70,75],[57,61,62,56,59],[53,55,54,51,58],[67,68,65,62,64],[55,58,57,54,56]];
+    method.groups.forEach((group,g) => group.indicators.forEach(({id},i) => {
+      const points=samples[g][i];
+      data.rows[id] = {score:String(points),observation:'该项模拟核查共 100 点，满足 '+points+' 点。',
+        source:'虚构演算记录 SIM-'+id+'，仅演示填报格式。',basis:'教学量表 v1：每满足一个模拟核查点计 1 分，满分 100。'};
+    }));
+    return data;
+  }
+  const initial = stored();
+  const project = initial.data;
+  let writeBlocked = !!initial.blocked, sample = null, preview = false, selected = 0;
+  const data = () => preview ? sample : project;
+  let formRoot, groupRoot, summary, status, groupSelect, exportButton, switchMode;
+  function persist() {
+    if (preview) return;
+    if (initial.blocked) return;
+    try { localStorage.setItem(key,JSON.stringify(project)); writeBlocked = false; }
+    catch { writeBlocked = true; }
+  }
+  function change(update) {
+    update(); persist(); updateSummary();
+  }
+  function assess() {
+    const draft = data(), scores = {}, missing = [], pending = [];
+    for (const [field,label] of [['project','园区名称'],['period','评估期间'],['rubric','评分口径版本']]) {
+      if (!clean(draft[field])) pending.push(label);
+    }
+    for (const {id} of indicators) {
+      const row = draft.rows[id] || {};
+      const rawScore = clean(row.score);
+      const ok = method.isValidScore(rawScore);
+      const gaps = [];
+      if (!ok) gaps.push('0–100 范围内的有效得分');
+      for (const [key,label] of fields.slice(1)) if (!clean(row[key])) gaps.push(label);
+      if (gaps.length) missing.push({id,gaps});
+      else scores[id] = rawScore;
+    }
+    const evaluation = method.evaluate(scores);
+    return {draft,missing,pending,evaluation,ready:evaluation.complete && !pending.length};
+  }
+  function number(n) { return Number(n).toLocaleString('zh-CN',{maximumFractionDigits:4,useGrouping:false}); }
+  function summaryRows(evaluation) {
+    return [
+      ['综合指数 DTSI', evaluation.dtsiExact || number(evaluation.dtsi)],
+      ['自评成熟度', evaluation.level.code+' · '+evaluation.level.name],
+      ['七方差距 Gap', number(evaluation.gap)+' · 协同度'+evaluation.gapBand.name],
+      ['处置建议', evaluation.gapBand.action]
+    ];
+  }
+  function renderGroups() {
+    const group = method.groups[selected], draft = data();
+    groupRoot.replaceChildren();
+    for (const item of group.indicators) {
+      const record = draft.rows[item.id] || {};
+      const card = el('fieldset',{class:'ast-record'});
+      const legend = el('legend');
+      legend.append(el('span',{class:'ast-code'},item.id),document.createTextNode(item.name));
+      card.append(legend);
+      const grid = el('div',{class:'ast-fields'});
+      for (const [field,label,hint] of fields) {
+        const attrs = field === 'score' ? {inputmode:'decimal',maxlength:'14'} : {};
+        const control = input(item.id+'-'+field,record[field],hint,value => change(() => {
+          const target = draft.rows[item.id] || (draft.rows[item.id]={});
+          target[field] = value;
+        }),attrs);
+        grid.append(labeled(label, control));
+      }
+      card.append(grid); groupRoot.append(card);
+    }
+  }
+  function updateSummary() {
+    const {missing,pending,evaluation,ready} = assess();
+    status.textContent = preview ? '虚构样例 · 编辑只在本次预览中保留。' : writeBlocked ?
+      '浏览器存储不可用或已有草稿无法读取。请导出本次记录。' : '草稿随填随存于当前浏览器。';
+    exportButton.textContent = ready ? '导出自评报告' : '导出填报草稿';
+    for (let i=0;i<method.groups.length;i++) {
+      const group = method.groups[i], done = group.indicators.filter(({id}) => !missing.some(row => row.id===id)).length;
+      groupSelect.options[i].textContent = group.name+'（'+done+' / '+group.indicators.length+'）';
+    }
+    summary.replaceChildren();
+    const count = indicators.length-missing.length;
+    summary.append(el('p',{class:'ast-progress'},'资料齐备 '+count+' / '+indicators.length+' 项'));
+    if (ready) {
+      const dl=el('dl',{class:'ast-metrics'});
+      for (const [k,v] of summaryRows(evaluation)) { const pair=el('div'); pair.append(el('dt',{},k),el('dd',{},v));dl.append(pair); }
+      summary.append(dl);
+      const subjects=el('details');subjects.append(el('summary',{},'查看七方主体得分'));
+      const lines=el('ul');for(const subject of evaluation.subjects)lines.append(el('li',{},subject.name+'　'+number(subject.score)));
+      subjects.append(lines);summary.append(subjects);
+    } else {
+      const pieces=[];
+      if(missing.length) pieces.push('还有 '+missing.length+' 项指标需要补全得分或证据');
+      if(pending.length) pieces.push('待填'+pending.join('、'));
+      summary.append(el('p',{class:'muted'},pieces.join('；')+'。填齐后计算综合指数和等级。'));
+    }
+  }
+  function render() {
+    const draft = data(); root.replaceChildren();
+    const top = el('div',{class:'ast-toolbar'});
+    switchMode=button(preview?'返回我的草稿':'查看虚构样例',() => {
+      if (!sample) sample=makeSample();
+      preview=!preview; selected=0; render();
+    });
+    status = el('span',{class:'ast-storage'});
+    const goResults = button('查看自评结果', () => {
+      const resultHeading = root.querySelector('.ast-result h3');
+      resultHeading.focus({preventScroll:true});
+      resultHeading.scrollIntoView({block:'center'});
+    });
+    top.append(switchMode,goResults,status);
+    const workspace=el('section',{class:'ast-sheet'});
+    workspace.append(el('h3',{},preview?'虚构园区样例':'园区填报资料'));
+    formRoot=el('div',{class:'ast-project'});
+    for (const [field,label,hint] of [
+      ['project','园区名称','例如：园区全称'],['period','评估期间','例如：2026 年第四季度'],
+      ['rubric','评分口径版本','例如：本园区评分细则 v1.0']
+    ]) formRoot.append(labeled(label,input('assessment-'+field,draft[field],hint,value=>change(()=>{draft[field]=value;}))));
+    workspace.append(formRoot);
+    groupSelect=el('select',{id:'assessment-subject'});
+    method.groups.forEach((g,i)=>groupSelect.append(el('option',{value:i},g.name)));
+    groupSelect.value=String(selected); groupSelect.addEventListener('change',()=>{selected=Number(groupSelect.value);renderGroups();});
+    workspace.append(labeled('选择填报主体',groupSelect,'ast-select'),el('p',{class:'muted ast-hint'},'每项记录原始观测、证据出处和换算依据。此处仅登记索引，原件由园区保管。'));
+    groupRoot=el('div',{class:'ast-records'}); workspace.append(groupRoot);
+    const result=el('section',{class:'ast-result'});
+    result.append(el('h3',{tabindex:'-1'},'自评结果'));
+    summary=el('div',{'aria-label':'评估完成情况'});result.append(summary);
+    exportButton=button('导出填报草稿',download,true); result.append(exportButton);
+    root.append(top,workspace,result);renderGroups();updateSummary();
+  }
+  function download() {
+    const {draft,missing,pending,evaluation,ready}=assess();
+    const doc=document.implementation.createHTMLDocument('园区数字化转型自评');
+    doc.documentElement.lang='zh-CN';
+    doc.head.prepend(el('meta',{charset:'UTF-8'}));
+    doc.head.append(el('meta',{name:'viewport',content:'width=device-width, initial-scale=1'}));
+    doc.head.append(el('style',{},'body{font:16px/1.65 system-ui,sans-serif;max-width:920px;margin:2rem auto;padding:0 1rem;color:#162c3a}h2{border-bottom:1px solid #ccd7dc}dl{display:grid;grid-template-columns:minmax(6rem,auto) 1fr;gap:.4rem 1rem}dt{font-weight:650}dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}section{break-inside:avoid}'));
+    const title=ready?'园区数字化转型自评报告':'园区数字化转型填报草稿';
+    doc.title=title;
+    const addDescription=(node,items)=>{
+      const dl=el('dl');for (const [label,value] of items) dl.append(el('dt',{},label),el('dd',{},value || '待补'));node.append(dl);
+    };
+    const body=doc.body; body.append(el('h1',{},title));
+    if(preview) body.append(el('p',{},'虚构教学样例，所有数据、得分与证据均为模拟。'));
+    addDescription(body,[['园区名称',draft.project],['评估期间',draft.period],['参考文本','T/YSZJJ 004—2026，附录 A'],['评分口径版本',draft.rubric],['生成时间',new Date().toISOString()],['资料齐备',(indicators.length-missing.length)+' / '+indicators.length+' 项']]);
+    if(ready) {
+      body.append(el('h2',{},'自评结论'));addDescription(body,summaryRows(evaluation));
+      body.append(el('h2',{},'七方主体得分'));addDescription(body,evaluation.subjects.map(s=>[s.name,number(s.score)]));
+      body.append(el('p',{},'等级与处置区间按未舍入结果判定。结果依据本次填报资料与所列评分口径。'));
+    } else {
+      body.append(el('h2',{},'待补事项'));
+      if(pending.length)body.append(el('p',{},'项目资料待补：'+pending.join('、')));
+      const list=el('ul');for(const row of missing)list.append(el('li',{},row.id+'：'+row.gaps.join('、')));body.append(list);
+    }
+    body.append(el('h2',{},'指标及证据索引'));
+    for(const group of method.groups) {
+      body.append(el('h3',{},group.id+' '+group.name));
+      for(const indicator of group.indicators) {
+        const row=draft.rows[indicator.id]||{},section=el('section');section.append(el('h4',{},indicator.id+' '+indicator.name));
+        addDescription(section,fields.map(([f,l])=>[l,clean(row[f])]));body.append(section);
+      }
+    }
+    const file=new Blob(['<!doctype html>\n',doc.documentElement.outerHTML],{type:'text/html;charset=UTF-8'});
+    const url=URL.createObjectURL(file), anchor=el('a',{href:url,download:(preview?'虚构样例_':'')+(clean(draft.project)||'园区')+'_'+title+'.html'});
+    document.body.append(anchor); anchor.click(); anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }
+  render();
+})();
+</script>
+</body></html>
