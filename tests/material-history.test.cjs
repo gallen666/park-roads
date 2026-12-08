@@ -12,10 +12,18 @@ test('从首页进入 PDTMM 资料中心可找到专题、配套文档和证书�
   for (const url of ['/PDTMM-1.0.html', '/PDTMM-Training.html']) {
     assert.ok(catalog.includes('href="' + url + '"'));
   }
-  const assets = fs.readdirSync(site).filter(name => name.endsWith('.docx') || /Certificate.*\.svg$/.test(name));
-  assert.equal(assets.filter(name => name.endsWith('.docx')).length, 7);
-  assert.equal(assets.filter(name => name.endsWith('.svg')).length, 7);
-  for (const name of assets) assert.ok(catalog.includes('href="/' + name + '"'), name);
+  const requests = [...catalog.matchAll(/<a class="request-link" href="([^"]+)" aria-label="致信索取《([^》]+)》">致信索取<\/a>/g)];
+  assert.equal(requests.length, 14, '七份文档和七种证书');
+  assert.equal(new Set(requests.map(match => match[2])).size, 14);
+  for (const [, href, title] of requests) {
+    const email = new URL(href.replaceAll('&amp;', '&'));
+    assert.equal(email.protocol, 'mailto:');
+    assert.equal(email.pathname, 'jitao.dai@163.com');
+    assert.equal(email.searchParams.get('subject'), '资料索取｜' + title);
+    assert.ok(email.searchParams.get('body').includes(title));
+  }
+  assert.doesNotMatch(catalog, /(?:href|src)="[^"]*\.(?:docx|svg)"/i);
+  assert.doesNotMatch(catalog, /\sdownload(?:\s|=|>)/i);
 });
 
 test('网站已撤下旧网页正文、版本索引和栏目入口', () => {
@@ -27,10 +35,27 @@ test('网站已撤下旧网页正文、版本索引和栏目入口', () => {
   }
 });
 
-test('原网址保留十章体系、五天课程及可预览的 L1 证书', () => {
+test('原网址保留十章体系和五天课程，并提供培训材料索取入口', () => {
   const model = read('PDTMM-1.0.html');
   for (let i = 1; i <= 10; i++) assert.ok(model.includes('id="part' + i + '"'));
   const training = read('PDTMM-Training.html');
+  assert.doesNotMatch(training, /2026\s*年?\s*(?:首期|开班)|早鸟优惠|招生限\s*30\s*人/);
   for (let i = 1; i <= 5; i++) assert.match(training, new RegExp('Day\\s*' + i + '\\b', 'i'));
-  assert.equal(read('PDTMM-Certificate-L1.svg'), read('material-history/original/PDTMM-Certificate-L1.svg').replace('DTSI < 40', 'DTSI &lt; 40'));
+  assert.equal((training.match(/href="mailto:jitao\.dai@163\.com\?subject=/g) || []).length, 3);
+  for (const page of [training, model, read('Park-ROADS-Radar.html'), read('Park-ROADS五系统产品架构.html')]) {
+    assert.doesNotMatch(page, /(?:href|src)="[^"]*\.(?:docx|svg)"/i);
+  }
+});
+
+test('发布目录不包含可直接取走的资料附件', () => {
+  const material = /\.(?:docx?|xlsx?|pptx?|pdf|csv|zip|epub)$|certificate.*\.svg$/i;
+  function check(folder) {
+    for (const entry of fs.readdirSync(folder, { withFileTypes: true })) {
+      if (entry.name.startsWith('.') || ['node_modules', 'tests'].includes(entry.name)) continue;
+      const filename = path.join(folder, entry.name);
+      if (entry.isDirectory()) check(filename);
+      else assert.ok(!material.test(entry.name), path.relative(site, filename));
+    }
+  }
+  check(site);
 });

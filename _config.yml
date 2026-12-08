@@ -1,0 +1,5 @@
+# Keep repository documentation and checks outside the public Pages build.
+exclude:
+  - README.md
+  - docs
+  - tests

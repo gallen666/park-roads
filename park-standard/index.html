@@ -899,7 +899,7 @@ footer {border-top:1px solid var(--line);background:#090f18}
     const {missing,pending,evaluation,ready} = assess();
     status.textContent = preview ? '虚构样例 · 编辑只在本次预览中保留。' : writeBlocked ?
       '浏览器存储不可用或已有草稿无法读取。请导出本次记录。' : '草稿随填随存于当前浏览器。';
-    exportButton.textContent = ready ? '导出自评报告' : '导出填报草稿';
+    if (!preview) exportButton.textContent = ready ? '导出自评报告' : '导出填报草稿';
     for (let i=0;i<method.groups.length;i++) {
       const group = method.groups[i], done = group.indicators.filter(({id}) => !missing.some(row => row.id===id)).length;
       groupSelect.options[i].textContent = group.name+'（'+done+' / '+group.indicators.length+'）';
@@ -952,10 +952,20 @@ footer {border-top:1px solid var(--line);background:#090f18}
     const result=el('section',{class:'ast-result'});
     result.append(el('h3',{tabindex:'-1'},'自评结果'));
     summary=el('div',{'aria-label':'评估完成情况'});result.append(summary);
-    exportButton=button('导出填报草稿',download,true); result.append(exportButton);
+    if (preview) {
+      const title = '园区数字化转型自评虚构样例报告';
+      const subject = encodeURIComponent('资料索取｜' + title);
+      const body = encodeURIComponent('您好，我想索取《' + title + '》。谢谢！');
+      const request = el('a', {class:'button primary', href:'mailto:jitao.dai@163.com?subject=' + subject + '&body=' + body}, '致信索取样例报告');
+      result.append(request);
+    } else {
+      exportButton = button('导出填报草稿', download, true);
+      result.append(exportButton);
+    }
     root.append(top,workspace,result);renderGroups();updateSummary();
   }
   function download() {
+    if (preview) return;
     const {draft,missing,pending,evaluation,ready}=assess();
     const doc=document.implementation.createHTMLDocument('园区数字化转型自评');
     doc.documentElement.lang='zh-CN';
@@ -968,7 +978,6 @@ footer {border-top:1px solid var(--line);background:#090f18}
       const dl=el('dl');for (const [label,value] of items) dl.append(el('dt',{},label),el('dd',{},value || '待补'));node.append(dl);
     };
     const body=doc.body; body.append(el('h1',{},title));
-    if(preview) body.append(el('p',{},'虚构教学样例，所有数据、得分与证据均为模拟。'));
     addDescription(body,[['园区名称',draft.project],['评估期间',draft.period],['参考文本','T/YSZJJ 004—2026，附录 A'],['评分口径版本',draft.rubric],['生成时间',new Date().toISOString()],['资料齐备',(indicators.length-missing.length)+' / '+indicators.length+' 项']]);
     if(ready) {
       body.append(el('h2',{},'自评结论'));addDescription(body,summaryRows(evaluation));
@@ -988,7 +997,7 @@ footer {border-top:1px solid var(--line);background:#090f18}
       }
     }
     const file=new Blob(['<!doctype html>\n',doc.documentElement.outerHTML],{type:'text/html;charset=UTF-8'});
-    const url=URL.createObjectURL(file), anchor=el('a',{href:url,download:(preview?'虚构样例_':'')+(clean(draft.project)||'园区')+'_'+title+'.html'});
+    const url=URL.createObjectURL(file), anchor=el('a',{href:url,download:(clean(draft.project)||'园区')+'_'+title+'.html'});
     document.body.append(anchor); anchor.click(); anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
   }
   render();

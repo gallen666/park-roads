@@ -23,8 +23,8 @@
 .variance { border-left: 1px solid var(--line); }
 .variance .amount { margin: 5px 0 8px; color: var(--accent2); font: 700 28px/1.3 ui-monospace, monospace; font-variant-numeric: tabular-nums; }
 .amount small { font: 500 13px/1.3 sans-serif; }
-.variance > p:last-child,.format-note,.format-grid p,.sample-download { color: var(--muted); font-size: 13px; line-height: 1.7; }
-.sample-download { display: flex; flex-wrap: wrap; gap: 7px 16px; padding: 11px 22px; }
+.variance > p:last-child,.format-note,.format-grid p,.sample-requests { color: var(--muted); font-size: 13px; line-height: 1.7; }
+.sample-requests { display: flex; flex-wrap: wrap; gap: 7px 16px; padding: 11px 22px; }
 .import-guide { margin-top: 23px; border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; background: var(--card); }
 .import-guide h2 { font-size: 20px; }
 .format-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 24px; margin: 12px 0; }
@@ -35,7 +35,7 @@
   .research-options { grid-template-columns: 1fr; }
   .finance-results > section,.format-grid { grid-template-columns: 1fr; }
   .variance { border-left: 0; border-top: 1px solid var(--line); }
-  .journal,.variance,.sample-download,.import-guide { padding: 12px 15px; }
+  .journal,.variance,.sample-requests,.import-guide { padding: 12px 15px; }
   #example { scroll-margin-top: 99px; }
 }
 @media (max-width:380px) {

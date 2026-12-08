@@ -18,22 +18,41 @@ test('finance public entry points target its branded login, registration and wor
   assert.ok(links.every(link=>link.origin === 'https://finance.openflowone.hk'));
   assert.deepEqual(new Set(links.map(link=>link.pathname+link.search)),new Set(['/finance','/finance?view=research','/finance?view=cash','/finance-login','/finance-login?mode=register']));
   assert.match(page, /<h2 id="cash-title">盈利质量与现金流<\/h2>[\s\S]*?href="https:\/\/finance\.openflowone\.hk\/finance\?view=cash">打开盈利质量底稿<\/a>/);
-  for (const name of ['sample-ledger.csv','sample-totals.csv']) assert.ok(page.includes('download href="./'+name+'"'));
   assert.match(page,/每行一条分录/);
   assert.match(page,/主动调用 DeepSeek/);
 });
 
-test('the downloadable ledger and control totals reproduce both displayed 200 CNY differences', () => {
-  const csv = file => read('finance/'+file).trim().split(/\r?\n/).map(line=>line.split(','));
-  const [columns,...ledger] = csv('sample-ledger.csv');
-  const [controlColumns,...totals] = csv('sample-totals.csv');
-  assert.deepEqual(columns,['日期','凭证号','科目','借方','贷方','摘要']);
-  assert.deepEqual(controlColumns,['科目','借方','贷方']);
-  assert.equal(ledger[0][1],ledger[1][1]);
-  const difference=ledger.reduce((sum,row)=>sum+Number(row[3])-Number(row[4]),0);
-  assert.equal(difference,200);
-  const bank = ledger.find(row=>row[2]==='银行存款'), control = totals.find(row=>row[0]==='银行存款');
-  assert.equal(Number(control[2])-Number(bank[4]),200);
-  const page=read('finance/index.html');
-  assert.equal(page.split('200.00 <small>元</small>').length-1,2);
+test('each finance sample has a material-specific email request', () => {
+  const page = read('finance/index.html');
+  const links = [...page.matchAll(/href="(mailto:[^"]+)"/g)]
+    .map(([, href]) => new URL(href.replaceAll('&amp;','&')));
+  assert.equal(links.length, 2);
+  for (const material of ['凭证明细示例（CSV）', '科目发生额示例（CSV）']) {
+    const link = links.find(item => item.searchParams.get('subject') === '资料索取｜' + material);
+    assert.ok(link, material);
+    assert.equal(link.pathname, 'jitao.dai@163.com');
+    assert.ok(link.searchParams.get('body').includes(material));
+  }
+  assert.doesNotMatch(page, /href="[^"]*\.csv"|<a\b[^>]*\bdownload\b/i);
+});
+
+test('the public example tables reproduce both displayed 200 CNY differences', () => {
+  const page = read('finance/index.html');
+  const examples = [...page.matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)].map(([, body]) =>
+    [...body.matchAll(/<tr>(.*?)<\/tr>/g)].map(([, row]) =>
+      [...row.matchAll(/<(td|th)\b[^>]*>([^<]*)<\/\1>/g)].map(([, , cell]) => cell)
+    )
+  );
+  const [ledger, controls] = examples;
+  const amount = text => Number(text.replaceAll(',',''));
+  const voucherDiff = ledger.reduce((sum, [, , debit, credit]) => sum + amount(debit) - amount(credit), 0);
+  const bank = ledger.find(([, account]) => account === '银行存款');
+  const entry = controls.find(([source]) => source === '凭证明细');
+  const control = controls.find(([source]) => source === '科目发生额表');
+  assert.equal(entry[1], bank[0]);
+  assert.equal(amount(entry[2]), amount(bank[3]));
+  const controlDiff = amount(control[2]) - amount(entry[2]);
+  const displayed = [...page.matchAll(/<p class="amount">([\d,.]+) <small>元<\/small>/g)].map(([, value]) => amount(value));
+  assert.deepEqual([voucherDiff, controlDiff], [200, 200]);
+  assert.deepEqual(displayed, [voucherDiff, controlDiff]);
 });
