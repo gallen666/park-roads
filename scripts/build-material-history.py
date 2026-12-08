@@ -14,7 +14,7 @@ from markdown_it import MarkdownIt
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'material-history'
 BASE = '0646f9fc4bd66e507a9545d1771876ecde05ee64'
-END = 'cbd18da6ce9e98594af6f1f7eecf91c6c8b90b4a'
+END = '2cd95adc78c6bb19786e70d12acb4af126a14aba'
 NAMES = {
     'index.html': ('home', '首页与园区情景沙盘'),
     'PDTMM-1.0.html': ('pdtmm', 'PDTMM 1.0 认证体系'),
@@ -30,6 +30,8 @@ NAMES = {
     'growth-os/index.html': ('growth', '增长工作台'),
     'legalflow/index.html': ('legalflow', '合同审查'),
     'finance/index.html': ('finance', '财务审查'),
+    'contact/index.html': ('contact', '联系与预约'),
+    'privacy/index.html': ('privacy', '联系入口隐私说明'),
     'management-os/index.html': ('management', '经营管理系统'),
     'empower/index.html': ('empower', '企业赋能'),
     'government-parks/index.html': ('government', '政府与园区建议版')
@@ -261,6 +263,9 @@ def page(row, body, sections):
     title = row['title']
     nav = ('<nav class="reader-nav"><a href="/material-history/">历史资料目录</a> · '
            f'<a href="{escape(current_url(path))}">查看现行页面</a></nav>')
+    notice = '本页收录当时公开的资料。原文中的认证、价格、合作、案例数字及预测反映当时的表述。现行业务和自评规则请查阅现行页面。'
+    if path in ('contact/index.html','privacy/index.html'):
+        notice = '本页保存更新前的运营与联系说明，供查阅。现行运营主体和联系信息以现行页面为准。'
     if path.startswith('PDTMM'):
         nav = nav.replace('</nav>', ' · <a href="/park-standard/">园区标准与自评</a></nav>')
     return f'''<!doctype html>
@@ -271,7 +276,7 @@ def page(row, body, sections):
 <link rel="stylesheet" href="/material-history/history.css"></head>
 <body class="history-reader"><main class="reader-wrap"><header class="reader-header">{nav}
 <h1>{escape(title)}</h1><p class="reader-meta">历史版本日期 {row['date']}　·　替换日期 {row['replaced']}　·　版本 {row['commit'][:7]}</p>
-<p class="reader-notice">本页收录当时公开的资料。原文中的认证、价格、合作、案例数字及预测反映当时的表述。现行业务和自评规则请查阅现行页面。</p></header>
+<p class="reader-notice">{notice}</p></header>
 {('<details class="reader-toc"><summary>本页目录</summary>'+nav_items(sections)+'</details>') if sections else ''}
 <article class="reader-content">{body}</article><footer class="reader-links">{nav}</footer></main></body></html>
 '''

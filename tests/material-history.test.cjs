@@ -13,7 +13,7 @@ test('从首页进入历史资料馆可找到全部撤下文件及每份阅读�
   assert.equal(assets.filter(name => name.endsWith('.docx')).length, 7);
   assert.equal(assets.filter(name => name.endsWith('.svg')).length, 7);
   for (const name of assets) assert.ok(catalog.includes('href="/' + name + '"'), name);
-  assert.ok(versions.length >= 60);
+  assert.ok(versions.length >= 64);
   assert.equal(new Set(versions.map(row => row.url)).size, versions.length);
   for (const row of versions) {
     assert.ok(catalog.includes('href="' + row.url + '"'), row.url);

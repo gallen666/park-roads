@@ -719,6 +719,54 @@
       "blob": "94952bbcb419d7cf2178c5ac1c145c5e03744404",
       "url": "/material-history/versions/home-cbd18da.html",
       "sections": 60
+    },
+    {
+      "path": "contact/index.html",
+      "title": "联系与预约",
+      "date": "2026-11-05",
+      "commit": "b35096c5936319ff024d35219f85b94b7ee20b0e",
+      "asOfCommit": "cbd18da6ce9e98594af6f1f7eecf91c6c8b90b4a",
+      "replaced": "2026-12-08",
+      "replacementCommit": "2cd95adc78c6bb19786e70d12acb4af126a14aba",
+      "blob": "551b5097afd6ec13fc55799144795fbae1ac43e1",
+      "url": "/material-history/versions/contact-2cd95ad.html",
+      "sections": 2
+    },
+    {
+      "path": "government-parks/index.html",
+      "title": "政府与园区建议版",
+      "date": "2026-12-07",
+      "commit": "cbd18da6ce9e98594af6f1f7eecf91c6c8b90b4a",
+      "asOfCommit": "cbd18da6ce9e98594af6f1f7eecf91c6c8b90b4a",
+      "replaced": "2026-12-08",
+      "replacementCommit": "2cd95adc78c6bb19786e70d12acb4af126a14aba",
+      "blob": "41239ed1578f969de3995a497fc610adc20964e1",
+      "url": "/material-history/versions/government-2cd95ad.html",
+      "sections": 11
+    },
+    {
+      "path": "index.html",
+      "title": "首页与园区情景沙盘",
+      "date": "2026-12-07",
+      "commit": "cbd18da6ce9e98594af6f1f7eecf91c6c8b90b4a",
+      "asOfCommit": "cbd18da6ce9e98594af6f1f7eecf91c6c8b90b4a",
+      "replaced": "2026-12-08",
+      "replacementCommit": "2cd95adc78c6bb19786e70d12acb4af126a14aba",
+      "blob": "9e53dd1316dd747241db2acb302a1725e77799dd",
+      "url": "/material-history/versions/home-2cd95ad.html",
+      "sections": 60
+    },
+    {
+      "path": "privacy/index.html",
+      "title": "联系入口隐私说明",
+      "date": "2026-11-05",
+      "commit": "b35096c5936319ff024d35219f85b94b7ee20b0e",
+      "asOfCommit": "cbd18da6ce9e98594af6f1f7eecf91c6c8b90b4a",
+      "replaced": "2026-12-08",
+      "replacementCommit": "2cd95adc78c6bb19786e70d12acb4af126a14aba",
+      "blob": "e3385d9ba11385fd29ee017439f1e61d80efbe97",
+      "url": "/material-history/versions/privacy-2cd95ad.html",
+      "sections": 9
     }
   ]
 }
