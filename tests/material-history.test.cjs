@@ -41,7 +41,15 @@ test('原网址保留十章体系和五天课程，并提供培训材料索取�
   const training = read('PDTMM-Training.html');
   assert.doesNotMatch(training, /2026\s*年?\s*(?:首期|开班)|早鸟优惠|招生限\s*30\s*人/);
   for (let i = 1; i <= 5; i++) assert.match(training, new RegExp('Day\\s*' + i + '\\b', 'i'));
-  assert.equal((training.match(/href="mailto:jitao\.dai@163\.com\?subject=/g) || []).length, 3);
+  const panel = training.match(/<h2>完整资料 · 致信索取<\/h2>([\s\S]*?)<!-- 师资 -->/)[1];
+  const links = [...panel.matchAll(/<a [^>]*href="([^"]+)"[^>]*>/g)];
+  assert.deepEqual(links.map(link => {
+    const draft = new URL(link[1].replaceAll('&amp;', '&'));
+    assert.equal(draft.protocol, 'mailto:');
+    assert.equal(draft.pathname, 'jitao.dai@163.com');
+    return draft.searchParams.get('subject');
+  }), ['PDTMM 认证师培训课程大纲', 'PDTMM 认证师培训手册', 'CPA-PDTMM 评估师证书样张', 'PDTMM 1.0 标准介绍'].map(name => '资料索取｜' + name));
+  assert.doesNotMatch(panel, /报名咨询|openflowone\.com|招生限|早鸟/);
   for (const page of [training, model, read('Park-ROADS-Radar.html'), read('Park-ROADS五系统产品架构.html')]) {
     assert.doesNotMatch(page, /(?:href|src)="[^"]*\.(?:docx|svg)"/i);
   }
