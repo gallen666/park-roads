@@ -39,6 +39,7 @@ test('原网址保留十章体系和五天课程，并提供培训材料索取�
   const model = read('PDTMM-1.0.html');
   for (let i = 1; i <= 10; i++) assert.ok(model.includes('id="part' + i + '"'));
   const training = read('PDTMM-Training.html');
+  assert.doesNotMatch(training, /2026\s*年?\s*(?:首期|开班)|早鸟优惠|招生限\s*30\s*人/);
   for (let i = 1; i <= 5; i++) assert.match(training, new RegExp('Day\\s*' + i + '\\b', 'i'));
   assert.equal((training.match(/href="mailto:jitao\.dai@163\.com\?subject=/g) || []).length, 3);
   for (const page of [training, model, read('Park-ROADS-Radar.html'), read('Park-ROADS五系统产品架构.html')]) {
