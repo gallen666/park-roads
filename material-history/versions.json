@@ -767,6 +767,42 @@
       "blob": "e3385d9ba11385fd29ee017439f1e61d80efbe97",
       "url": "/material-history/versions/privacy-2cd95ad.html",
       "sections": 9
+    },
+    {
+      "path": "contact/index.html",
+      "title": "联系与预约",
+      "date": "2026-12-08",
+      "commit": "2cd95adc78c6bb19786e70d12acb4af126a14aba",
+      "asOfCommit": "2cd95adc78c6bb19786e70d12acb4af126a14aba",
+      "replaced": "2026-12-08",
+      "replacementCommit": "26bbfccfca52a772cc82529d862088b1c346243a",
+      "blob": "e5d93a8ada613272b095747cf6f79cf4f8f9cb04",
+      "url": "/material-history/versions/contact-26bbfcc.html",
+      "sections": 2
+    },
+    {
+      "path": "government-parks/index.html",
+      "title": "政府与园区建议版",
+      "date": "2026-12-08",
+      "commit": "2cd95adc78c6bb19786e70d12acb4af126a14aba",
+      "asOfCommit": "2cd95adc78c6bb19786e70d12acb4af126a14aba",
+      "replaced": "2026-12-08",
+      "replacementCommit": "26bbfccfca52a772cc82529d862088b1c346243a",
+      "blob": "9614725f1fe3878f0367406af5cee41079334342",
+      "url": "/material-history/versions/government-26bbfcc.html",
+      "sections": 11
+    },
+    {
+      "path": "privacy/index.html",
+      "title": "联系入口隐私说明",
+      "date": "2026-12-08",
+      "commit": "2cd95adc78c6bb19786e70d12acb4af126a14aba",
+      "asOfCommit": "2cd95adc78c6bb19786e70d12acb4af126a14aba",
+      "replaced": "2026-12-08",
+      "replacementCommit": "26bbfccfca52a772cc82529d862088b1c346243a",
+      "blob": "35874a40f53041cdf54092ff2c202ef7ac6ad385",
+      "url": "/material-history/versions/privacy-26bbfcc.html",
+      "sections": 9
     }
   ]
 }
