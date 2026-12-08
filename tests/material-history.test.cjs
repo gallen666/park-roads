@@ -4,23 +4,26 @@ const fs = require('node:fs');
 const path = require('node:path');
 const site = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(site, name), 'utf8');
-const versions = JSON.parse(read('material-history/versions.json')).versions;
 const catalog = read('material-history/index.html');
 
-test('从首页进入历史资料馆可找到全部撤下文件及每份阅读版本', () => {
-  assert.match(read('index.html'), /href="\/material-history\/"/);
+test('从首页进入 PDTMM 资料中心可找到专题、配套文档和证书样张', () => {
+  assert.ok(read('index.html').includes('href="/material-history/">PDTMM 资料中心</a>'));
+  assert.ok(catalog.includes('<h1>PDTMM 资料中心</h1>'));
+  for (const url of ['/PDTMM-1.0.html', '/PDTMM-Training.html']) {
+    assert.ok(catalog.includes('href="' + url + '"'));
+  }
   const assets = fs.readdirSync(site).filter(name => name.endsWith('.docx') || /Certificate.*\.svg$/.test(name));
   assert.equal(assets.filter(name => name.endsWith('.docx')).length, 7);
   assert.equal(assets.filter(name => name.endsWith('.svg')).length, 7);
   for (const name of assets) assert.ok(catalog.includes('href="/' + name + '"'), name);
-  assert.ok(versions.length >= 67);
-  assert.equal(new Set(versions.map(row => row.url)).size, versions.length);
-  for (const row of versions) {
-    assert.ok(catalog.includes('href="' + row.url + '"'), row.url);
-    const html = read(row.url);
-    assert.ok(html.includes(row.replaced) && html.includes(row.commit.slice(0, 7)), row.url);
-    assert.doesNotMatch(html, /<(?:script|iframe|form|object|embed)\b/i);
-    assert.match(html, /form-action 'none'/);
+});
+
+test('网站已撤下旧网页正文、版本索引和栏目入口', () => {
+  for (const filename of ['material-history/versions', 'material-history/versions.json']) {
+    assert.equal(fs.existsSync(path.join(site, filename)), false, filename);
+  }
+  for (const content of [catalog, read('index.html')]) {
+    assert.doesNotMatch(content, /(?:href="[^"]*#versions"|id="versions"|历次网页正文|历史资料馆)/);
   }
 });
 
