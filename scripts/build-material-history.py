@@ -14,7 +14,7 @@ from markdown_it import MarkdownIt
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'material-history'
 BASE = '0646f9fc4bd66e507a9545d1771876ecde05ee64'
-END = '2cd95adc78c6bb19786e70d12acb4af126a14aba'
+END = '26bbfccfca52a772cc82529d862088b1c346243a'
 NAMES = {
     'index.html': ('home', '首页与园区情景沙盘'),
     'PDTMM-1.0.html': ('pdtmm', 'PDTMM 1.0 认证体系'),
