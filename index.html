@@ -619,6 +619,7 @@
   .method-row .m3{color:var(--muted);line-height:1.6}
 
   /* ============ PRINT STYLES (v1.2 修复) ============ */
+  [hidden].btn{display:none}
   @media print {
     body{background:#fff;color:#000;font-size:10pt}
     .topbar,.toolbar-actions,.control,.iconbtn,#sandbox_actions,.modal-mask,.toast,.skip-link,footer{display:none !important}
@@ -1076,7 +1077,8 @@
         <button class="btn primary" id="ih_refresh" aria-label="重新跑诊断">🔄 重新诊断</button>
         <button class="btn" data-go="sandbox" aria-label="跳到沙盘调整滑杆">🎯 去沙盘调整</button>
         <button class="btn" id="ih_apply_min" aria-label="一键将所有 < 50 的指标自动提升到 60">✨ 一键改善（&lt;50 → 60）</button>
-        <button class="btn" id="ih_export" aria-label="导出诊断报告为 Markdown">📋 导出诊断报告</button>
+        <a class="btn" id="ih_request" href="mailto:jitao.dai@163.com?subject=%E8%B5%84%E6%96%99%E7%B4%A2%E5%8F%96%EF%BD%9CPark-ROADS%20%E6%B2%99%E7%9B%98%E9%A2%84%E8%AE%BE%E6%83%85%E6%99%AF%E8%AF%8A%E6%96%AD%E6%8A%A5%E5%91%8A&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%81%0D%0A%0D%0A%E6%88%91%E6%83%B3%E7%B4%A2%E5%8F%96%E3%80%8APark-ROADS%20%E6%B2%99%E7%9B%98%E9%A2%84%E8%AE%BE%E6%83%85%E6%99%AF%E8%AF%8A%E6%96%AD%E6%8A%A5%E5%91%8A%E3%80%8B%E3%80%82%E8%AF%B7%E5%91%8A%E7%9F%A5%E5%8F%96%E5%BE%97%E8%BF%99%E4%BB%BD%E8%B5%84%E6%96%99%E7%9A%84%E6%96%B9%E5%BC%8F%EF%BC%8C%E8%B0%A2%E8%B0%A2%E3%80%82">致信索取预设情景报告</a>
+        <button class="btn" id="ih_export" aria-label="导出自定义情景诊断报告为 Markdown" hidden>导出我的诊断报告</button>
         <span style="color:var(--muted);font-size:12px">依据当前35项情景输入与七方固定权重</span>
       </div>
     </div>
@@ -1128,8 +1130,9 @@
       <h2>📄 导出 Sequoia 10 页融资 BP</h2>
       <div class="hint">基于工作台数据导出标准 10 页融资路演文档：宗旨、痛点、方案、时机、市场、竞争、产品与商业模式、团队、财务、愿景。</div>
       <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
-        <button class="btn primary" id="emp_export" aria-label="导出融资 BP">📥 导出融资 BP</button>
-        <span style="color:var(--muted);font-size:11px">将生成可下载的文档，缺失数据显示为「待取数」</span>
+        <a class="btn" id="emp_request" href="mailto:jitao.dai@163.com?subject=%E8%B5%84%E6%96%99%E7%B4%A2%E5%8F%96%EF%BD%9CSequoia%20%E5%8D%81%E9%A1%B5%E8%9E%8D%E8%B5%84%20BP%20%E6%A8%A1%E6%9D%BF&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%81%0D%0A%0D%0A%E6%88%91%E6%83%B3%E7%B4%A2%E5%8F%96%E3%80%8ASequoia%20%E5%8D%81%E9%A1%B5%E8%9E%8D%E8%B5%84%20BP%20%E6%A8%A1%E6%9D%BF%E3%80%8B%E3%80%82%E8%AF%B7%E5%91%8A%E7%9F%A5%E5%8F%96%E5%BE%97%E8%BF%99%E4%BB%BD%E8%B5%84%E6%96%99%E7%9A%84%E6%96%B9%E5%BC%8F%EF%BC%8C%E8%B0%A2%E8%B0%A2%E3%80%82">致信索取融资 BP 模板</a>
+        <button class="btn primary" id="emp_export" aria-label="导出融资 BP" hidden>导出我的融资 BP</button>
+        <span style="color:var(--muted);font-size:11px">填写「我的应用」后可导出企业融资 BP，缺失数据显示为「待取数」。</span>
       </div>
     </div>
   </div>
@@ -1151,8 +1154,9 @@
       <div class="agenda"><div class="time">3:30–4:00</div><div class="body"><b>总结与导出（30 分钟）</b><br>主持人导出报告，每位参与者填满意度问卷。</div></div>
     </div>
     <div class="panel" style="margin-bottom:14px">
-      <h2>② 7 角色卡（每张可单独打印）</h2>
+      <h2>② 七方在线角色卡</h2>
       <div class="role-grid" id="role_cards"></div>
+      <p><a class="btn" href="mailto:jitao.dai@163.com?subject=%E8%B5%84%E6%96%99%E7%B4%A2%E5%8F%96%EF%BD%9CPark-ROADS%20%E5%B7%A5%E4%BD%9C%E5%9D%8A%E4%B8%83%E6%96%B9%E8%A7%92%E8%89%B2%E5%8D%A1%EF%BC%88%E5%8D%B0%E7%94%A8%E7%89%88%EF%BC%89&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%81%0D%0A%0D%0A%E6%88%91%E6%83%B3%E7%B4%A2%E5%8F%96%E3%80%8APark-ROADS%20%E5%B7%A5%E4%BD%9C%E5%9D%8A%E4%B8%83%E6%96%B9%E8%A7%92%E8%89%B2%E5%8D%A1%EF%BC%88%E5%8D%B0%E7%94%A8%E7%89%88%EF%BC%89%E3%80%8B%E3%80%82%E8%AF%B7%E5%91%8A%E7%9F%A5%E5%8F%96%E5%BE%97%E8%BF%99%E4%BB%BD%E8%B5%84%E6%96%99%E7%9A%84%E6%96%B9%E5%BC%8F%EF%BC%8C%E8%B0%A2%E8%B0%A2%E3%80%82">致信索取印用角色卡</a></p>
     </div>
     <div class="panel">
       <h2>③ 主持人话术（开场 + 关键引导）</h2>
@@ -1983,6 +1987,9 @@ document.addEventListener('keydown', e => {
    RERUN · 全部图刷新
    ========================================================================= */
 function rerun(){
+  const published = isPublishedReport();
+  document.getElementById('ih_export').hidden = published;
+  document.getElementById('ih_request').hidden = !published;
   const stakeScores = {}, baseScores = {};
   for(const st of STAKES){ stakeScores[st.id] = computeStakeScore(state, st); baseScores[st.id] = 50; }
   // 更新主体卡
@@ -2113,8 +2120,10 @@ function setParkLevel(pY3){
   for(const st of STAKES) for(const idc of st.indicators) ns[idc.id] = pY3;
   applyState(ns);
 }
-function setPaperMean(){ const arr = Object.values(PARKS).map(p=>p.y3); setParkLevel(arr.reduce((a,b)=>a+b,0)/arr.length); }
-function setFullOpen(){ const ns = makeDefaultState(); for(const st of STAKES) for(const idc of st.indicators) ns[idc.id]=90; applyState(ns); }
+const parkLevels = Object.values(PARKS).map(park => park.y3);
+const paperMean = parkLevels.reduce((sum, score) => sum + score, 0) / parkLevels.length;
+function setPaperMean(){ setParkLevel(paperMean); }
+function setFullOpen(){ setParkLevel(SCENARIOS.aggressive.all); }
 function fullReset(){ state = makeDefaultState(); history=[JSON.parse(JSON.stringify(state))]; historyIdx=0; lastChange=null; syncSliders(); rerun(); updateUndoRedo(); }
 
 document.querySelectorAll('[data-park]').forEach(btn => btn.addEventListener('click', () => { clearActive(); btn.classList.add('active'); setParkLevel(PARKS[btn.dataset.park].y3); }));
@@ -2158,17 +2167,29 @@ const SCENARIOS = {
   // 激进改革 = 全开 90
   aggressive:   { all: 90, label: '激进改革' },
 };
+function scenarioState(sc){
+  const values = makeDefaultState();
+  for (const stake of STAKES) {
+    const score = sc.all ?? sc[stake.id] ?? 50;
+    for (const indicator of stake.indicators) values[indicator.id] = score;
+  }
+  return values;
+}
+function indicatorSignature(values){
+  return STAKES.flatMap(stake => stake.indicators.map(indicator => values[indicator.id])).join(',');
+}
+const publishedReports = new Set([
+  makeDefaultState(),
+  ...Object.values(SCENARIOS).map(scenarioState),
+  ...[...parkLevels, paperMean].map(all => scenarioState({all}))
+].map(indicatorSignature));
+function isPublishedReport(){
+  return publishedReports.has(indicatorSignature(state));
+}
 function applyScenario(key){
   const sc = SCENARIOS[key];
   if(!sc) return;
-  const ns = makeDefaultState();
-  for(const st of STAKES) for(const i of st.indicators){
-    if(typeof sc.all === 'number') ns[i.id] = sc.all;
-    else if(typeof sc[st.id] === 'number') ns[i.id] = sc[st.id];
-    else ns[i.id] = 50;
-    ns[i.id+'_lock'] = false;
-  }
-  applyState(ns);
+  applyState(scenarioState(sc));
   // 高亮当前情景按钮
   document.querySelectorAll('.scen-btn').forEach(b => b.classList.toggle('active', b.dataset.scen === key));
   showToast('📚 已加载情景：' + sc.label);
@@ -2339,6 +2360,7 @@ function ihApplyMin(){
 }
 // 导出诊断报告（Markdown）
 function ihExportReport(){
+  if (isPublishedReport()) return;
   const diag = aiDiagnose();
   const grade = getDTSIGrade(diag.d);
   const cards = buildInsightCards(diag);
@@ -3120,7 +3142,16 @@ function loadEmpData() {
   }
 }
 
+function hasCompanyReport(){
+  return Boolean(currentCompany) && WORKBENCHES.some(wb => empData[wb.id]?.app?.trim());
+}
+function updateCompanyReportAction(){
+  const filled = hasCompanyReport();
+  document.getElementById('emp_export').hidden = !filled;
+  document.getElementById('emp_request').hidden = filled;
+}
 function renderWorkbenches() {
+  updateCompanyReportAction();
   const container = document.getElementById('emp_workbenches');
   if (!currentCompany) {
     container.innerHTML = '<p style="color:var(--muted);text-align:center;padding:40px 0">请先输入公司名称并点击「分析企业现状」</p>';
@@ -3165,6 +3196,7 @@ function renderWorkbenches() {
       const wbId = e.target.dataset.wb;
       if (!empData[wbId]) empData[wbId] = { ...WORKBENCH_TEMPLATES[wbId] };
       empData[wbId].app = e.target.value;
+      updateCompanyReportAction();
       saveEmpData();
     });
   });
@@ -3258,10 +3290,7 @@ function clearEmpData() {
 }
 
 function exportSequoiaBP() {
-  if (!currentCompany) {
-    alert('请先分析企业现状');
-    return;
-  }
+  if (!hasCompanyReport()) return;
 
   let content = `# ${currentCompany} 融资路演 BP\n\n`;
   content += `继涛博士中小企业 AI 管理系统生成\n`;
