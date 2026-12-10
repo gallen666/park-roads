@@ -27,26 +27,25 @@ test('十大经营系统保持不变并保留政府与园区入口', () => {
 
 test('其他既有公开页面与核心计算入口保持可用', () => {
   assert.ok(read('growth-os/index.html').includes('Growth OS'));
-  assert.ok(read('empower/index.html').includes('OpenFlowOne 安全升级'));
+  assert.ok(read('empower/index.html').includes('企业经营工作区 · OpenFlowOne'));
   assert.ok(read('book-workbench.js').includes('BookCore'));
   assert.ok(read('book-core.js').includes('metricIds'));
   assert.ok(read('book-data.js').includes('stakeWeight'));
 });
 
-test('政府与园区模块保留建议、虚构与非报价边界', () => {
+test('政府与园区页面提供试点流程、采购核查和清晰标注的演示，移除原有商业条件', () => {
   const page = read('government-parks/index.html');
   for (const marker of [
-    '建议版本 · 非正式采购文件',
-    '不代表既有客户、合同或成效',
-    '建议试点配置',
+    '企业服务试点流程',
+    '采购前的核查事项',
+    '项目范围与验收',
     '完全虚构演示',
     '合成数据',
     '不对应真实企业',
     '不构成经营建议',
-    '人民币30万–60万元',
-    '非正式报价',
-    '不承诺因果成效'
-  ]) assert.ok(page.includes(marker), `缺少真实性标记：${marker}`);
+    '基线、对照口径、观察期和独立复核人'
+  ]) assert.ok(page.includes(marker), `缺少客户信息：${marker}`);
+  assert.doesNotMatch(page, /人民币30万|10%尾款|阶段付款|建议版本|新增独立模块|先做20家企业/);
 });
 
 test('三层治理与高风险禁止用途完整', () => {

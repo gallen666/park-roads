@@ -1,246 +1,72 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="robots" content="noindex,follow">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PDTMM 评估师培训 · 历史方案 | OpenFlowOne</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🎓%3C/text%3E%3C/svg%3E">
-<style>
-  :root{--bg:#0a0e1a;--panel:#0f1424;--line:rgba(255,255,255,.08);--text:#e6eefc;--muted:#8b95a8;--accent:#38bdf8;--gold:#fbbf24;--green:#34d399;--red:#fb7185;--purple:#a78bfa}
-  *{box-sizing:border-box}
-  body{margin:0;background:linear-gradient(180deg,#070b16,#0a0e1a);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.7}
-  .header{position:sticky;top:0;background:rgba(10,14,26,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 20px;z-index:100;display:flex;justify-content:space-between;align-items:center}
-  .logo{font-weight:bold;font-size:16px;color:var(--gold)}
-  .back{font-size:13px;color:var(--accent);text-decoration:none;padding:6px 12px;border:1px solid var(--accent);border-radius:6px}
-  .hero{padding:60px 20px 40px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(251,191,36,.1),transparent 60%)}
-  .hero h1{font-size:44px;margin:0 0 16px;background:linear-gradient(90deg,var(--gold),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-  .hero .sub{font-size:18px;color:var(--muted);max-width:820px;margin:0 auto}
-  .hero .price{margin-top:24px;font-size:28px;color:var(--gold);font-weight:bold}
-  .container{max-width:1100px;margin:0 auto;padding:30px 20px}
-  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:20px}
-  h2{font-size:22px;margin-top:0;color:var(--accent);border-left:4px solid var(--accent);padding-left:12px}
-  h3{font-size:16px;color:var(--gold)}
-  table{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0}
-  th{background:rgba(56,189,248,.1);padding:10px;border:1px solid var(--line);text-align:left;font-weight:600;color:var(--accent)}
-  td{padding:10px;border:1px solid var(--line)}
-  .day-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0}
-  .day-card{padding:18px;border-radius:10px;background:linear-gradient(135deg,rgba(56,189,248,.06),rgba(251,191,36,.04));border:1px solid rgba(56,189,248,.2)}
-  .day-card .d{font-size:24px;font-weight:bold;color:var(--accent);margin-bottom:4px}
-  .day-card .t{font-size:14px;color:var(--gold);font-weight:bold;margin-bottom:8px}
-  .day-card .body{font-size:12.5px;color:var(--muted);line-height:1.6}
-  .audience-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0}
-  .aud-card{padding:14px;background:rgba(255,255,255,.02);border-radius:8px;border-left:3px solid var(--accent);font-size:13px}
-  .aud-card b{color:var(--gold);display:block;margin-bottom:4px}
-  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-  .btn{padding:12px 24px;border-radius:8px;text-decoration:none;font-size:13.5px;font-weight:600;display:inline-block;transition:transform 0.2s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn.primary{background:linear-gradient(135deg,var(--gold),#f59e0b);color:#0a0e1a}
-  .btn.outline{background:transparent;border:1.5px solid var(--accent);color:var(--accent)}
-  .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0}
-  .price-card{padding:16px;background:rgba(255,255,255,.02);border-radius:10px;border:1px solid var(--line);text-align:center}
-  .price-card .label{font-size:12px;color:var(--muted);margin-bottom:6px}
-  .price-card .price{font-size:22px;color:var(--gold);font-weight:bold}
-  .price-card .note{font-size:11px;color:var(--muted);margin-top:6px}
-  .footer{padding:30px 20px;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:40px}
-  .badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:bold;margin-left:8px}
-  .badge.hot{background:rgba(251,113,133,.15);color:#fb7185}
-  .badge.gold{background:rgba(251,191,36,.15);color:var(--gold)}
-  .step-flow{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:center;justify-content:center}
-  .step{padding:12px 16px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.3);border-radius:8px;font-size:12.5px;text-align:center;min-width:110px}
-  .step b{display:block;color:var(--accent);font-size:13px;margin-bottom:2px}
-  .arrow{color:var(--accent);font-size:18px}
-</style>
-<link rel="stylesheet" href="/material-history/legacy.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <title>PDTMM 评估师培训 · OpenFlowOne</title>
+  <meta name="description" content="五天四十学时的园区数字化转型成熟度评估课程，涵盖指标加权、现场取证、报告编写及交叉复核。">
+  <style>
+    :root { color-scheme:dark; --bg:#0a1019; --panel:#101b2b; --line:#293b52; --ink:#e5edf6; --dim:#a6b8cc; --blue:#7dd3fc; --gold:#f5c576 }
+    * { box-sizing:border-box }
+    html { scroll-padding-top:18px }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.7 system-ui,"PingFang SC","Microsoft YaHei",sans-serif }
+    a { color:var(--blue); text-underline-offset:4px }
+    a:hover { color:white } a:focus-visible { outline:3px solid var(--gold); outline-offset:4px }
+    .wrap { width:min(1120px,calc(100% - 48px)); margin:auto }
+    .mast { border-bottom:1px solid var(--line); background:#0c1420 }
+    .mast .wrap,.nav,.actions { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center }
+    .mast .wrap { justify-content:space-between; min-height:64px; padding-block:8px }
+    .brand { font-weight:750; text-decoration:none; color:var(--ink) } .nav a { text-decoration:none; font-size:.92rem }
+    .hero { padding:clamp(32px,5vw,64px) 0 20px } h1 { margin:0; font-size:clamp(2rem,4.2vw,3.25rem); line-height:1.2; letter-spacing:-.035em }
+    .hero p { margin:14px 0; max-width:48em; color:var(--dim); font-size:1.05rem }
+    h2 { margin:0 0 10px; font-size:clamp(1.2rem,2.1vw,1.55rem); line-height:1.4 } h3 { margin:0 0 5px; font-size:1.06rem }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:clamp(16px,2.4vw,26px); margin-bottom:14px }
+    .panel p,.panel li { color:#c8d6e3 } .panel p { margin:8px 0 } .panel p:last-child { margin-bottom:0 }
+    .panel ul,.panel ol { margin:8px 0 3px; padding-left:1.45rem } .panel li+li { margin-top:4px }
+    .example { padding:8px 14px; background:#182638; border-left:3px solid var(--gold) }
+    .actions a { display:inline-block; text-decoration:none; font-weight:650; padding:7px 13px; border:1px solid #36536d; border-radius:7px }
+    footer { border-top:1px solid var(--line); padding:20px 0; margin-top:24px; color:var(--dim); font-size:.9rem } footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px }
+    @media(max-width:640px) { .wrap { width:calc(100% - 28px) } .mast .wrap { align-items:flex-start } .nav { gap:3px 12px } .nav a { font-size:.85rem } }
+     .day { display:grid; grid-template-columns:60px minmax(0,1fr); gap:16px; padding:16px 0; border-bottom:1px solid var(--line) }
+    .day:last-child { border-bottom:0; padding-bottom:0 } .day .label { color:var(--gold); font-size:.9rem; font-weight:700 }
+    .day p { margin:0 } .materials a { font-size:.94rem }
+    @media(max-width:520px) { .day { grid-template-columns:49px minmax(0,1fr); gap:10px } }
+  </style>
 </head>
 <body>
-
-<div class="header">
-  <div class="logo">🎓 PDTMM 评估师培训 · 历史课程</div>
-  <a class="back" href="./index.html#service">← 返回 Park-ROADS 主站</a>
-</div>
-
-<aside class="legacy-note" aria-label="历史版本说明"><div><strong>文献档案 · 2026 年 6 月方案</strong><p>正文保存了五天四十学时的课程、大纲、报名设想和当年拟议学费。当前开班、收费和发证安排均待确认。 原文中的价格、资质、监管认可及查验服务均为当时的设计，相关实施情况尚待核实。</p><nav aria-label="相关资料"><a href="/material-history/">PDTMM 资料中心</a><a href="/material-history/#documents">索取配套文档</a><a href="/park-standard/">现行园区标准与自评</a><a href="/#thesis">书稿方法与研究说明</a></nav></div></aside>
-<div class="hero">
-  <h1>PDTMM 认证师培训 · 历史方案</h1>
-  <div class="sub">Certified Professional Assessor of PDTMM (CPA-PDTMM)<br>5 天集中训练 · 通过考核获 Park-ROADS 颁发的官方资格证书 · 凭此资格参与 PDTMM 1.0 认证项目</div>
-  <div class="price">历史拟价 ¥4.8 万/人</div>
-</div>
-
-<div class="container">
-
-  <!-- 核心价值 -->
-  <div class="panel">
-    <h2>🌟 为什么要拿 CPA-PDTMM？</h2>
-    <div class="audience-grid">
-      <div class="aud-card">
-        <b>① 行业稀缺资格</b>
-        中国唯一产业园数字化转型成熟度评估官方资质，3 年内总持证 < 300 人。
+  <header class="mast"><div class="wrap">
+    <a class="brand" href="/">OpenFlowOne</a>
+    <nav class="nav" aria-label="主导航"><a href="/pdtmm/">PDTMM 资料中心</a><a href="/park-standard/">园区标准与自评</a></nav>
+  </div></header>
+  <main class="wrap">
+    <header class="hero">
+      <h1>PDTMM 评估师培训</h1>
+      <p>围绕一次园区评估，练习界定范围、取得证据、计算 DTSI 和写出可复核的报告。课程适合园区运营和数字化负责人、主管部门工作人员，以及参与调研、咨询和评估的人员。</p>
+      <div class="actions"><a href="#course">查看课程安排</a><a href="#course-materials">索取课程资料</a></div>
+    </header>
+    <section class="panel" id="course">
+      <h2>课程安排 · 5 天，40 学时</h2>
+      <div class="day"><span class="label" lang="en">Day 1</span><div><h3>成熟度与利益相关方</h3><p>了解成熟度评价的用途，区分七方主体，确定园区范围、评估期及预期使用报告的人。</p></div></div>
+      <div class="day"><span class="label" lang="en">Day 2</span><div><h3>DTSI 与 AHP 权重</h3><p>阅读 35 项指标和七方权重，练习用层次分析法检查判断矩阵的一致性。按给定分数计算主体指数与 DTSI，再核对自评等级。</p></div></div>
+      <div class="day"><span class="label" lang="en">Day 3</span><div><h3>现场评估与访谈</h3><p>根据指标准备取证清单，练习访谈和现场核验，记录材料编号、观测期间及评分理由。</p></div></div>
+      <div class="day"><span class="label" lang="en">Day 4</span><div><h3>编写评估报告</h3><p>整理七方得分、差距和证据索引，用图表解释优先改进的事项，为每项建议列出责任人和复核条件。</p></div></div>
+      <div class="day"><span class="label" lang="en">Day 5</span><div><h3>综合评估练习</h3><p>针对同一组练习资料独立完成评分和报告，并交叉复核。说明分歧来自哪一项观测或换算规则，据此修订工作底稿。</p></div></div>
+    </section>
+    <section class="panel">
+      <h2>练习成果</h2>
+      <ul><li>一份指标取证清单，列明资料来源、观察期间和待补信息。</li><li>一套评分底稿，可根据记录的权重和换算依据复算每项得分。</li><li>一份园区评估练习报告，说明七方差距、改进事项及复核安排。</li></ul>
+    </section>
+    <section class="panel" id="course-materials">
+      <h2>课程资料 · 致信索取</h2>
+      <div class="actions materials">
+          <a href="mailto:jitao.dai@163.com?subject=%E8%B5%84%E6%96%99%E7%B4%A2%E5%8F%96%EF%BD%9CPDTMM%20%E8%AE%A4%E8%AF%81%E5%B8%88%E5%9F%B9%E8%AE%AD%E8%AF%BE%E7%A8%8B%E5%A4%A7%E7%BA%B2&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%81%0D%0A%0D%0A%E6%88%91%E6%83%B3%E7%B4%A2%E5%8F%96%E3%80%8APDTMM%20%E8%AE%A4%E8%AF%81%E5%B8%88%E5%9F%B9%E8%AE%AD%E8%AF%BE%E7%A8%8B%E5%A4%A7%E7%BA%B2%E3%80%8B%E3%80%82%E8%AF%B7%E5%91%8A%E7%9F%A5%E5%8F%96%E5%BE%97%E8%BF%99%E4%BB%BD%E8%B5%84%E6%96%99%E7%9A%84%E6%96%B9%E5%BC%8F%EF%BC%8C%E8%B0%A2%E8%B0%A2%E3%80%82">致信索取《PDTMM 认证师培训课程大纲》</a>
+          <a href="mailto:jitao.dai@163.com?subject=%E8%B5%84%E6%96%99%E7%B4%A2%E5%8F%96%EF%BD%9CPDTMM%20%E8%AE%A4%E8%AF%81%E5%B8%88%E5%9F%B9%E8%AE%AD%E6%89%8B%E5%86%8C&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%81%0D%0A%0D%0A%E6%88%91%E6%83%B3%E7%B4%A2%E5%8F%96%E3%80%8APDTMM%20%E8%AE%A4%E8%AF%81%E5%B8%88%E5%9F%B9%E8%AE%AD%E6%89%8B%E5%86%8C%E3%80%8B%E3%80%82%E8%AF%B7%E5%91%8A%E7%9F%A5%E5%8F%96%E5%BE%97%E8%BF%99%E4%BB%BD%E8%B5%84%E6%96%99%E7%9A%84%E6%96%B9%E5%BC%8F%EF%BC%8C%E8%B0%A2%E8%B0%A2%E3%80%82">致信索取《PDTMM 认证师培训手册》</a>
+          <a href="mailto:jitao.dai@163.com?subject=%E8%B5%84%E6%96%99%E7%B4%A2%E5%8F%96%EF%BD%9CCPA-PDTMM%20%E8%AF%84%E4%BC%B0%E5%B8%88%E8%AF%81%E4%B9%A6%E6%A0%B7%E5%BC%A0&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%81%0D%0A%0D%0A%E6%88%91%E6%83%B3%E7%B4%A2%E5%8F%96%E3%80%8ACPA-PDTMM%20%E8%AF%84%E4%BC%B0%E5%B8%88%E8%AF%81%E4%B9%A6%E6%A0%B7%E5%BC%A0%E3%80%8B%E3%80%82%E8%AF%B7%E5%91%8A%E7%9F%A5%E5%8F%96%E5%BE%97%E8%BF%99%E4%BB%BD%E8%B5%84%E6%96%99%E7%9A%84%E6%96%B9%E5%BC%8F%EF%BC%8C%E8%B0%A2%E8%B0%A2%E3%80%82">致信索取《CPA-PDTMM 评估师证书样张》</a>
+          <a href="mailto:jitao.dai@163.com?subject=%E8%B5%84%E6%96%99%E7%B4%A2%E5%8F%96%EF%BD%9CPDTMM%201.0%20%E6%A0%87%E5%87%86%E4%BB%8B%E7%BB%8D&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%81%0D%0A%0D%0A%E6%88%91%E6%83%B3%E7%B4%A2%E5%8F%96%E3%80%8APDTMM%201.0%20%E6%A0%87%E5%87%86%E4%BB%8B%E7%BB%8D%E3%80%8B%E3%80%82%E8%AF%B7%E5%91%8A%E7%9F%A5%E5%8F%96%E5%BE%97%E8%BF%99%E4%BB%BD%E8%B5%84%E6%96%99%E7%9A%84%E6%96%B9%E5%BC%8F%EF%BC%8C%E8%B0%A2%E8%B0%A2%E3%80%82">致信索取《PDTMM 1.0 标准介绍》</a>
       </div>
-      <div class="aud-card">
-        <b>② 高收入项目入场券</b>
-        持证后参与 PDTMM 正式项目，单次评估师酬劳 ¥3-15 万。
-      </div>
-      <div class="aud-card">
-        <b>③ 学术界 + 产业界双背书</b>
-        基于 CMMI / DCMM / DTSI / AHP / OpenX@X 五大方法论。
-      </div>
-      <div class="aud-card">
-        <b>④ 国家标准制定参与权</b>
-        优秀学员可参与 PDTMM 国家标准报批稿编写。
-      </div>
-    </div>
-  </div>
-
-  <!-- 5 天课程 -->
-  <div class="panel">
-    <h2>📅 5 天集中训练 <span class="badge gold">40 学时</span></h2>
-    <div class="day-grid">
-      <div class="day-card">
-        <div class="d">Day 1</div>
-        <div class="t">基础理论</div>
-        <div class="body">PDTMM 1.0 全景 · 5 大学术支柱 · 5 级成熟度框架 · 利益相关方理论案例</div>
-      </div>
-      <div class="day-card">
-        <div class="d">Day 2</div>
-        <div class="t">DTSI + AHP 实操</div>
-        <div class="body">DTSI 公式 · 35 滑杆指标详解 · AHP 层次分析法手把手 · Excel 一致性校验</div>
-      </div>
-      <div class="day-card">
-        <div class="d">Day 3</div>
-        <div class="t">评估流程</div>
-        <div class="body">5 步认证流程 · 4 大数据采集 · 专家会诊主持 · 现场审计 SOP + 访谈</div>
-      </div>
-      <div class="day-card">
-        <div class="d">Day 4</div>
-        <div class="t">报告与证书</div>
-        <div class="body">100 页报告结构 · 数据可视化 · OpenX@X 改善路线图 · 区块链上链</div>
-      </div>
-      <div class="day-card">
-        <div class="d">Day 5</div>
-        <div class="t">结业考核</div>
-        <div class="body">上午笔试（100 题）· 下午实操（独立完成评估）· 晚间颁证仪式</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 招生对象 -->
-  <div class="panel">
-    <h2>👥 招生对象</h2>
-    <table>
-      <thead><tr><th>#</th><th>适合人群</th><th>典型背景</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td><b>政府主管部门官员</b></td><td>发改 / 工信 / 商务 / 自贸局数字化主管</td></tr>
-        <tr><td>2</td><td><b>园区运营商高管</b></td><td>国家级 / 省级开发区数字化总监</td></tr>
-        <tr><td>3</td><td><b>咨询机构顾问</b></td><td>麦肯锡 / 德勤 / 普华永道 / 埃森哲 数字化业务线</td></tr>
-        <tr><td>4</td><td><b>投资机构分析师</b></td><td>REITs / 产业基金 / 一级市场园区赛道</td></tr>
-        <tr><td>5</td><td><b>学术研究人员</b></td><td>商学院 / 公共管理学院数字化方向博士及以上</td></tr>
-        <tr><td>6</td><td><b>大型企业 CDO</b></td><td>拟入驻产业园区的总部数字化负责人</td></tr>
-      </tbody>
-    </table>
-
-    <h3 style="margin-top:18px">入学要求</h3>
-    <ul style="font-size:13px;line-height:1.9">
-      <li>本科及以上学历（含同等学力）</li>
-      <li>≥ 5 年工作经验（数字化 / 园区 / 咨询 / 投资任一领域）</li>
-      <li>至少 1 封行业内副高及以上推荐信</li>
-      <li>通过 Park-ROADS 30 分钟入学面试</li>
-    </ul>
-  </div>
-
-  <!-- 收费标准 -->
-  <div class="panel">
-    <h2>💰 收费标准</h2>
-    <div class="price-grid">
-      <div class="price-card">
-        <div class="label">标准学费</div>
-        <div class="price">¥4.8 万</div>
-        <div class="note">个人报名</div>
-      </div>
-      <div class="price-card">
-        <div class="label">企业团报 ≥ 3 人</div>
-        <div class="price">¥4.2 万</div>
-        <div class="note">9 折优惠</div>
-      </div>
-      <div class="price-card">
-        <div class="label">学术 / 政府</div>
-        <div class="price">¥3.5 万</div>
-        <div class="note">7 折优惠</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 报名流程 -->
-  <div class="panel">
-    <h2>📝 报名流程</h2>
-    <div class="step-flow">
-      <div class="step"><b>Step 1</b>在线报名表</div>
-      <div class="arrow">→</div>
-      <div class="step"><b>Step 2</b>资格初审<br>5 工作日</div>
-      <div class="arrow">→</div>
-      <div class="step"><b>Step 3</b>入学面试<br>30 分钟</div>
-      <div class="arrow">→</div>
-      <div class="step"><b>Step 4</b>录取 + 缴费<br>开课前 30 天</div>
-      <div class="arrow">→</div>
-      <div class="step"><b>Step 5</b>预习资料<br>开课前 7 天</div>
-      <div class="arrow">→</div>
-      <div class="step"><b>Step 6</b>5 天集中培训</div>
-      <div class="arrow">→</div>
-      <div class="step" style="background:rgba(251,191,36,.15);border-color:var(--gold)"><b>Step 7</b>颁证 + 校友网</div>
-    </div>
-  </div>
-
-  <!-- 配套资料 -->
-  <div class="panel" style="border:2px solid rgba(251,191,36,.4);background:linear-gradient(135deg,rgba(251,191,36,.05),rgba(56,189,248,.03))">
-    <h2>完整资料 · 致信索取</h2>
-    <div class="cta-row">
-      <a class="btn primary" href="mailto:jitao.dai@163.com?subject=%E8%B5%84%E6%96%99%E7%B4%A2%E5%8F%96%EF%BD%9CPDTMM%20%E8%AE%A4%E8%AF%81%E5%B8%88%E5%9F%B9%E8%AE%AD%E8%AF%BE%E7%A8%8B%E5%A4%A7%E7%BA%B2&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%81%0D%0A%0D%0A%E6%88%91%E6%83%B3%E7%B4%A2%E5%8F%96%E3%80%8APDTMM%20%E8%AE%A4%E8%AF%81%E5%B8%88%E5%9F%B9%E8%AE%AD%E8%AF%BE%E7%A8%8B%E5%A4%A7%E7%BA%B2%E3%80%8B%E3%80%82%E8%AF%B7%E5%91%8A%E7%9F%A5%E5%8F%96%E5%BE%97%E8%BF%99%E4%BB%BD%E8%B5%84%E6%96%99%E7%9A%84%E6%96%B9%E5%BC%8F%EF%BC%8C%E8%B0%A2%E8%B0%A2%E3%80%82">致信索取《PDTMM 认证师培训课程大纲》</a>
-      <a class="btn primary" href="mailto:jitao.dai@163.com?subject=%E8%B5%84%E6%96%99%E7%B4%A2%E5%8F%96%EF%BD%9CPDTMM%20%E8%AE%A4%E8%AF%81%E5%B8%88%E5%9F%B9%E8%AE%AD%E6%89%8B%E5%86%8C&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%81%0D%0A%0D%0A%E6%88%91%E6%83%B3%E7%B4%A2%E5%8F%96%E3%80%8APDTMM%20%E8%AE%A4%E8%AF%81%E5%B8%88%E5%9F%B9%E8%AE%AD%E6%89%8B%E5%86%8C%E3%80%8B%E3%80%82%E8%AF%B7%E5%91%8A%E7%9F%A5%E5%8F%96%E5%BE%97%E8%BF%99%E4%BB%BD%E8%B5%84%E6%96%99%E7%9A%84%E6%96%B9%E5%BC%8F%EF%BC%8C%E8%B0%A2%E8%B0%A2%E3%80%82">致信索取《PDTMM 认证师培训手册》</a>
-      <a class="btn outline" href="mailto:jitao.dai@163.com?subject=%E8%B5%84%E6%96%99%E7%B4%A2%E5%8F%96%EF%BD%9CCPA-PDTMM%20%E8%AF%84%E4%BC%B0%E5%B8%88%E8%AF%81%E4%B9%A6%E6%A0%B7%E5%BC%A0&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%81%0D%0A%0D%0A%E6%88%91%E6%83%B3%E7%B4%A2%E5%8F%96%E3%80%8ACPA-PDTMM%20%E8%AF%84%E4%BC%B0%E5%B8%88%E8%AF%81%E4%B9%A6%E6%A0%B7%E5%BC%A0%E3%80%8B%E3%80%82%E8%AF%B7%E5%91%8A%E7%9F%A5%E5%8F%96%E5%BE%97%E8%BF%99%E4%BB%BD%E8%B5%84%E6%96%99%E7%9A%84%E6%96%B9%E5%BC%8F%EF%BC%8C%E8%B0%A2%E8%B0%A2%E3%80%82">致信索取《CPA-PDTMM 评估师证书样张》</a>
-      <a class="btn outline" href="mailto:jitao.dai@163.com?subject=%E8%B5%84%E6%96%99%E7%B4%A2%E5%8F%96%EF%BD%9CPDTMM%201.0%20%E6%A0%87%E5%87%86%E4%BB%8B%E7%BB%8D&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%81%0D%0A%0D%0A%E6%88%91%E6%83%B3%E7%B4%A2%E5%8F%96%E3%80%8APDTMM%201.0%20%E6%A0%87%E5%87%86%E4%BB%8B%E7%BB%8D%E3%80%8B%E3%80%82%E8%AF%B7%E5%91%8A%E7%9F%A5%E5%8F%96%E5%BE%97%E8%BF%99%E4%BB%BD%E8%B5%84%E6%96%99%E7%9A%84%E6%96%B9%E5%BC%8F%EF%BC%8C%E8%B0%A2%E8%B0%A2%E3%80%82">PDTMM 1.0 标准介绍 · 致信索取</a>
-    </div>
-  </div>
-
-  <!-- 师资 -->
-  <div class="panel">
-    <h2>👨‍🏫 师资团队</h2>
-    <table>
-      <thead><tr><th>角色</th><th>背景</th></tr></thead>
-      <tbody>
-        <tr><td><b>首席讲师</b></td><td>Park-ROADS 学术委员 · 5 大方法论原创者</td></tr>
-        <tr><td><b>首席评估师</b></td><td>Park-ROADS 高级合伙人 · 10+ 年园区运营经验</td></tr>
-        <tr><td><b>客座教授</b></td><td>3-5 位行业专家 · REITs / IPO / 政府智库背景</td></tr>
-        <tr><td><b>助教团队</b></td><td>上届优秀学员 · 协助实操与作业批改</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- 持续发展 -->
-  <div class="panel">
-    <h2>♾ 持续发展：CPA-PDTMM 校友网络</h2>
-    <p style="font-size:13px">资格证书有效期 3 年，期间需：</p>
-    <ul style="font-size:13px;line-height:1.9">
-      <li>年度复训 16 学时（线上 / 线下任选）</li>
-      <li>每 3 年至少参与 1 个完整 PDTMM 认证项目</li>
-      <li>每年提交 1 篇 ≥ 3,000 字行业研究稿件</li>
-      <li>缴纳年度会员费 ¥3,000</li>
-    </ul>
-    <p style="font-size:13px;margin-top:10px">CPA-PDTMM 校友享受以下福利：</p>
-    <ul style="font-size:13px;line-height:1.9">
-      <li>优先参与 PDTMM 正式认证项目（单次酬劳 ¥3-15 万）</li>
-      <li>免费参加 Park-ROADS 年度论坛</li>
-      <li>优秀者参与 PDTMM 国家标准编写</li>
-      <li>校友内推机会 + 全行业人脉网络</li>
-    </ul>
-  </div>
-
-</div>
-
-<div class="footer">
-  PDTMM 认证师培训项目 · Park-ROADS 团队 © 2026<br>
-  CPA-PDTMM Certified Professional Assessor Training Program<br>
-  <a href="./index.html" style="color:var(--accent);text-decoration:none">← 返回 Park-ROADS 主站</a>
-</div>
-
+    </section>
+  </main>
+  <footer><div class="wrap"><span>OpenFlowOne · 园区数字化转型</span><a href="/rights/">内容使用与第三方权利</a></div></footer>
 </body>
 </html>

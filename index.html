@@ -618,7 +618,7 @@
   .method-row .m2{color:var(--accent2)}
   .method-row .m3{color:var(--muted);line-height:1.6}
 
-  /* ============ PRINT STYLES (v1.2 修复) ============ */
+  /* ============ PRINT STYLES ============ */
   [hidden].btn{display:none}
   @media print {
     body{background:#fff;color:#000;font-size:10pt}
@@ -679,26 +679,25 @@
 <header class="topbar" role="banner">
   <div class="logo" data-go="home" role="button" tabindex="0" aria-label="Park-ROADS 首页">
     🛠 <span>Park-<span class="accent">ROADS</span></span>
-    <span class="ver" aria-label="版本 1.9">v1.9</span>
   </div>
   <nav role="navigation" aria-label="主导航">
     <span class="navlink active" data-go="home" role="button" tabindex="0" aria-label="首页" aria-current="page">首页</span>
     <span class="navlink" data-go="sandbox" role="button" tabindex="0" aria-label="政策沙盘 — 35 指标实时仿真">政策沙盘</span>
     <span class="navlink" data-go="method" role="button" tabindex="0" aria-label="方法论 — DTSI 与 AHP 解释">方法论</span>
-    <span class="navlink" data-go="thesis" role="button" tabindex="0" aria-label="书稿方法 — 版本、研究与工具说明">📖 书稿方法</span>
-    <span class="navlink" data-go="cases" role="button" tabindex="0" aria-label="案例库 — 历史参考与情景演示">案例库</span>
+    <span class="navlink" data-go="thesis" role="button" tabindex="0" aria-label="书稿方法 — 五步法与评价工具">📖 书稿方法</span>
+    <span class="navlink" data-go="cases" role="button" tabindex="0" aria-label="案例库 — 书中案例与情景演示">案例库</span>
     <span class="navlink" data-go="survey" role="button" tabindex="0" aria-label="调查问卷 — 平台节选练习">📋 调查问卷</span>
     <span class="navlink" data-go="insight" role="button" tabindex="0" aria-label="实时治理洞察 — 规则辅助诊断">📐 规则诊断</span>
     <a class="navlink" href="/management-os/" role="link" aria-label="十大经营系统 — 中小企业 AI 经营设计">十大经营系统</a>
     <a class="navlink" href="/government-parks/" role="link" aria-label="政府与园区建议版 — 城市中小企业经营改善方案">政府与园区</a>
     <a class="navlink" href="/park-standard/">园区标准</a>
-    <a class="navlink" href="/material-history/">PDTMM 资料中心</a>
+    <a class="navlink" href="/pdtmm/">PDTMM 资料中心</a>
     <a class="navlink" href="/growth-os/" role="link" aria-label="Growth OS — 中小企业 AI 经营操作系统">Growth OS</a>
     <a class="navlink" href="/legalflow/" aria-label="律序合同审查">律序合同审查</a>
     <a class="navlink" href="/finance/">财务管理审查</a>
     <a class="navlink" href="/contact/?intent=review&amp;source=homepage" role="link" aria-label="联系与预约 — 申请方案评审或采购材料">联系与预约</a>
     <span class="navlink" data-go="workshop" role="button" tabindex="0" aria-label="工作坊指南 — 4 小时 7 角色">工作坊指南</span>
-    <span class="navlink" data-go="service" role="button" tabindex="0" aria-label="五位一体产品架构 — 园区数字化诊疗体系">🏥 服务体系</span>
+    <span class="navlink" data-go="service" role="button" tabindex="0" aria-label="园区诊断与复评服务">园区诊断服务</span>
     <span class="navlink" data-go="about" role="button" tabindex="0" aria-label="关于 Park-ROADS">关于</span>
   </nav>
   <div class="toolbar-actions" id="sandbox_actions" style="display:none" role="toolbar" aria-label="沙盘操作工具栏">
@@ -725,13 +724,13 @@
     <div class="eyebrow">DIGITAL TRANSFORMATION STAKEHOLDER INDEX · POLICY SANDBOX</div>
     <h1 class="headline">让园区各方的诉求，<br>进入同一张<span class="glow">决策沙盘</span>。</h1>
     <p class="lead">
-      Park-ROADS 让政府、园区、资本、企业、科研、人才、社区——七类利益相关方第一次能在<b>同一张沙盘</b>上看到自己的诉求与园区数字化转型升级指数（DTSI）的实时关系。<br>
+      政府、资产持有方、运营方、企业、科研院所、员工和居民可以在<b>同一张沙盘</b>上比较各项输入对园区数字化转型升级指数（DTSI）的影响。<br>
       沙盘交互参考 <a href="https://en-roads.climateinteractive.org/" target="_blank">En-ROADS</a>。
     </p>
     <div class="cta-row">
       <button class="btn primary" data-go="sandbox">🎯 立即进入政策沙盘</button>
       <a class="btn" href="/park-standard/#assessment">园区标准自评</a>
-      <a class="btn" href="/material-history/">PDTMM 资料中心</a>
+      <a class="btn" href="/pdtmm/">PDTMM 资料中心</a>
       <button class="btn" data-go="method">📐 了解 DTSI 方法论</button>
       <button class="btn" data-go="cases">🏛 查看案例参考</button>
       <a class="btn" href="/legalflow/">⚖️ 律序合同审查</a>
@@ -812,7 +811,7 @@
       <div class="canvas-wrap"><canvas id="ch_stakes"></canvas></div>
     </div>
     <div class="top-panel">
-      <h3>② 旧版简化动态演示（非正式 X-Flow）<span class="pill">SD</span></h3>
+      <h3>② 60 个月情景曲线<span class="pill">SD</span></h3>
       <div class="canvas-wrap"><canvas id="ch_dtsi"></canvas></div>
     </div>
     <div class="dtsi-headline">
@@ -839,7 +838,7 @@
 
   <!-- 工具行 -->
   <div class="tool-row">
-    <span class="badge">历史案例参考</span>
+    <span class="badge">案例参考值</span>
     <button class="btn sm" data-park="A">A · 62.1%</button>
     <button class="btn sm" data-park="B">B · 65.4%</button>
     <button class="btn sm" data-park="C">C · 50.3%</button>
@@ -863,7 +862,7 @@
       <div class="canvas-wrap"><canvas id="ch_radar"></canvas></div>
     </div>
     <div class="chart-card">
-      <h3>案例三期汇总（历史参考）</h3>
+      <h3>书中案例三期指数</h3>
       <div class="canvas-wrap"><canvas id="ch_parks"></canvas></div>
     </div>
     <div class="chart-card">
@@ -919,60 +918,60 @@
   </div>
 </section>
 
-<!-- ========== THESIS DECODE (论文拆解 · 决策者版) ========== -->
-<section id="thesis" class="section"><div class="container"><h1 class="page-title">书稿方法与平台实现</h1><aside aria-label="书稿版本与工具说明" style="margin-bottom:18px;border-radius:10px;padding:14px 22px;background:#152d39;border-bottom:1px solid #38bdf8;line-height:1.8"><b>《数字生产力：未来园区的价值重构》配套平台 · 2026-10-18 书稿修订口径</b><br><a href="book-workbench.html" style="color:#7dd3fc">进入五步法工作台：需求 → 目标 → 指数评估 → 动态模拟 → 动态调整</a><br><small>政策沙盘中的滑杆和时序曲线为情景演示；默认 50% 是演示假设。X-Flow 完整方程、35 项换算和五级阈值尚待确认，暂不输出正式预测、成熟度认证或实测结论。</small></aside><p class="page-sub">书稿版本、研究来源、五步法工作台与模型评价说明统一在本模块查阅。</p><div class="panel" style="margin-bottom:14px"><h2>以七方共治组织决策</h2><p>数字化转型不只看物业或企业收益。地方政府、资产持有方、园区运营方、入驻企业、科研院所、员工与居民均有独立的一级指数与权重。DTSI 为 Digital Transformation Stakeholder Index；35项三级指标先换算为0—100%，再逐层加权。权重版本固定，单次个人偏好不覆盖标准权重。</p><p>书中五步法依次为识别需求、确立目标、指数评估、动态模拟、动态调整。平台服务链和商业交付阶段是另一种组织方式，不能替代五步法。</p><a class="btn primary" href="book-workbench.html">进入可记录、可比较、可复评的五步法工作台</a></div><div class="panel" style="margin-bottom:14px"><h2>书稿与平台版本对照</h2><p>当前依据：10 月 12 日书稿，13 章、附录 A—E，PDF 共 276 页，采用作者 10 月 18 日已确认修订。历史博士论文的页码与附录 A—J 不作为本版定位。公开平台的需求问卷为节选演示，不声称逐字完整复刻书稿。</p><div class="chap-grid"><div class="chap-card"><b>1—3</b><h3>数字生产力、国家战略与园区之变</h3><p>正文 p5—55</p></div><div class="chap-card"><b>4—6</b><h3>理论基础、七方共治、从需求到目标</h3><p>正文 p62—112</p></div><div class="chap-card"><b>7</b><h3>DTSI 指数、AHP 与权重</h3><p>正文 p120—145；表7-1—7-8</p></div><div class="chap-card"><b>8</b><h3>系统动力学与 X-Flow 模型</h3><p>正文 p148—161</p></div><div class="chap-card"><b>9</b><h3>平台化转型五步法</h3><p>正文 p166—178</p></div><div class="chap-card"><b>10</b><h3>案例应用及验证边界</h3><p>正文 p183—190</p></div><div class="chap-card"><b>11—13</b><h3>价值重构、伦理与数字文明</h3><p>正文 p194—248</p></div><div class="chap-card"><b>附录 A—E</b><h3>指标表、问卷与案例/模型/术语材料</h3><p>正文 p258—263；附录A跨p258—259</p></div></div><p><a href="book-workbench.html">按书中五步法进入工作台</a></p></div><div class="panel" style="margin-bottom:14px"><h2>科学验证与证据状态</h2><p>以下结果尚未附可复核报告，统一标为待核验。AHP 的低 CR 只表明判断矩阵内部一致性，不能证明专家共识、量表效度、推广有效性或因果效果。</p><table class="tbl"><tr><th>验证内容</th><th>所需证据</th><th>状态</th></tr><tr><td>问卷信度</td><td>题项、样本口径、α/重测计算及脱敏数据</td><td>待核验</td></tr><tr><td>构念效度</td><td>CFA、因子载荷、HTMT 及区分效度报告；不等同于因果内部效度</td><td>待核验</td></tr><tr><td>稳健性与外部验证</td><td>权重/参数扰动、留出园区、误差和不确定性报告</td><td>待核验</td></tr><tr><td>伦理及独立性</td><td>知情同意、审批文件、利益披露与独立评估安排</td><td>待核验</td></tr></table></div><div class="panel" style="margin-bottom:14px"><h2>当前边界</h2><p>已完成作者确认权重与计算修正、证据台账和人工行动/复评流程。X-Flow完整方程和参数、35项原始观测换算、五级评价阈值待作者另行确认；现有沙盘仅为演示。</p></div><h2 class="page-title" style="margin-top:28px">研究来源与工具说明</h2><div class="panel" style="margin-bottom:14px">
-      <h2>📚 学术基础</h2>
-      <div class="about-cite">
-        <b>戴继涛 (2025).</b> 传统商业园区数字化转型升级中的挑战和对策——基于 OpenX@X 平台的实证研究. <i>历史研究稿；书目信息与学术状态待核验。</i><br>
-
-      </div>
-      <p style="font-size:12.5px;color:var(--muted);line-height:1.8;margin-top:6px">论文核心：DTSI（数字化转型升级指数）+ 7 主体 35 指标 + AHP 权重 + X-Flow Dynamics 系统动力学。回收 300 份、有效 286 份，七方7×7群体矩阵CR=0.0285（书稿值），5 个园区汇总材料，原始记录待核验。</p>
-    </div><div class="panel" style="margin-bottom:14px"><h2>样本、修订与研究独立性</h2><p>每方下面 5 个指标，作者确认的清洗口径：回收 300 份，剔除缺失 9 份，再剔除 CR 超限 5 份，有效 286 份。权重采用本轮书稿确认值；尚未复核原始问卷。</p><p>本轮按作者已确认修订同步权重，未对原始研究记录作独立核验。作者团队同时参与平台开发与研究，存在利益相关关系。书稿标准权重不被单次个人情景偏好覆盖。</p><p>问卷工具是平台节选练习，工具编号不对应本版书稿附录；历史24行考察方法节选不等于正式35项指标换算规范。需求记录不直接转换为绩效。</p></div><div class="panel" style="margin-bottom:14px">
-      <h2>④ AHP 一致性检验（论文 6.3）</h2>
-      <p class="hint">以下为研究中报告的矩阵一致性数值，分别标明矩阵维度，不代表本次平台重新检验。</p>
-      <table class="tbl">
-        <tr><th>参数</th><th>数值</th><th>含义</th></tr>
-        <tr><td>λ<sub>max</sub></td><td class="num">5.127</td><td>判断矩阵的最大特征值</td></tr>
-        <tr><td>CI（一致性指标）</td><td class="num">0.03175</td><td>(λ<sub>max</sub> - n) / (n - 1)</td></tr>
-        <tr><td>CR（一致性比率）</td><td class="num acc">0.0283</td><td>n=5，RI=1.12；一致性参考 &lt;0.10</td></tr>
-        <tr><td>结论</td><td colspan="2" class="acc">5×5 示例 CR=0.0283；七方 7×7 群体矩阵 CR=0.0285。CR 衡量判断矩阵一致性，不代表统计显著性或因果有效性。</td></tr>
-      </table>
-    </div><div class="panel" style="margin-bottom:14px">
-<h2>⑤ 动态模型状态</h2><p>书稿第八章提出 X-Flow Dynamics。本站旧版曲线是7个聚合量向滑杆目标收敛的60个月演示，含政府/运营/企业的少数耦合项，未完成书稿全模型、拥挤负反馈、合规成本或居民→政府反馈。收敛系数及耦合参数未校准。M0记录旧演示的固定50%初值，不能当作园区实测。</p><p>正式模型应由实测初值开始；方程、参数、数据映射和验证报告待作者确认。<a href="book-design.html">模型与评价说明</a></p>    </div><div class="panel" style="margin-bottom:14px">
-      <h2>平台化转型五步法（书稿第九章）</h2>
-      <p class="hint">OpenX@X 是平台化转型方法，五步依次为识别需求、确立目标、指数评估、动态模拟、动态调整。</p>
-      <div class="method-grid" style="grid-template-columns:repeat(5,1fr)">
-        <div class="method-card"><div class="top">步骤 1</div><div class="num" style="color:var(--gov)">需求</div><div class="name">识别 7 方需求</div></div>
-        <div class="method-card"><div class="top">步骤 2</div><div class="num" style="color:var(--asset)">目标</div><div class="name">根据需求确立目标</div></div>
-        <div class="method-card"><div class="top">步骤 3</div><div class="num" style="color:var(--ops)">指数</div><div class="name">7 方 AHP 指数</div></div>
-        <div class="method-card"><div class="top">步骤 4</div><div class="num" style="color:var(--biz)">仿真</div><div class="name">X-Flow Dynamics</div></div>
-        <div class="method-card"><div class="top">步骤 5</div><div class="num" style="color:var(--research)">调整</div><div class="name">动态调整</div></div>
-      </div>
-    </div><div class="panel" style="margin-bottom:14px"><h2>案例数据与时间口径</h2><p>三期汇总沿用书稿表10-1（正文p190），数值未改，也未按本轮权重修订重算；逐项测量、日历年份和基准日期待补。旧版园区C阶段叙事中的M0/M12/M24/M36与Y1/Y2/Y3映射未核验，55.3为平台阶段演示，不能当作第三期50.3的替代实测。曲线与行动增量不证明因果效果，不用于当前园区正式排名。</p></div><div class="panel" style="margin-bottom:14px"><h2>PDTMM 评价与培训：设计待确认</h2><p>五级阈值、课程、证书和独立性安排待确认。当前不按金额/套餐发证，不宣称官方唯一资质或政府验收认可。</p><a class="btn" href="PDTMM-1.0.html">评价方案状态</a> <a class="btn" href="PDTMM-Training.html">培训方案状态</a></div><div class="panel" style="margin-bottom:14px"><h2>案例参考与工具使用口径</h2><p>平台五园区三期汇总来自书稿表10-1，仅作为历史背景参考，尚未按本轮修订权重重新核算。数值接近不代表结构、条件或后续轨迹相同，不生成正式排名。</p><p>七方比较结构可参阅书稿附录B，指标体系参阅第七章与附录A。AHP低CR仅说明矩阵内部一致性，不代表各方达成共识。个人练习权重不覆盖标准权重，不用于书中案例排名或认证。</p><p>固定50%初值、60个月曲线及平台阶段情景均为演示设定。35项原始观测须明确单位、统计边界、来源、时间与换算规则；缺失数据不默认填50%。人工目标比较是静态差额，不是因果预测。</p><p>评价示例：七方为65%、70%、55%、60%、50%、55%、45%时，总指数为59.525%，一位小数显示59.5%；该核算不产生五级认证结论。</p><p>平台服务链组织服务交付，五系统组织能力分工，不替代书稿五步法。</p><p><a href="PDTMM-1.0.html">评价方案状态</a> · <a href="PDTMM-Training.html">培训方案状态</a></p></div></div></section>
-
-<!-- ========== CASES ========== -->
-<section id="cases" class="section">
+<!-- ========== BOOK METHODS ========== -->
+<section id="thesis" class="section">
   <div class="container">
-    <h1 class="page-title">🏛 案例库 <span class="badge gold">历史参考与情景演示</span></h1>
-    <p class="page-sub">查看五个园区的三期历史汇总参考，以及园区C的四阶段平台情景。历史汇总与情景演示分别呈现。</p>
-
+    <h1 class="page-title">书稿方法与工具</h1>
+    <p class="page-sub">《数字生产力：未来园区的价值重构》以七方参与的方式组织园区决策。从各方要解决的问题出发，把目标、指标、行动和复评结果记在同一份工作台账里。</p>
     <div class="panel" style="margin-bottom:14px">
-      <h2>① 五园区三期 DTSI 历史汇总</h2>
+      <h2>园区转型五步法</h2>
       <table class="tbl">
-        <thead><tr><th>园区</th><th>类型</th><th>第 1 年</th><th>第 2 年</th><th>第 3 年</th><th>三年增幅</th><th>案例备注</th></tr></thead>
+        <thead><tr><th>步骤</th><th>要记录的内容</th></tr></thead>
         <tbody>
-          <tr><td><b style="color:var(--gov)">园区 A</b></td><td>创新驱动</td><td class="num">45.2%</td><td class="num">55.1%</td><td class="num">62.1%</td><td class="acc">+16.9 pp</td><td>增长最大梯队，技术创新+人才大投入</td></tr>
-          <tr><td><b style="color:var(--asset)">园区 B</b></td><td>先发园区</td><td class="num">50.3%</td><td class="num">57.3%</td><td class="num">65.4%</td><td class="acc">+15.1 pp</td><td>起点高、终点高，先发优势明显</td></tr>
-          <tr><td><b style="color:var(--ops)">园区 C</b></td><td>中部老旧</td><td class="num">40.1%</td><td class="num">47.7%</td><td class="num">50.3%</td><td class="acc">+10.2 pp</td><td>OpenX@X 主案例，从碎片化到数据驱动</td></tr>
-          <tr><td><b style="color:var(--biz)">园区 D</b></td><td>均衡发展</td><td class="num">48.3%</td><td class="num">53.3%</td><td class="num">60.9%</td><td class="acc">+12.6 pp</td><td>均衡发展，运营成熟</td></tr>
-          <tr><td><b style="color:var(--research)">园区 E</b></td><td>均衡发展</td><td class="num">46.2%</td><td class="num">50.1%</td><td class="num">58.3%</td><td class="acc">+12.1 pp</td><td>均衡发展，外溢效应</td></tr>
+          <tr><th scope="row">识别需求</th><td>分别向政府、资产持有方、运营方、企业、科研院所、员工和居民征集问题与证据。</td></tr>
+          <tr><th scope="row">确立目标</th><td>为每项需求约定可观察的目标、负责人和检查时间。</td></tr>
+          <tr><th scope="row">指数评估</th><td>填写指标值、来源及换算依据，再核算各方得分与综合指数。</td></tr>
+          <tr><th scope="row">动态模拟</th><td>用不同的输入比较行动假设，并记录成本、人力和可能受影响的群体。</td></tr>
+          <tr><th scope="row">动态调整</th><td>在约定日期复测，用新证据比较目标与实际结果，并记录后续决定。</td></tr>
         </tbody>
       </table>
-      <div style="color:var(--muted);font-size:11px;margin-top:8px">5 园区第 3 年平均 DTSI = <b style="color:var(--accent)">59.4%</b>。沙盘中可加载参考情景并继续调整。</div>
+      <a class="btn primary" href="book-workbench.html">进入五步法工作台</a>
+    </div>
+    <div class="panel" style="margin-bottom:14px">
+      <h2>如何读懂 DTSI</h2>
+      <p>每方包含 5 项指标。先按组内权重计算主体得分，再按七方权重合成 DTSI。客户开展自评时，应同时查看各方得分、相互差距和逐项证据。</p>
+      <p>沙盘展示调整输入后的加权结果。60 个月的曲线从 50% 起步，采用示意性参数，适合比较设定条件下的变化。园区实际成效需要实测与复评。</p>
+      <p><a href="/park-standard/#indicators">查阅 35 项指标的取证办法</a> · <a href="book-design.html">查阅模型与评价说明</a></p>
+    </div>
+    <div class="panel">
+      <h2>延伸阅读</h2>
+      <p><a href="PDTMM-1.0.html">PDTMM 成熟度评价</a> · <a href="PDTMM-Training.html">评估师培训</a> · <a href="/pdtmm/">PDTMM 资料中心</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="cases" class="section">
+  <div class="container">
+    <h1 class="page-title">🏛 案例库 <span class="badge gold">书中案例与情景演示</span></h1>
+    <p class="page-sub">《数字生产力：未来园区的价值重构》表 10-1 列出了五个园区的三期汇总指数。园区 C 的分阶段沙盘另外展示一组假设输入，用于讨论行动次序。</p>
+
+    <div class="panel" style="margin-bottom:14px">
+      <h2>① 五园区三期 DTSI 汇总</h2>
+      <table class="tbl">
+        <thead><tr><th>园区</th><th>第 1 期</th><th>第 2 期</th><th>第 3 期</th><th>首末期差值</th></tr></thead>
+        <tbody>
+          <tr><td><b style="color:var(--gov)">园区 A</b></td><td class="num">45.2%</td><td class="num">55.1%</td><td class="num">62.1%</td><td class="acc">+16.9 pp</td></tr>
+          <tr><td><b style="color:var(--asset)">园区 B</b></td><td class="num">50.3%</td><td class="num">57.3%</td><td class="num">65.4%</td><td class="acc">+15.1 pp</td></tr>
+          <tr><td><b style="color:var(--ops)">园区 C</b></td><td class="num">40.1%</td><td class="num">47.7%</td><td class="num">50.3%</td><td class="acc">+10.2 pp</td></tr>
+          <tr><td><b style="color:var(--biz)">园区 D</b></td><td class="num">48.3%</td><td class="num">53.3%</td><td class="num">60.9%</td><td class="acc">+12.6 pp</td></tr>
+          <tr><td><b style="color:var(--research)">园区 E</b></td><td class="num">46.2%</td><td class="num">50.1%</td><td class="num">58.3%</td><td class="acc">+12.1 pp</td></tr>
+        </tbody>
+      </table>
+      <div style="color:var(--muted);font-size:11px;margin-top:8px">五个园区第三期平均 DTSI = <b style="color:var(--accent)">59.4%</b>。表中仅列汇总指数。用于园区比较时，请另行核对各项观测记录和测量日期。</div>
     </div>
 
     <div class="panel" style="margin-bottom:14px">
-      <h2>② 5 园区 DTSI 演化趋势对比图</h2>
+      <h2>② 三期指数对比</h2>
       <div class="chart-card" style="height:340px;border:none;padding:0;background:transparent">
         <div class="canvas-wrap" style="height:340px"><canvas id="chartParksFull"></canvas></div>
       </div>
@@ -980,22 +979,22 @@
 
     <div class="panel">
       <h2>③ 园区 C 四阶段平台情景</h2>
-      <p class="hint">以下演示“老旧商业园 → 数字治理”的分阶段路径；阶段时间与数值不作为实测成效。</p>
+      <p class="hint">下表用设施接入、服务改造和多方协作演示阶段安排。月份与分值均为情景设定，实际项目应以自己的基线和复评资料为准。</p>
       <table class="tbl">
         <tr><th style="width:130px">阶段</th><th style="width:90px">时间</th><th style="width:120px">DTSI</th><th>关键动作</th></tr>
-        <tr><td><b>平台介入前</b></td><td>M0</td><td class="acc">40.1%</td><td>传统物业出租 + 低频服务，缺统一数据中台，治理高度碎片化</td></tr>
+        <tr><td><b>情景起点</b></td><td>M0</td><td class="acc">40.1%</td><td>传统物业出租 + 低频服务，缺统一数据中台，治理高度碎片化</td></tr>
         <tr><td><b>阶段 1 系统接入</b></td><td>M0 → M12</td><td class="acc">→ 47.7%</td><td>OpenX@X 接入数据中台 + 工单/能耗/视频安防整合 + 满意度闭环 + 政务门户上线</td></tr>
         <tr><td><b>阶段 2 服务重构 + 生态扩展</b></td><td>M12 → M24</td><td class="acc">→ 50.3%</td><td>新增碳排放监测 + 智慧停车 + 空间预约 + 企业数字能力评级 + 产学研政策协同机制</td></tr>
         <tr><td><b>阶段 3+4 生态协同 + 策略演化</b></td><td>M24 → M36</td><td class="acc">→ 55.3%</td><td>DTSI 仪表盘 + X-Flow 反馈模块 + 政策模拟 + 自适应资源调节 + 政企产学研全数字门户打通</td></tr>
       </table>
       <div style="margin-top:14px">
         <div class="chart-card short">
-          <h3>园区 C 四阶段 DTSI 跃迁可视化（鼠标悬停看阶段叙事）</h3>
+          <h3>园区 C 情景曲线（可查看各阶段的设定）</h3>
           <div class="canvas-wrap"><canvas id="chartCaseCFull"></canvas></div>
         </div>
       </div>
       <div style="margin-top:12px;color:var(--muted);font-size:12.5px;line-height:1.8">
-        <b style="color:var(--accent)">案例启示：</b>园区 C 的平台阶段叙事为方法演示，完整时间口径和原始证据待核验。在资源有限、服务滞后的情境中，平台所提供的分阶段路径与动态调节机制，所述协同提升仍需原始数据与独立验证支持，不能作为因果结论。
+        <b style="color:var(--accent)">案例启示：</b>选择一个阶段，记录拟采取的行动、受影响的群体与需要补充的证据，再到沙盘比较不同输入。
       </div>
     </div>
   </div>
@@ -1040,7 +1039,7 @@
 <section id="insight" class="section">
   <div class="container">
     <h1 class="page-title">🤖 实时治理洞察 <span class="badge gold">规则辅助诊断</span></h1>
-    <p class="page-sub">基于您当前 35 个滑杆的实时数据，AI 自动跑出 5 类核心洞察 + 改进路径建议。每次回到沙盘调整滑杆后，回到此页诊断会自动刷新。</p>
+    <p class="page-sub">基于您当前 35 个滑杆的实时数据，按指标权重和差额计算 5 项规则提示，并列出可记录的改进步骤。每次回到沙盘调整滑杆后，回到此页诊断会自动刷新。</p>
 
     <!-- 顶部：DTSI 体检总评 -->
     <div class="panel insight-hero" style="margin-bottom:14px">
@@ -1169,216 +1168,31 @@
   </div>
 </section>
 
-<!-- ========== SERVICE SYSTEM (五位一体产品架构) ========== -->
-<section id="service" class="section"><div class="panel"><p><a href="/material-history/#documents">PDTMM 白皮书、培训与服务设计资料</a></p></div><div class="panel"><h2>以下为商业服务验证框架</h2><p>本模块说明拟验证的服务流程，不代表已经形成正式报价、认证能力、客户案例或规模化收入。所有范围、责任、价格和验收标准均须以双方签署的试点文件为准。</p></div>
+<!-- ========== SERVICE ========== -->
+<section id="service" class="section">
   <div class="container">
-    <h1 class="page-title">🏥 五位一体产品架构 <span class="badge gold">园区数字化诊疗体系</span></h1>
-    <p class="page-sub">把医院“挂号 · 体检 · 诊断 · 治疗 · 复诊”的流程思想用于组织园区服务：先形成基线，再提出诊断、执行试点并复评。<br><span style="color:#fbbf24;font-size:12px">当前阶段：验证交付闭环与客户价值，不公开预测营收、估值或融资金额。</span></p>
-
-    <!-- 五系统循环图 -->
+    <h1 class="page-title">园区诊断与复评服务</h1>
+    <p class="page-sub">准备开展数字化转型时，可以先选定一个园区、一个评估期和需要回答的具体问题。下表列出项目各环节可讨论的工作与交付物。</p>
     <div class="panel" style="margin-bottom:14px">
-      <h2>🔄 五位一体客户旅程</h2>
-      <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px">客户从首次接触到长期合作的完整旅程，对应医院诊疗的 5 个标准阶段。复诊环节将一次性服务演化为持续关系。</p>
-      <div class="five-sys-flow">
-        <div class="five-sys-node" style="border-color:rgba(56,189,248,.4)">
-          <div class="fsn-num">1</div>
-          <div class="fsn-icon">📋</div>
-          <div class="fsn-name">挂号系统</div>
-          <div class="fsn-desc">入口分诊 · 客户画像 · 智能分配</div>
-          <div class="fsn-price">入口与分诊 · 范围待确认</div>
-        </div>
-        <div class="five-sys-arrow">→</div>
-        <div class="five-sys-node" style="border-color:rgba(52,211,153,.4)">
-          <div class="fsn-num">2</div>
-          <div class="fsn-icon">🩺</div>
-          <div class="fsn-name">体检系统</div>
-          <div class="fsn-desc">DTSI 标准化体检 · 35 滑杆 + 7 主体雷达</div>
-          <div class="fsn-price">基线与体检 · 范围待确认</div>
-        </div>
-        <div class="five-sys-arrow">→</div>
-        <div class="five-sys-node" style="border-color:rgba(251,191,36,.4)">
-          <div class="fsn-num">3</div>
-          <div class="fsn-icon">🔬</div>
-          <div class="fsn-name">诊断系统</div>
-          <div class="fsn-desc">规则辅助诊断 + 专家会诊 + 多角色 360 度</div>
-          <div class="fsn-price">诊断与复核 · 范围待确认</div>
-        </div>
-        <div class="five-sys-arrow">→</div>
-        <div class="five-sys-node" style="border-color:rgba(251,113,133,.4)">
-          <div class="fsn-num">4</div>
-          <div class="fsn-icon">🏗</div>
-          <div class="fsn-name">服务系统</div>
-          <div class="fsn-desc">5 档服务套餐 · 3-36 月全链路实施</div>
-          <div class="fsn-price">实施陪跑 · 另行确认 SOW</div>
-        </div>
-        <div class="five-sys-arrow">→</div>
-        <div class="five-sys-node" style="border-color:rgba(167,139,250,.4)">
-          <div class="fsn-num">5</div>
-          <div class="fsn-icon">📈</div>
-          <div class="fsn-name">评估系统</div>
-          <div class="fsn-desc">季度复评 · 证据核验 · 改进行动复盘</div>
-          <div class="fsn-price">复评与验证 · 规划中</div>
-        </div>
-      </div>
-      <div style="text-align:center;font-size:12.5px;color:var(--accent);margin-top:14px;font-style:italic">↻ 评估完成后回到诊断系统，进入下一轮服务循环</div>
-    </div>
-
-
-    <!-- 商业验证路线 -->
-    <div class="panel" style="margin-bottom:14px;border:2px solid rgba(251,191,36,.5);background:linear-gradient(135deg,rgba(251,191,36,.04),rgba(251,113,133,.04))">
-      <h2>🚀 商业验证路线 <span class="badge gold" style="margin-left:6px">先证据，后规模</span></h2>
-      <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px">OpenFlowOne 当前优先验证客户问题、交付质量和实际采用情况。未形成可复核证据前，不把商业假设写成营收预测、估值结论、融资计划或客户承诺。</p>
-
-      <div class="pain-grid">
-        <!-- Pivot 1: 服务系统 -->
-        <div class="pain-card" style="border-color:rgba(251,113,133,.4)">
-          <div class="pain-num" style="background:rgba(251,113,133,.15);color:#fb7185">①</div>
-          <h3>首个付费试点</h3>
-          <p><b>目标</b>：证明一个园区或一家企业能完成“基线—诊断—行动—复评”闭环。<br><b>边界</b>：固定范围、分阶段付款，不将AI草案直接作为经营或公共决策。</p>
-          <div class="pain-solve">
-            <b>必须留下的证据</b><br>
-            • 已确认的基线与数据缺口<br>
-            • 可追溯的诊断底稿<br>
-            • 负责人、期限和验收指标明确的行动台账
-          </div>
-          <div style="margin-top:10px;font-size:11.5px;color:#fb7185"><b>当前状态：待真实付费试点验证</b></div>
-        </div>
-
-        <!-- Pivot 2: 评估系统 -->
-        <div class="pain-card" style="border-color:rgba(167,139,250,.4)">
-          <div class="pain-num" style="background:rgba(167,139,250,.15);color:#a78bfa">②</div>
-          <h3>3–5个可核验案例</h3>
-          <p><b>目标</b>：在不同企业条件下检验方法是否可重复。<br><b>边界</b>：既报告成功，也保留失败、退出和数据不足的案例，不以单一案例代表普遍成效。</p>
-          <div class="pain-solve">
-            <b>每个案例至少说明</b><br>
-            • 使用前基线与证据来源<br>
-            • 系统建议、人工判断和实际执行的区别<br>
-            • 90天结果及6–12个月复评安排
-          </div>
-          <div style="margin-top:10px;font-size:11.5px;color:#a78bfa"><b>当前状态：尚无公开可核验案例</b></div>
-        </div>
-
-        <!-- Pivot 3: 诊断系统 -->
-        <div class="pain-card" style="border-color:rgba(251,191,36,.4)">
-          <div class="pain-num" style="background:rgba(251,191,36,.15);color:#fbbf24">③</div>
-          <h3>复购与独立评估</h3>
-          <p><b>目标</b>：证明客户愿意继续使用，且实际价值高于现有培训或咨询方式。<br><b>边界</b>：第三方复评与客户续购必须有真实记录，不能用意向、演示或模型输出替代。</p>
-          <div class="pain-solve">
-            <b>进入规模化前需要</b><br>
-            • 单位企业成本和交付工时<br>
-            • 复购、续用和退出原因<br>
-            • 独立的安全、效果和数据治理评估
-          </div>
-          <div style="margin-top:10px;font-size:11.5px;color:#fbbf24"><b>当前状态：待试点后评估</b></div>
-        </div>
-      </div>
-
-      <!-- 证据闸门 -->
-      <div style="margin-top:18px;padding:14px;background:rgba(31,78,121,.08);border-radius:8px;border-left:3px solid #38bdf8">
-        <h3 style="margin-top:0;color:#38bdf8;font-size:14px">📊 从演示到规模化的证据闸门</h3>
-        <table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:8px">
-          <thead>
-            <tr style="background:rgba(56,189,248,.08)">
-              <th style="padding:8px;border:1px solid var(--line);text-align:left">阶段</th>
-              <th style="padding:8px;border:1px solid var(--line);text-align:left">验证对象</th>
-              <th style="padding:8px;border:1px solid var(--line);text-align:left">最低证据</th>
-              <th style="padding:8px;border:1px solid var(--line);text-align:left">决策</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td style="padding:8px;border:1px solid var(--line)">闸门 1</td><td style="padding:8px;border:1px solid var(--line)">合成演示</td><td style="padding:8px;border:1px solid var(--line)">完整流程、权限、导出与删除可验证</td><td style="padding:8px;border:1px solid var(--line)">决定是否接触真实数据</td></tr>
-            <tr><td style="padding:8px;border:1px solid var(--line)">闸门 2</td><td style="padding:8px;border:1px solid var(--line)">首个付费试点</td><td style="padding:8px;border:1px solid var(--line)">基线、底稿、行动和验收记录齐全</td><td style="padding:8px;border:1px solid var(--line)">决定是否复制交付</td></tr>
-            <tr><td style="padding:8px;border:1px solid var(--line)">闸门 3</td><td style="padding:8px;border:1px solid var(--line)">多案例复现</td><td style="padding:8px;border:1px solid var(--line)">成功与失败案例均可追溯</td><td style="padding:8px;border:1px solid var(--line)">决定是否标准化</td></tr>
-            <tr><td style="padding:8px;border:1px solid var(--line)">闸门 4</td><td style="padding:8px;border:1px solid var(--line)">续用与单位经济</td><td style="padding:8px;border:1px solid var(--line)">续用记录、实际工时与完整成本</td><td style="padding:8px;border:1px solid var(--line)">决定是否扩大销售</td></tr>
-            <tr style="background:rgba(251,191,36,.06)"><td style="padding:8px;border:1px solid var(--line)"><b>闸门 5</b></td><td style="padding:8px;border:1px solid var(--line)"><b>独立评估</b></td><td style="padding:8px;border:1px solid var(--line)"><b>效果、安全与治理经独立复核</b></td><td style="padding:8px;border:1px solid var(--line)"><b>再讨论规模化与融资</b></td></tr>
-          </tbody>
-        </table>
-        <p style="margin-top:10px;font-size:11.5px;color:var(--muted)"><b>公开口径</b>：商业模型、价格与融资仅在取得相应证据后更新；当前不把情景假设表述为预测或承诺。</p>
-      </div>
-
-      <!-- 五项可信交付原则 -->
-      <div style="margin-top:14px;padding:14px;background:rgba(192,0,0,.05);border-radius:8px;border-left:3px solid #fb7185">
-        <h3 style="margin-top:0;color:#fb7185;font-size:14px">⚠️ 五项可信交付原则</h3>
-        <ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.7">
-          <li><b>固定范围</b>：每个试点先明确数据、交付物、负责人、期限和验收条件。</li>
-          <li><b>事实可追溯</b>：没有来源或内部确认的内容不得写入正式结论。</li>
-          <li><b>人工负责</b>：AI只生成待审草案，不自动作出经营、采购或公共资源决定。</li>
-          <li><b>结果可复评</b>：90天验证过程质量，6–12个月再观察经营结果，不提前宣称因果成效。</li>
-          <li><b>数据可退出</b>：客户应能导出、撤回授权并按约定删除数据。</li>
-        </ul>
-      </div>
-
-      <!-- 验证路线图 -->
-      <div style="margin-top:14px;padding:14px;background:rgba(52,211,153,.06);border-radius:8px;border-left:3px solid #34d399">
-        <h3 style="margin-top:0;color:#34d399;font-size:14px">🗓 验证路线图</h3>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px">
-          <div style="padding:10px;background:rgba(255,255,255,.02);border-radius:6px;border:1px solid rgba(52,211,153,.2)">
-            <div style="font-size:11px;color:#34d399;font-weight:bold">阶段 1 · 合成演示</div>
-            <div style="font-size:12px;margin-top:4px">完整跑通输入、诊断、审核、行动、导出和删除流程</div>
-          </div>
-          <div style="padding:10px;background:rgba(255,255,255,.02);border-radius:6px;border:1px solid rgba(52,211,153,.2)">
-            <div style="font-size:11px;color:#34d399;font-weight:bold">阶段 2 · 首个付费试点</div>
-            <div style="font-size:12px;margin-top:4px">以双方确认的范围和验收条件交付，保留完整证据链</div>
-          </div>
-          <div style="padding:10px;background:rgba(255,255,255,.02);border-radius:6px;border:1px solid rgba(52,211,153,.2)">
-            <div style="font-size:11px;color:#34d399;font-weight:bold">阶段 3 · 多案例复现</div>
-            <div style="font-size:12px;margin-top:4px">形成3–5个可核验案例，并公开失败、退出和数据不足边界</div>
-          </div>
-          <div style="padding:10px;background:rgba(255,255,255,.02);border-radius:6px;border:1px solid rgba(52,211,153,.2)">
-            <div style="font-size:11px;color:#34d399;font-weight:bold">阶段 4 · 独立复评</div>
-            <div style="font-size:12px;margin-top:4px">评估实际价值、单位成本、安全与治理，再决定是否规模化</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 三大客户痛点 -->
-    <div class="panel" style="margin-bottom:14px">
-      <h2>🎯 解决园区数字化转型咨询的 3 大客户痛点</h2>
-      <div class="pain-grid">
-        <div class="pain-card">
-          <div class="pain-num">1</div>
-          <h3>不知道自己处在哪个阶段</h3>
-          <p>面对"数字化转型"宏大命题，客户无法判断自身成熟度水平、与同类园区差距、优先级排序。</p>
-          <div class="pain-solve">→ <b>挂号 + 体检系统</b>：5 分钟出基线 + DTSI 等级</div>
-        </div>
-        <div class="pain-card">
-          <div class="pain-num">2</div>
-          <h3>不知道下一步应做什么</h3>
-          <p>即便了解现状，也难以在十几个候选议题（智慧楼宇、能源、招商、双碳、人才公寓…）中确定下一笔预算候选投放方向。</p>
-          <div class="pain-solve">→ <b>诊断系统</b>：AI Top 5 杠杆点 + 专家会诊路径建议</div>
-        </div>
-        <div class="pain-card">
-          <div class="pain-num">3</div>
-          <h3>不知道为什么要付咨询费</h3>
-          <p>咨询服务"软性交付物"难以被园区运营方、国资委、财政评估，导致议价能力薄弱 + 续费转化率低。</p>
-          <div class="pain-solve">→ <b>服务 + 评估系统</b>：清晰交付物清单 + 独立复评与证据审核（待接入）</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 医院五步法 vs 五系统对照 -->
-    <div class="panel" style="margin-bottom:14px">
-      <h2>🏛 医院五步法 → 园区诊疗体系（哲学对位）</h2>
-      <table style="width:100%;border-collapse:collapse;font-size:13px">
-        <thead>
-          <tr style="background:rgba(56,189,248,.08)">
-            <th style="padding:10px;border:1px solid var(--line);text-align:left">医院五步法</th>
-            <th style="padding:10px;border:1px solid var(--line);text-align:left">Park-ROADS 五系统</th>
-            <th style="padding:10px;border:1px solid var(--line);text-align:left">核心价值</th>
-          </tr>
-        </thead>
+      <h2>从确定范围到复评</h2>
+      <table class="tbl">
+        <thead><tr><th>环节</th><th>工作内容</th><th>可约定的交付物</th></tr></thead>
         <tbody>
-          <tr><td style="padding:10px;border:1px solid var(--line)">挂号导诊</td><td style="padding:10px;border:1px solid var(--line)"><b>挂号系统</b></td><td style="padding:10px;border:1px solid var(--line)">标准化入口 · 智能分诊 · 客户画像</td></tr>
-          <tr><td style="padding:10px;border:1px solid var(--line)">健康体检</td><td style="padding:10px;border:1px solid var(--line)"><b>体检系统</b></td><td style="padding:10px;border:1px solid var(--line)">DTSI 基线 · 7 主体雷达 · 自动报告</td></tr>
-          <tr><td style="padding:10px;border:1px solid var(--line)">疾病诊断</td><td style="padding:10px;border:1px solid var(--line)"><b>诊断系统</b></td><td style="padding:10px;border:1px solid var(--line)">AI 辅诊 + 专家会诊 + 第二意见</td></tr>
-          <tr><td style="padding:10px;border:1px solid var(--line)">治疗手术</td><td style="padding:10px;border:1px solid var(--line)"><b>服务系统</b></td><td style="padding:10px;border:1px solid var(--line)">5 档套餐 · 全链路实施 · 标准 SOW</td></tr>
-          <tr><td style="padding:10px;border:1px solid var(--line)">复诊回访</td><td style="padding:10px;border:1px solid var(--line)"><b>评估系统</b></td><td style="padding:10px;border:1px solid var(--line)">季度追踪 · 证据复评 · 改进复盘</td></tr>
+          <tr><th scope="row">受理</th><td>确认参与方、评估目的、数据范围和时间安排。</td><td>项目范围与资料清单</td></tr>
+          <tr><th scope="row">基线评估</th><td>按指标收集观测值、计量单位、出处和换算依据。</td><td>基线台账、缺项清单</td></tr>
+          <tr><th scope="row">问题诊断</th><td>核查七方得分差距，与相关人员讨论原因。</td><td>问题清单、复核记录</td></tr>
+          <tr><th scope="row">行动安排</th><td>为选定的改进事项约定责任人、资源、时限与验收条件。</td><td>行动计划和检查点</td></tr>
+          <tr><th scope="row">复评</th><td>按相同口径采集数据并与基线对照，记录差异和原因。</td><td>复评结果与后续安排</td></tr>
         </tbody>
       </table>
-      <p style="margin-top:14px;font-size:12.5px;color:var(--muted)">医院五步法的成功不在医术，而在<b>服务体系标准化</b>——可重复、可分级、可计费、可监管、可循环。这套逻辑被完整移植到 Park-ROADS。</p>
+      <p>使用自评工具可先行梳理证据。委托服务的工作范围、交付物、费用及验收安排由双方书面约定。</p>
+      <div class="cta-row">
+        <a class="btn primary" href="/park-standard/#assessment">开始园区自评</a>
+        <a class="btn" href="/contact/?intent=review&amp;source=service">联系项目评审</a>
+        <a class="btn" href="/pdtmm/">查阅配套资料</a>
+      </div>
     </div>
-
+  </div>
 </section>
 
 <!-- ========== ABOUT ========== -->
@@ -1395,18 +1209,13 @@
       </div>
       <p style="font-size:12.5px;color:var(--muted);line-height:1.8;margin-top:6px">本项目参考了 En-ROADS 的交互式情景展示思路。页面包含分类滑杆、基线比较和操作记录等功能。对第三方产品的引用用于说明参考来源，不表示该产品的开发机构对本项目作出授权、认可或背书。第三方名称、标识、代码和文档的权利及许可分别适用。</p>
     </div>
-    <div class="credits">
-      <div class="card"><h4>🛠 技术栈</h4><p>纯 HTML + 单文件 · Chart.js 4.4 · CSS 变量 · 零后端 · 零外部依赖（除 Chart.js CDN）。</p></div>
-
-      <div class="card"><h4>🔭 后续路线</h4><p>v1.5：✓ 规则辅助诊断已上线。<br>v1.6：✓ 书稿方法模块已上线。<br>v1.7：PDF/PPT 一键导出报告 + 多人在线工作坊。<br>v2.0：FIWARE 实时数据接入 + Gov / Park / Capital 三版差异化界面。</p></div>
-    </div>
   </div>
 </section>
 </main>
 
 <footer role="contentinfo">
-  Park-ROADS v1.9 · 园区情景探索 (HUD + 情景库 + DTSI 分解条 + 35 指标情景交互) · 📐 规则诊断 · <a href="#thesis">📖 书稿方法</a> · <a href="#sandbox">立即进入沙盘</a><br>
-  参考 <a href="https://en-roads.climateinteractive.org/" target="_blank" rel="noopener">En-ROADS</a> 的情景展示思路 · <a href="/rights/">内容使用与第三方权利</a> · WCAG AA · PWA Ready
+  Park-ROADS · 园区情景沙盘 · 📐 规则诊断 · <a href="#thesis">📖 书稿方法</a> · <a href="#sandbox">立即进入沙盘</a><br>
+  参考 <a href="https://en-roads.climateinteractive.org/" target="_blank" rel="noopener">En-ROADS</a> 的情景展示思路 · <a href="/rights/">内容使用与第三方权利</a>
 </footer>
 
 <!-- ========== SLIDER DETAIL MODAL ========== -->
@@ -1427,29 +1236,9 @@
       <h4>关联：当此滑杆 0 → 100 时，DTSI 的响应曲线</h4>
       <div class="canvas-wrap"><canvas id="modal_chart"></canvas></div>
     </div>
-    <!-- En-ROADS 风格信息行：见效时间 + 现实参照 + 影响主体 -->
     <div class="enroads-info">
-      <div class="ei-row">
-        <div class="ei-icon">💡</div>
-        <div class="ei-body">
-          <div class="ei-title">见效时间 (Time to Impact)</div>
-          <div class="ei-text" id="modal_time">--</div>
-        </div>
-      </div>
-      <div class="ei-row">
-        <div class="ei-icon">🌍</div>
-        <div class="ei-body">
-          <div class="ei-title">现实参照 (Real-world Example)</div>
-          <div class="ei-text" id="modal_realworld">--</div>
-        </div>
-      </div>
-      <div class="ei-row">
-        <div class="ei-icon">👥</div>
-        <div class="ei-body">
-          <div class="ei-title">影响主体 (Stakeholder Impacts)</div>
-          <div class="ei-text" id="modal_impacts">--</div>
-        </div>
-      </div>
+      <p>这里的分值用于情景试算。做园区自评时，请记录该指标的观测期间、数据来源，以及如何将观测值换算为分数。</p>
+      <a href="/park-standard/#indicators">查阅指标取证办法</a>
     </div>
     <div class="modal-actions">
       <button class="btn sm" id="modal_lock_btn">🔒 锁定</button>
@@ -1468,63 +1257,16 @@
    ========================================================================= */
 const STAKES = window.BOOK_STAKES;
 
-/* En-ROADS 风格 · 35 指标的"见效时间 + 现实参照 + 影响主体"信息库
-   每条按论文 5.2 节 + 5 园区实证 + 中国数字园区行业典型案例编写 */
-const INDICATOR_INFO = {
-  // ====== 政府主体 (gov) ======
-  gov_env: { time:'候选周期（未校准，仅演示）：<b>12-24 个月</b>。政策出台到企业感知约 3-6 月，到 KPI 显化约 1-2 年（见园区 C M0→M24）', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 政府(政绩)</span> · <span class="winner">+ 资产(招商溢价)</span> · <span class="loser">- 财政(短期支出)</span>' },
-  gov_inf: { time:'候选周期（未校准，仅演示）：<b>18-36 个月</b>。基础设施周期长，但回报最稳定', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 企业(成本下降)</span> · <span class="winner">+ 居民(智慧城市)</span> · <span class="loser">- 财政</span>' },
-  gov_tal: { time:'候选周期（未校准，仅演示）：<b>24-48 个月</b>。人才引进+培养=慢变量，但是飞轮关键', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 科研</span> · <span class="winner">+ 企业(人力质量)</span> · <span class="winner">+ 员工</span>' },
-  gov_eco: { time:'候选周期（未校准，仅演示）：<b>12-18 个月</b>。生态体系搭建快，但成熟需 3 年', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 企业</span> · <span class="winner">+ 科研</span> · <span class="winner">+ 资产(品牌)</span>' },
-  gov_inn: { time:'候选周期（未校准，仅演示）：<b>36+ 月</b>。高新企业培育需要长期', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 科研</span> · <span class="winner">+ 企业</span>' },
-  // ====== 资产持有方 (asset) ======
-  a_appr:  { time:'周期需通过真实项目数据校准；当前仅用于讨论价值传导路径。', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 资产(潜在增值)</span> · <span class="winner">+ 投资人(待验证)</span> · <span class="loser">- 入驻企业(潜在租金压力)</span>' },
-  a_brnd:  { time:'候选周期（未校准，仅演示）：<b>18-36 个月</b>。品牌建立慢，但护城河深', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 资产</span> · <span class="winner">+ 园区运营方</span>' },
-  a_roi:   { time:'候选周期（未校准，仅演示）：<b>6-18 个月</b>。数字化投入的 ROI 往往 1-2 年回正', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 资产</span> · <span class="winner">+ 运营</span>' },
-  a_cost:  { time:'候选周期（未校准，仅演示）：<b>3-12 个月</b>。智能管理系统效果立竿见影', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 资产</span> · <span class="winner">+ 运营</span> · <span class="loser">- 短期 capex</span>' },
-  a_lease: { time:'候选周期（未校准，仅演示）：<b>6-12 个月</b>。租赁数据是数字化转型最快显化的指标', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 资产(回报)</span> · <span class="winner">+ 运营(效率)</span>' },
-  // ====== 园区运营方 (ops) ======
-  o_sat:  { time:'候选周期（未校准，仅演示）：<b>3-9 个月</b>。SERVQUAL 闭环每月可测量，季度可见明显改善', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 入驻企业</span> · <span class="winner">+ 员工</span> · <span class="winner">+ 运营(续约率)</span>' },
-  o_eff:  { time:'候选周期（未校准，仅演示）：<b>6-12 个月</b>。流程数字化 = 立即提升运营效率', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 运营</span> · <span class="winner">+ 入驻企业</span> · <span class="loser">- 物业人员转岗压力</span>' },
-  o_inn:  { time:'候选周期（未校准，仅演示）：<b>12-24 个月</b>。服务创新需要业务积累', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 运营</span> · <span class="winner">+ 入驻企业</span> · <span class="winner">+ 员工</span>' },
-  o_net:  { time:'候选周期（未校准，仅演示）：<b>12-36 个月</b>。合作伙伴网络是慢变量，但护城河深', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 运营</span> · <span class="winner">+ 科研</span> · <span class="winner">+ 企业</span>' },
-  o_cov:  { time:'候选周期（未校准，仅演示）：<b>3-9 个月</b>。覆盖率类指标响应快', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 运营</span> · <span class="winner">+ 资产</span>' },
-  // ====== 入驻企业 (biz) ======
-  b_dx:   { time:'候选周期（未校准，仅演示）：<b>12-24 个月</b>。企业数字化转型平均周期', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 企业(竞争力)</span> · <span class="winner">+ 员工(技能)</span> · <span class="loser">- 转型阵痛(培训成本)</span>' },
-  b_mk:   { time:'候选周期（未校准，仅演示）：<b>12-36 个月</b>。市场竞争力是滞后变量', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 企业</span> · <span class="winner">+ 资产(高质租户)</span>' },
-  b_inn:  { time:'候选周期（未校准，仅演示）：<b>24-48 个月</b>。专利产出 = 慢变量', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 企业</span> · <span class="winner">+ 科研</span>' },
-  b_cust: { time:'候选周期（未校准，仅演示）：<b>3-9 个月</b>。客户体验类 KPI 响应最快', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 企业(LTV)</span>' },
-  b_skl:  { time:'候选周期（未校准，仅演示）：<b>6-12 个月</b>。员工培训周期', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 员工</span> · <span class="winner">+ 企业</span>' },
-  // ====== 科研院所 (res) ======
-  r_xfer: { time:'候选周期（未校准，仅演示）：<b>24-60 个月</b>。科研成果转化是最慢的飞轮，但权重 0.484', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 科研</span> · <span class="winner">+ 企业</span> · <span class="winner">+ 资产</span>' },
-  r_iur:  { time:'候选周期（未校准，仅演示）：<b>12-24 个月</b>。产学研合作 1-2 年可见效', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 科研</span> · <span class="winner">+ 企业</span>' },
-  r_aca:  { time:'候选周期（未校准，仅演示）：<b>36+ 月</b>。学术影响力慢变量', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 科研</span>' },
-  r_inn:  { time:'候选周期（未校准，仅演示）：<b>24-48 个月</b>。原创创新慢', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 科研</span> · <span class="winner">+ 企业</span>' },
-  r_tal:  { time:'候选周期（未校准，仅演示）：<b>24-48 个月</b>。人才培养闭环长', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 科研</span> · <span class="winner">+ 员工</span>' },
-  // ====== 入驻企业员工 (tal) ======
-  t_skl:  { time:'候选周期（未校准，仅演示）：<b>6-12 个月</b>。员工技能提升的常规周期', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 员工(职业)</span> · <span class="winner">+ 企业</span>' },
-  t_use:  { time:'候选周期（未校准，仅演示）：<b>3-6 个月</b>。工具熟练度训练快', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 员工</span> · <span class="winner">+ 企业</span>' },
-  t_sat:  { time:'候选周期（未校准，仅演示）：<b>3-9 个月</b>。满意度类响应快', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 员工</span> · <span class="winner">+ 企业(留任率)</span>' },
-  t_inn:  { time:'候选周期（未校准，仅演示）：<b>12-24 个月</b>。员工创新参与需文化沉淀', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 员工</span> · <span class="winner">+ 企业</span>' },
-  t_dev:  { time:'候选周期（未校准，仅演示）：<b>18-36 个月</b>。职业发展感知滞后', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 员工</span> · <span class="winner">+ 企业(留任)</span>' },
-  // ====== 周边居民 (com) ======
-  c_acc:  { time:'候选周期（未校准，仅演示）：<b>6-12 个月</b>。公共数字服务接入快', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 居民</span> · <span class="winner">+ 政府(合法性)</span>' },
-  c_qol:  { time:'候选周期（未校准，仅演示）：<b>12-36 个月</b>。生活质量是慢变量', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 居民</span> · <span class="winner">+ 政府</span>' },
-  c_eng:  { time:'候选周期（未校准，仅演示）：<b>12-24 个月</b>。社区参与度需要文化建设', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 居民</span> · <span class="winner">+ 政府</span>' },
-  // ====== 默认（兜底）======
-  _default: { time:'候选周期（未校准，仅演示）：<b>6-18 个月</b>。本指标的典型见效周期。具体取决于治理决心、资源充沛度', real:'待核验：旧版案例数字未附可复核来源，暂不作为实测依据。', impacts:'<span class="winner">+ 主要主体</span>' }
-};
-
 const PARKS = {
-  A:{y1:45.2,y2:55.1,y3:62.1,color:'#60a5fa',label:'园区 A · 创新驱动'},
-  B:{y1:50.3,y2:57.3,y3:65.4,color:'#34d399',label:'园区 B · 先发园区'},
-  C:{y1:40.1,y2:47.7,y3:50.3,color:'#fbbf24',label:'园区 C · 中部老旧（OpenX@X 主案例）'},
-  D:{y1:48.3,y2:53.3,y3:60.9,color:'#a78bfa',label:'园区 D · 均衡发展'},
-  E:{y1:46.2,y2:50.1,y3:58.3,color:'#fb923c',label:'园区 E · 均衡发展'},
+  A:{y1:45.2,y2:55.1,y3:62.1,color:'#60a5fa',label:'园区 A'},
+  B:{y1:50.3,y2:57.3,y3:65.4,color:'#34d399',label:'园区 B'},
+  C:{y1:40.1,y2:47.7,y3:50.3,color:'#fbbf24',label:'园区 C'},
+  D:{y1:48.3,y2:53.3,y3:60.9,color:'#a78bfa',label:'园区 D'},
+  E:{y1:46.2,y2:50.1,y3:58.3,color:'#fb923c',label:'园区 E'},
 };
 
 const PARK_C_PHASES = [
-  {month:0,  dtsi:40.1, phase:'平台介入前',                  note:'传统物业 + 低频服务，缺统一数据中台，治理高度碎片化'},
+  {month:0,  dtsi:40.1, phase:'情景起点',                  note:'传统物业 + 低频服务，缺统一数据中台，治理高度碎片化'},
   {month:6,  dtsi:43.5, phase:'阶段 1 系统接入',              note:'OpenX@X 接入数据中台 + 工单/能耗/安防整合 + 满意度闭环'},
   {month:12, dtsi:47.7, phase:'阶段 1 完成',                  note:'政务门户上线 + 补贴/审批数字化 + 服务初步重构'},
   {month:24, dtsi:50.3, phase:'阶段 2 服务重构 + 生态扩展',   note:'碳排监测 + 智慧停车 + 空间预约 + 企业数字能力评级 + 产学研协同'},
@@ -1560,8 +1302,6 @@ function go(id){
   setTimeout(()=>{ for(const k in charts) if(charts[k]) charts[k].resize(); },50);
   // AI 诊断页：每次进入自动重跑
   if(id === 'insight' && typeof renderInsights === 'function') setTimeout(renderInsights, 60);
-  // 论文拆解页：进入时渲染角色视角卡片
-  if(id === 'thesis' && typeof renderThesisRoles === 'function') setTimeout(renderThesisRoles, 60);
 }
 document.querySelectorAll('[data-go]').forEach(el => {
   el.addEventListener('click', e => go(e.currentTarget.dataset.go));
@@ -1589,7 +1329,7 @@ let charts = {};
 let showBaseline = true;
 
 function snapshot(change){
-  // 添加到历史，截断 redo 栈
+  // 记录操作并清空后续重做步骤
   history = history.slice(0, historyIdx+1);
   history.push(JSON.parse(JSON.stringify(state)));
   historyIdx = history.length - 1;
@@ -1843,7 +1583,7 @@ function initRadar(){
 }
 
 function initParkChart(canvasId){
-  const labels = ['第 1 年','第 2 年','第 3 年'];
+  const labels = ['第 1 期','第 2 期','第 3 期'];
   const datasets = Object.keys(PARKS).map(k => ({
     label: PARKS[k].label, data: [PARKS[k].y1, PARKS[k].y2, PARKS[k].y3],
     borderColor: PARKS[k].color, backgroundColor: PARKS[k].color + '22',
@@ -1864,7 +1604,7 @@ function initParkChart(canvasId){
 function initCaseCChart(canvasId){
   const labels = PARK_C_PHASES.map(x => `M${x.month}`);
   const datasets = [{
-    label:'平台阶段演示（时间映射待核验）',
+    label:'分阶段情景设定',
     data: PARK_C_PHASES.map(x => x.dtsi),
     borderColor:getCSS('var(--accent2)'),
     backgroundColor:'rgba(251,191,36,0.16)',
@@ -1899,13 +1639,6 @@ function openModal(idc, st){
   const inp = document.getElementById('modal_input');
   inp.value = state[idc.id];
   inp.focus();
-  // En-ROADS 风格信息行：见效时间 + 现实参照 + 影响主体
-  const info = INDICATOR_INFO[idc.id] || INDICATOR_INFO['_default_' + st.id] || INDICATOR_INFO._default;
-  if(info){
-    const mt = document.getElementById('modal_time'); if(mt) mt.innerHTML = info.time;
-    const mr = document.getElementById('modal_realworld'); if(mr) mr.innerHTML = info.real;
-    const mi = document.getElementById('modal_impacts'); if(mi) mi.innerHTML = info.impacts;
-  }
   // 锁定按钮
   const lockBtn = document.getElementById('modal_lock_btn');
   lockBtn.textContent = state[idc.id+'_lock'] ? '🔒 已锁定（点击解锁）' : '🔓 锁定';
@@ -2100,7 +1833,7 @@ function rerun(){
 function narrate(s,scores,sim){
  const ordered=STAKES.slice().sort((a,b)=>scores[a.id]-scores[b.id]);
  const lowest=ordered[0],highest=ordered[ordered.length-1];
- document.getElementById('narration').innerHTML=`<div>输入加权核算：${computeDTSI(s).toFixed(2)}%。当前最低${lowest.name} ${scores[lowest.id].toFixed(2)}%，最高${highest.name} ${scores[highest.id].toFixed(2)}%。这是情景输入，不是实测。</div><div>旧版动态演示实际起点M0=${sim.dtsi[0].toFixed(2)}%，M60=${sim.dtsi.at(-1).toFixed(2)}%；固定初值与未校准系数仅用于演示，不提供正式趋势预测。</div>`;
+ document.getElementById('narration').innerHTML=`<div>输入加权核算：${computeDTSI(s).toFixed(2)}%。当前最低${lowest.name} ${scores[lowest.id].toFixed(2)}%，最高${highest.name} ${scores[highest.id].toFixed(2)}%。这是情景输入，不是实测。</div><div>情景曲线起点 M0=${sim.dtsi[0].toFixed(2)}%，M60=${sim.dtsi.at(-1).toFixed(2)}%；固定初值与未校准系数仅用于演示，不提供正式趋势预测。</div>`;
 }
 
 /* =========================================================================
@@ -2205,7 +1938,7 @@ function showToast(msg){
 }
 
 /* =========================================================================
-   THESIS DECODE — 论文拆解（决策者版）
+   RULE-BASED DIAGNOSIS
    ========================================================================= */
 function getDTSIGrade(d){
   return {emoji:'📐', name:BookCore.band(d), desc:'书中分析区间，非成熟度认证；演示值不代表实测。',color:'#7dd3fc'};
@@ -2263,7 +1996,7 @@ function aiDiagnose(){
 }
 function buildInsightCards(diag){
  const w=diag.weakest,top=diag.allInd.slice(0,5),lift=diag.simDTSI-diag.d;
- const card=(title,evidence,finding,rec)=>({severity:'info',icon:'📐',title,tag:'情景输入·待核验',evidence,finding,rec,dataPills:[]});
+ const card=(title,evidence,finding,rec)=>({severity:'info',icon:'📐',title,tag:'沙盘情景',evidence,finding,rec,dataPills:[]});
  return [
   card('当前输入下的最低主体',`${w.name} ${w.score.toFixed(2)}%，一级权重${(w.weight*100).toFixed(1)}%。`,
    `该主体对当前总指数贡献${w.contribution.toFixed(3)}个百分点；贡献不是“损失”。主体内当前最低两项：${diag.weakInds.map(i=>i.name+' '+i.val+'%').join('、')}。`,
@@ -2274,10 +2007,10 @@ function buildInsightCards(diag){
   card('七方差距',`最高${diag.strongest.name} ${diag.strongest.score.toFixed(2)}%；最低${w.name} ${w.score.toFixed(2)}%。`,
    `当前差距${diag.imbalance.toFixed(2)}个百分点。此处不设未经确认的自动治理阈值，也不据此断定反馈机制失效。`,
    '分别保留员工与居民诉求，协商受损方的保障及补偿，不用较高总指数代替七方对账。'),
-  card('历史案例背景参考',`当前输入的DTSI为${diag.d.toFixed(2)}%，数值最近的历史汇总参考是${diag.sim.label}，第三期${diag.sim.y3.toFixed(1)}%。`,
-   `该汇总为${diag.sim.y1.toFixed(1)}%、${diag.sim.y2.toFixed(1)}%、${diag.sim.y3.toFixed(1)}%。日历期、逐项原始数据及与M0—M36的对应待核验；数值相近不代表结构、条件或后续轨迹相同。`,
-   '仅作来源明确的背景材料，不推断本园区未来表现，也不生成正式排名。'),
-  card('手动情景试算',`旧演示假设：将低于50%的${diag.lifted}项统一改为60%，其余保持。`,
+  card('书中案例对照',`当前输入的DTSI为${diag.d.toFixed(2)}%，表 10-1 中第三期指数最接近的是${diag.sim.label}，第三期${diag.sim.y3.toFixed(1)}%。`,
+   `表中的三期指数依次为${diag.sim.y1.toFixed(1)}%、${diag.sim.y2.toFixed(1)}%、${diag.sim.y3.toFixed(1)}%。对比时请核对园区规模、参与方、逐项观测记录、测量日期与计算口径。`,
+   '可用于讨论下一步核查的问题，算例不生成正式排名。'),
+  card('手动情景试算',`试算条件为将低于50%的${diag.lifted}项统一改为60%，其余保持。`,
    `按固定权重重新加权，总指数${diag.d.toFixed(2)}%→${diag.simDTSI.toFixed(2)}%，差额${lift.toFixed(2)}个百分点。这是输入变化的算术结果，不是已经改善或可实现的预测。`,
    '演示按钮只更改沙盘输入。真实目标须逐项论证，并记录责任人、资源与复评证据。')
  ];
@@ -2286,9 +2019,9 @@ function buildRoadmap(){
  return [
   {num:1,time:'按实际工作安排',title:'识别需求',target:'输出七方独立诉求与来源',actions:['记录访谈/问卷日期、对象与范围','保留冲突、弱势人群与未覆盖意见']},
   {num:2,time:'按协商结果安排',title:'确立目标',target:'输出目标、依据、责任人与期限',actions:['将需求映射到指标及预期行动','协商资源安排与受损方保障']},
-  {num:3,time:'按观察期评估',title:'指数评估',target:'输出加权核算、证据和缺失项',actions:['35项原始观测及换算说明逐项登记','正式换算细则另案待确认，缺失不填50%']},
-  {num:4,time:'方程与参数待确认',title:'动态模拟',target:'正式模型未启用',actions:['先登记候选方案、预算、周期和人力','当前仅比较人工目标假设的静态差额，不输出因果预测']},
-  {num:5,time:'按约定复评日期',title:'动态调整',target:'输出偏差、人工决定与下一轮安排',actions:['登记复评观测、日期、来源和质量','保留决定当时快照，变更后重新人工确认']}
+  {num:3,time:'按观察期评估',title:'指数评估',target:'形成指标证据表与加权得分',actions:['逐项记录 35 项指标的观测值、单位、来源及换算成分数的依据','缺项留空并记录原因。35 项齐备后计算综合指数']},
+  {num:4,time:'按方案设定情景',title:'动态模拟',target:'比较不同假设下的指数差异',actions:['列出各方案的预算、周期、人力和指标假设','比较输入值变化带来的分数差额，实际成效通过后续观测检验']},
+  {num:5,time:'按约定复评日期',title:'动态调整',target:'记录实际成效、差异原因和后续安排',actions:['登记复评观测、日期、来源和质量','记录决策依据，变更后重新确认']}
  ].map(p=>({...p,active:false}));
 }
 let _ihRadar = null;
@@ -2365,7 +2098,7 @@ function ihExportReport(){
   const grade = getDTSIGrade(diag.d);
   const cards = buildInsightCards(diag);
   const phases = buildRoadmap(diag);
-  let md = `> 状态：情景演示，非实测、非预测、非认证。权重版本 book-20261018；旧简化模型 legacy-demo-v1；50%为演示基线。数据为手动情景输入，原始换算规则待确认；未含预算约束或人工审批。\n\n# Park-ROADS · 规则辅助诊断报告\n\n`;
+  let md = `> 本报告基于手动输入的 35 项指标，按七方固定权重核算。50% 为演示基线。判断实际成效时，请另附观测证据、换算依据和复评结果。\n\n# Park-ROADS · 规则辅助诊断报告\n\n`;
   md += `> 生成时间：${new Date().toLocaleString('zh-CN')}\n> DTSI 总分：**${diag.d.toFixed(2)}** · ${grade.name}\n\n`;
   md += `## 1. DTSI 体检总评\n\n- DTSI 总分：${diag.d.toFixed(2)}\n- 等级：${grade.emoji} ${grade.name} — ${grade.desc}\n- vs 基线 (50 起步)：${(diag.d - diag.baseD).toFixed(2)} 分\n\n## 2. 7 主体得分明细\n\n| 主体 | AHP 权重 | 当前得分 | 对 DTSI 贡献 |\n|---|---|---|---|\n`;
   for(const s of diag.stakeScores) md += `| ${s.name} | ${(s.weight*100).toFixed(1)}% | ${s.score.toFixed(2)} | ${s.contribution.toFixed(2)} |\n`;
@@ -2698,7 +2431,7 @@ const METHOD_TABLE = [
 
 const SURVEY_LIST = [
   { id:'scoring',  type:'scoring',  icon:'📊', title:'平台工具 · 35 指标百分比评分', desc:'对每个指标打 0–100%（最直接），系统立即算出你的 DTSI；可一键回灌沙盘', count:'35 个指标', priority:1 },
-  { id:'ahp',      type:'ahp',      icon:'⚖️', title:'平台工具 · AHP 主体两两对比', desc:'按 Saaty 1–9 标度对 7 主体做两两比较 → 算出你自己版本的 7 主体权重', count:'21 个对比', priority:2 },
+  { id:'ahp',      type:'ahp',      icon:'⚖️', title:'平台工具 · AHP 主体两两对比', desc:'按 Saaty 1–9 标度对 7 主体做两两比较 → 算出你填写的七方比较权重', count:'21 个对比', priority:2 },
   { id:'gov',      type:'needs',    icon:'🏛', title:'平台工具 · 地方政府需求问卷',     desc:'政府视角：经济、人才、生态、政务效能',     count:'10 题（平台节选，未核验完整原问卷）' },
   { id:'asset',    type:'needs',    icon:'💰', title:'平台工具 · 资产持有方需求问卷',   desc:'资产方视角：增值、ROI、品牌、ESG',         count:'10 题（平台节选，未核验完整原问卷）' },
   { id:'ops',      type:'needs',    icon:'⚙️', title:'平台工具 · 园区运营方需求问卷',   desc:'运营方视角：服务、效率、安防、协同',       count:'10 题（平台节选，未核验完整原问卷）' },
@@ -2840,7 +2573,7 @@ function showNeedsResult(s){
 function renderScoring(){
   const ans = loadAns('scoring');
   const body = document.getElementById('surveyBody');
-  let html = `<p class="hint">为每项明确输入 0–100% 情景值。未填写项为待补；这不是原始观测值自动换算。系统会按 AHP 权重自动算出 7 主体得分和综合 DTSI。 拖动滑杆即时反馈。</p>`;
+  let html = `<p class="hint">逐项填入 0–100% 的情景分数。使用实测资料时，请记录原始数值和换算依据。缺项留空，35 项齐备后按 AHP 权重计算七方得分和综合 DTSI。</p>`;
   for(const st of STAKES){
     html += `<div style="margin-bottom:16px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:8px;background:rgba(56,189,248,.05);border-radius:6px"><span style="display:inline-block;width:10px;height:10px;background:${st.color};border-radius:2px"></span><b style="color:${st.color}">${st.name}</b><span style="color:var(--muted);font-size:11px;margin-left:auto">主体权重 ${(st.stakeWeight*100).toFixed(1)}% · ${st.indicators.length} 个指标</span></div>`;
     st.indicators.forEach(idc => {
@@ -2882,7 +2615,7 @@ function renderScoring(){
 function updateLiveDTSI(){
   const ans = loadAns('scoring');
   const checked = BookCore.score(ans);
-  if(checked.total === null){ const el=document.getElementById('liveDTSI'); if(el) el.textContent='待补 '+checked.missing.length+' 项'; const ls=document.getElementById('liveStakeScores'); if(ls) ls.textContent='缺答不默认 50%。'; return; }
+  if(checked.total === null){ const el=document.getElementById('liveDTSI'); if(el) el.textContent='待补 '+checked.missing.length+' 项'; const ls=document.getElementById('liveStakeScores'); if(ls) ls.textContent='请补齐 35 项后查看综合指数。'; return; }
   let dtsi = 0;
   const stakeScores = {};
   for(const st of STAKES){
@@ -2903,7 +2636,7 @@ function showScoringResult(){
   if(BookCore.score(ans).total === null){ showToast('请明确填写全部35项；缺答不默认50%'); return; }
   document.getElementById('applyToSandbox').hidden=false;
   const checked = BookCore.score(ans);
-  if(checked.total === null){ const el=document.getElementById('liveDTSI'); if(el) el.textContent='待补 '+checked.missing.length+' 项'; const ls=document.getElementById('liveStakeScores'); if(ls) ls.textContent='缺答不默认 50%。'; return; }
+  if(checked.total === null){ const el=document.getElementById('liveDTSI'); if(el) el.textContent='待补 '+checked.missing.length+' 项'; const ls=document.getElementById('liveStakeScores'); if(ls) ls.textContent='请补齐 35 项后查看综合指数。'; return; }
   let dtsi = 0;
   const stakeScores = {};
   for(const st of STAKES){
@@ -2927,7 +2660,7 @@ function showScoringResult(){
       ${STAKES.map(st => `<div style="padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:120px 80px 1fr 80px;gap:12px;align-items:center"><b style="color:${st.color}">${st.name}</b><span style="color:var(--muted);font-size:11px">权重 ${(st.stakeWeight*100).toFixed(1)}%</span><div style="background:var(--card);height:14px;border-radius:7px;overflow:hidden;position:relative"><div style="height:100%;background:${st.color};width:${stakeScores[st.id]}%;border-radius:7px"></div></div><span style="color:var(--accent);font-weight:700;text-align:right">${stakeScores[st.id].toFixed(1)}</span></div>`).join('')}
     </div>
     <div class="result-card">
-      <h3>🏛 历史案例背景参考（非排名）</h3>
+      <h3>🏛 书中案例对照（非排名）</h3>
       <div style="display:flex;justify-content:space-around;align-items:flex-end;height:200px;margin:14px 0">
         ${['A','B','C','D','E'].map(k => {
           const p = PARKS[k];
@@ -2947,7 +2680,7 @@ for(let i=0;i<stakeIds.length-1;i++){ for(let j=i+1;j<stakeIds.length;j++){ AHP_
 function renderAHP(){
   const ans = loadAns('ahp');
   const body = document.getElementById('surveyBody');
-  let html = `<p class="hint">按 Saaty 1–9 标度，对7主体两两比较（平台练习工具）。共 21 对。结果会自动归一化为你自己版本的 7 主体权重。<br/><b>标度释义：</b>1 = 同等重要，3 = 略重要，5 = 明显重要，7 = 强烈重要，9 = 极端重要；偶数为相邻级别过渡。</p>`;
+  let html = `<p class="hint">按 Saaty 1–9 标度，对7主体两两比较（平台练习工具）。共 21 对。结果会自动归一化为你填写的七方比较权重。<br/><b>标度释义：</b>1 = 同等重要，3 = 略重要，5 = 明显重要，7 = 强烈重要，9 = 极端重要；偶数为相邻级别过渡。</p>`;
   AHP_PAIRS.forEach((pair, idx) => {
     const a = STAKES.find(x=>x.id===pair[0]);
     const b = STAKES.find(x=>x.id===pair[1]);
@@ -3001,7 +2734,7 @@ function showAHPResult(){
   document.getElementById('survey_result').style.display = 'block';
   document.getElementById('resultBody').innerHTML = `
     <div class="result-card">
-      <h3>⚖️ 你版本的 7 主体权重 vs 标准权重</h3>
+      <h3>⚖️ 你的七方比较权重与指标权重</h3>
       <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:10px">
         <thead><tr style="background:var(--card)"><th style="padding:8px;text-align:left">主体</th><th style="padding:8px;text-align:right">你的权重</th><th style="padding:8px;text-align:right">标准权重</th><th style="padding:8px;text-align:right">差异</th></tr></thead>
         <tbody>
@@ -3032,7 +2765,7 @@ function showAHPResult(){
 /* ---- 附录 J 方法表 ---- */
 function renderMethod(){
   const body = document.getElementById('surveyBody');
-  body.innerHTML = `<p class="hint">本页为24行历史考察方法节选，仅供练习，不作为正式指标换算规则。</p>
+  body.innerHTML = `<p class="hint">本页为指标观测方法练习。用于自评时，请逐项记录数据来源与换算依据。</p>
     <div style="background:var(--card2);border-radius:8px;overflow:hidden">
       <div class="method-row" style="background:var(--card);font-weight:700"><div class="m1">主体</div><div class="m2">指标</div><div class="m3">考察方法</div></div>
       ${METHOD_TABLE.map(row => `<div class="method-row"><div class="m1">${row[0]}</div><div class="m2">${row[1]}</div><div class="m3">${row[2]}</div></div>`).join('')}
