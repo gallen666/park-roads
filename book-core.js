@@ -32,7 +32,7 @@ function evaluate(project){
  const baseline=score(valuesOf(project.metrics,'baseline')),target=score(valuesOf(project.metrics,'target')),actual=score(valuesOf(project.metrics,'actual'));
  const evidenceMissing=evidenceGaps(project.metrics);
  const actualMissing=metricIds.filter(id=>{const r=project.metrics[id];return !pct(r.actual)||!r.actualSource?.trim()||!r.actualDate||r.actualQuality!=='已核验';});
- return {baseline,target,actual,evidenceMissing,actualMissing,measurementStatus:'换算细则待作者确认；仅为已输入百分比的加权核算',modelStatus:'X-Flow方程与参数待确认，正式动态模拟未启用',gradeStatus:'五级评价阈值待确认，未评级'};
+ return {baseline,target,actual,evidenceMissing,actualMissing,measurementStatus:'得分按填报的百分比加权计算',modelStatus:'情景比较采用人工设定的目标值',gradeStatus:'本工作台仅展示得分'};
 }
 function actionEvaluation(project,action){
  const current=score(valuesOf(project.metrics,'baseline'));

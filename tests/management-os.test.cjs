@@ -21,16 +21,18 @@ test('独立页面完整展示十个模块与私有边界', () => {
   const labels = ['战略设计', '价值创造', '产品战略', '组织发展', '预算管理', '营销战略', '用户经营', '绩效管理', '财务管理', '资本管理'];
   for (const label of labels) assert.ok(page.includes(label), `缺少模块：${label}`);
   assert.equal((page.match(/class="module-card"/g) || []).length, 10);
-  assert.ok(page.includes('公开的是方法，私有的是企业经营'));
+  assert.ok(page.includes('企业资料的访问权限'));
   assert.ok(page.includes('登录后仅显示你有权访问的企业数据'));
   assert.ok(page.includes(privateRoot));
   assert.ok(!page.includes('yiledai.chatgpt.site/growth-os'));
 });
 
-test('旧安全页和 Growth OS 不再把十大工作台指向错误子路径', () => {
+test('经营工作区和 Growth OS 提供正确的工作台入口', () => {
   const retired = read('empower/index.html');
   const growth = read('growth-os/index.html');
   assert.ok(retired.includes(`href="${privateRoot}">进入十大经营工作台`));
+  assert.match(retired, /<h1 id="page-title">企业经营工作区<\/h1>/);
+  assert.doesNotMatch(retired, /<script\b|旧公开经营接口|固定 Owner/);
   assert.ok(retired.includes('href="/management-os/">查看十大经营系统'));
   assert.ok(growth.includes('href="/management-os/">查看十大经营系统'));
 });
