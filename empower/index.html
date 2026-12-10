@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0B1526">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex,nofollow">
-<title>企业经营工作区 · OpenFlowOne</title>
-<meta name="description" content="登录企业经营工作区，按企业和成员权限处理经营资料。">
+<title>OpenFlowOne 安全升级</title>
+<meta name="description" content="OpenFlowOne 已停用旧公开经营接口。授权用户请进入受保护的企业工作区。">
 <link rel="icon" href="favicon.svg">
 <style>
   html,body{background:#0B1526;color:#fff;margin:0;min-height:100%;font-family:system-ui,-apple-system,"PingFang SC",sans-serif}
@@ -17,21 +17,25 @@
   .eyebrow{margin:0 0 14px;color:#38bdf8;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
   h1{margin:0;font-size:clamp(30px,6vw,52px);line-height:1.08}
   p{margin:20px 0 0;color:#bdc9db;font-size:17px;line-height:1.75}
+  .notice{margin-top:26px;padding:18px;border:1px solid #31506e;border-radius:14px;background:#0d1a2d;color:#e8eef8}
   .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
   a{display:inline-flex;min-height:46px;align-items:center;justify-content:center;padding:0 18px;border-radius:12px;color:#07131d;background:#38bdf8;font-weight:800;text-decoration:none}
   a.secondary{color:#e8eef8;background:transparent;border:1px solid #526984}
+  small{display:block;margin-top:24px;color:#8292aa;line-height:1.6}
 </style>
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
 <main aria-labelledby="page-title">
-  <p class="eyebrow">OpenFlowOne</p>
-  <h1 id="page-title">企业经营工作区</h1>
-  <p>请用已获企业授权的账号登录，查看所在企业的经营资料与待处理事项。</p>
+  <p class="eyebrow">Security update · 安全升级</p>
+  <h1 id="page-title">旧公开经营接口已停用</h1>
+  <p>为保护企业经营数据和成员信息，OpenFlowOne 已关闭原先无需授权的公开工作台接口。企业数据不会再通过这个页面读取或写入。</p>
+  <div class="notice" role="status">授权用户请使用受保护的企业工作区登录。原公开产品介绍仍可正常访问。</div>
   <div class="actions">
     <a href="https://sme-ai-operations.yiledai.chatgpt.site/">进入十大经营工作台</a>
     <a class="secondary" href="/management-os/">查看十大经营系统</a>
   </div>
+  <small>如需恢复业务访问，应先完成真实身份验证、最小权限、租户隔离和审计验收；不会恢复固定 Owner 身份模式。</small>
 </main>
 </body>
 </html>

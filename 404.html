@@ -23,7 +23,7 @@
   <a class="brand" href="/">OpenFlowOne</a>
   <h1 id="title">页面未找到</h1>
   <p id="notice">查找资料或索取原件，请联系 <a href="mailto:jitao.dai@163.com">jitao.dai@163.com</a>。</p>
-  <nav><a class="action" id="request" href="mailto:jitao.dai@163.com?subject=资料索取">致信索取</a><a href="/pdtmm/">PDTMM 资料中心</a><a href="/">返回首页</a></nav>
+  <nav><a class="action" id="request" href="mailto:jitao.dai@163.com?subject=资料索取">致信索取</a><a href="/material-history/">PDTMM 资料中心</a><a href="/">返回首页</a></nav>
 </main>
 <script>
 (() => {
@@ -33,11 +33,14 @@
     ['/PDTMM认证师培训课程大纲.docx', 'PDTMM 认证师培训课程大纲'],
     ['/PDTMM认证师培训手册.docx', 'PDTMM 认证师培训手册'],
     ['/Park-ROADS五系统产品架构_v1.0.docx', 'Park-ROADS 五系统产品架构'],
+    ['/Park-ROADS商业模式_v3.0_全球启示升级版.docx', 'Park-ROADS 商业模式 v3.0'],
+    ['/Park-ROADS战略备忘录_全球6巨头11启示.docx', 'Park-ROADS 战略备忘录'],
     ['/PDTMM-Certificate-Template.svg', 'PDTMM 园区证书样张（通用模板，L4 样式）'],
     ['/CPA-PDTMM-Trainer-Certificate.svg', 'CPA-PDTMM 评估师证书样张'],
     ['/material-history/original/PDTMM-Certificate-L1.svg', 'PDTMM 园区证书样张（L1 起步级，原件）'],
     ['/finance/sample-ledger.csv', '凭证明细示例（CSV）'],
     ['/finance/sample-totals.csv', '科目发生额示例（CSV）'],
+    ['/docs/book-design-pending-20261018.txt', '书稿设计范围说明']
   ]);
   ['起步级','合格级','良好级','优秀级','卓越级'].forEach((label,i) => {
     const level = 'L' + (i + 1);
@@ -45,15 +48,12 @@
   });
   for (const suffix of ['', '.md', '.html']) {
     materials.set('/README' + suffix, 'Park-ROADS 项目说明');
+    materials.set('/docs/book-alignment-20261018' + suffix, '书稿与平台修订说明');
   }
 
   let pathname;
   try { pathname = decodeURIComponent(location.pathname); } catch { return; }
   const title = materials.get(pathname);
-  if (!title && (/\.(?:docx?|md|txt)$/i.test(pathname) || pathname.startsWith('/docs/') || pathname.startsWith('/material-history/'))) {
-    location.replace('/pdtmm/');
-    return;
-  }
   if (title) {
     document.title = title + ' · 致信索取 | OpenFlowOne';
     document.getElementById('title').textContent = title;

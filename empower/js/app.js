@@ -1329,14 +1329,14 @@ function bootstrapFactsHtml(data, { review = false, readOnly = false } = {}) {
   }).join('');
   return `<section class="card bootstrap-facts" aria-labelledby="bootstrap-facts-title">
     <div class="bootstrap-section-head"><div><span>${applied ? '正式事实与待核验信号严格分层' : '统一审核前先区分证据强度'}</span><h2 id="bootstrap-facts-title">${factLibraryTitle}</h2>
-      <p>${applied ? '直接事实进入事实库；企业主确认的公开资料建议只写入指定经营输入，并始终保留来源。' : '请分别核对已确认事实和公开资料建议。勾选建议仅将其写入指定经营输入。'}</p></div>
+      <p>${applied ? '直接事实进入事实库；企业主确认的公开资料建议只写入指定经营输入，并始终保留来源。' : '直接事实与公开资料建议分开审核。建议只有在企业主明确勾选后才写入指定经营输入，不会自动升级为公司事实。'}</p></div>
       <b>${esc(applied ? factCounts.direct.filter(fact => fact.status === 'accepted').length : factCounts.reviewableDirect.length)} 条直接事实 · ${esc(factCounts.signals.length)} 条资料建议</b></div>
     <div class="bootstrap-evidence-groups">
       <section class="bootstrap-evidence-group direct"><h3>直接事实候选 <span>${esc(factCounts.direct.length)}</span></h3>
         <p>只有置信度不低于 80%、带证据摘录的 candidate 事实可勾选。</p>
         <div class="bootstrap-fact-list">${factCards(factCounts.direct) || '<p class="bootstrap-empty-copy">暂无可审直接事实。</p>'}</div></section>
       <section class="bootstrap-evidence-group signals"><div class="bootstrap-signal-group-head"><div><h3>公开资料建议 · 企业主决定是否采用 <span>${esc(factCounts.signals.length)}</span></h3>
-        <p>每条建议都标明写入位置。勾选后，建议将写入指定经营输入。公司事实需要单独核实。</p></div>
+        <p>每条建议都标明写入位置。勾选只代表把它作为经营输入采用，不代表公开来源已被升级为公司事实。</p></div>
         ${review && !readOnly && selectableSignalCount ? '<button class="btn btn-g" type="button" id="bootstrapselectsignals">按字段选择证据最充分的建议</button>' : ''}</div>
         <div class="bootstrap-fact-list">${factCards(factCounts.signals) || '<p class="bootstrap-empty-copy">当前没有待核验公开信号。</p>'}</div></section>
     </div></section>`;
@@ -2010,7 +2010,7 @@ function updateBootstrapReviewSelection(data = null) {
 
 async function applyBootstrapReview(data) {
   const status = $('#bootstrapapplystatus');
-  if (!data.result_hash) { setMessage(status, '缺少审核标识，请刷新后读取成果。'); return; }
+  if (!data.result_hash) { setMessage(status, '审核版本缺失，请刷新读取当前成果。'); return; }
   const selected = selectedBootstrapReviewIds();
   const acceptedFactIds = selected.facts;
   const acceptedSignalIds = selected.signals;
@@ -2124,7 +2124,7 @@ function bootstrapRecoveryHtml(data, readOnly) {
       ${uncertain ? '<small class="bootstrap-cost-note">重新调用可能再次产生一次 继涛博士 费用；只有你明确确认后才会执行。</small>'
         : failedSteps.map(step => `<button class="btn btn-g" type="button" data-bootstrap-retry-step="${esc(step.key)}">只重试：${esc(step.label || step.key)}</button>`).join('')}
       ${!uncertain && data.status === 'partial' && !failedSteps.length && data.restart_allowed
-        ? '<button class="btn" type="button" id="bootstraprestart">重新建档并再次采集</button><small>将创建一份新的建档记录，并重新产生 继涛博士 调用费用；已保存的记录和资料将保留。</small>'
+        ? '<button class="btn" type="button" id="bootstraprestart">重新建档并再次采集</button><small>将创建一份新的建档记录，并重新产生 继涛博士 调用费用；旧记录与已保存资料不会丢失。</small>'
         : !uncertain && data.status === 'partial' && !failedSteps.length
           ? '<button class="btn" type="button" id="bootstrapcontinue">继续处理未完成步骤</button>' : ''}
     </div>`}</section>`;
@@ -2216,7 +2216,7 @@ async function viewBootstrap(seq) {
   const entityConfirm = $('#bootstrapentityconfirm'); if (entityConfirm) entityConfirm.onclick = () => submitBootstrapEntity(data);
   const continueButton = $('#bootstrapcontinue'); if (continueButton) continueButton.onclick = () => advanceBootstrapFlow(data, { automatic: true });
   const restartButton = $('#bootstraprestart'); if (restartButton) restartButton.onclick = () => {
-    if (!confirm('本次没有形成可审核底稿。确认新建一次调研任务并重新产生 继涛博士 调用费用吗？已保存的记录和资料将保留。')) return;
+    if (!confirm('本次没有形成可审核底稿。确认新建一次调研任务并重新产生 继涛博士 调用费用吗？旧记录与已保存资料会保留。')) return;
     startBootstrapRun();
   };
   const refresh = $('#bootstraprefresh'); if (refresh) refresh.onclick = () => { S.bootstrapActionError = null; render(); };
@@ -2809,7 +2809,7 @@ async function applyResearch(data) {
     return;
   }
   if (!job.result_hash) {
-    setMessage(status, '调研结果缺少核验标识，请重新调研后再确认。');
+    setMessage(status, '调研结果版本缺失，请重新调研后再确认。');
     return;
   }
   const button = $('#researchapply');
@@ -3031,13 +3031,13 @@ function generationProvenance(meta, st) {
     ? '模拟演示，不是 继涛博士 诊断'
     : hasRecordedMode
       ? `继涛博士${generation.model ? ` · ${displayBrand(generation.model)}` : ''}`
-      : '诊断来源待核对';
+      : '结果 · 诊断来源待核对';
   const details = [];
   const recordedAt = generation.completed_at || generation.created_at || (!hasRecordedMode ? st.generated_at : '');
   if (recordedAt) details.push(`生成于 ${recordedAt}`);
   if (generation.elapsed_ms !== null) details.push(`${(generation.elapsed_ms / 1000).toFixed(1)} 秒`);
   if (Number(generation.attempt) > 1) details.push(`重试 ${Number(generation.attempt) - 1} 次`);
-  if (generation.already) details.push('已读取此任务的结果');
+  if (generation.already) details.push('已恢复既有结果，未重复调用');
   return { label, details: details.join(' · '), tone: isMock ? 'mock' : hasRecordedMode ? 'live' : 'unknown' };
 }
 
@@ -3045,7 +3045,7 @@ function pledgeSourceLabel(value, bootstrapDraftId = null) {
   const source = String(value || '').toLowerCase();
   if (source === 'manual') return '手工';
   if (source === 'ai' && bootstrapDraftId !== null && bootstrapDraftId !== undefined) return 'AI企业建档';
-  if (source === 'ai') return 'AI 建议 · 生成依据待核对';
+  if (source === 'ai') return 'AI（可能含版本）';
   return '来源待核对';
 }
 
@@ -3694,7 +3694,7 @@ async function viewDetail(seq) {
           clearGenerationAttemptKey(S.cid, m.no);
           currentGeneration = previousGeneration;
           showGenerationStatus(generationStatusKind(currentGeneration), currentGeneration.error_message || '');
-          setMessage(messageBox, '已取消重新生成。', 'info');
+          setMessage(messageBox, '已取消重新生成，原有诊断和承诺未改动。', 'info');
           return;
         }
         body.confirm_replace = true;
@@ -3737,7 +3737,7 @@ async function viewDetail(seq) {
       clearGenerationAttemptKey(S.cid, m.no);
       renderResult(out, currentState, currentPledges, ro, currentMeta, currentBasis, currentMissing, m.fields, m.slots);
       showGenerationStatus('succeeded', currentMeta.already
-        ? '已读取本次任务完成的结果。'
+        ? '已恢复此前完成的结果，没有重复调用。'
         : '原诊断只在新结果完整生成后才被替换。');
       setMessage(messageBox, '新版诊断已完成，诊断来源和信息缺口已更新。', 'ok');
       setStaleNotice(false);

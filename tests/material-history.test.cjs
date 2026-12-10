@@ -4,17 +4,17 @@ const fs = require('node:fs');
 const path = require('node:path');
 const site = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(site, name), 'utf8');
-const catalog = read('pdtmm/index.html');
+const catalog = read('material-history/index.html');
 
 test('从首页进入 PDTMM 资料中心可找到专题、配套文档和证书样张', () => {
-  assert.ok(read('index.html').includes('href="/pdtmm/">PDTMM 资料中心</a>'));
+  assert.ok(read('index.html').includes('href="/material-history/">PDTMM 资料中心</a>'));
   assert.ok(catalog.includes('<h1>PDTMM 资料中心</h1>'));
   for (const url of ['/PDTMM-1.0.html', '/PDTMM-Training.html']) {
     assert.ok(catalog.includes('href="' + url + '"'));
   }
   const requests = [...catalog.matchAll(/<a class="request-link" href="([^"]+)" aria-label="致信索取《([^》]+)》">致信索取<\/a>/g)];
-  assert.equal(requests.length, 12, '五项资料和七种样张');
-  assert.equal(new Set(requests.map(match => match[2])).size, 12);
+  assert.equal(requests.length, 14, '七份文档和七种证书');
+  assert.equal(new Set(requests.map(match => match[2])).size, 14);
   for (const [, href, title] of requests) {
     const email = new URL(href.replaceAll('&amp;', '&'));
     assert.equal(email.protocol, 'mailto:');
@@ -41,7 +41,7 @@ test('原网址保留十章体系和五天课程，并提供培训材料索取�
   const training = read('PDTMM-Training.html');
   assert.doesNotMatch(training, /2026\s*年?\s*(?:首期|开班)|早鸟优惠|招生限\s*30\s*人/);
   for (let i = 1; i <= 5; i++) assert.match(training, new RegExp('Day\\s*' + i + '\\b', 'i'));
-  const panel = training.match(/<section\b[^>]*\bid="course-materials"[^>]*>([\s\S]*?)<\/section>/)[1];
+  const panel = training.match(/<h2>完整资料 · 致信索取<\/h2>([\s\S]*?)<!-- 师资 -->/)[1];
   const links = [...panel.matchAll(/<a [^>]*href="([^"]+)"[^>]*>/g)];
   assert.deepEqual(links.map(link => {
     const draft = new URL(link[1].replaceAll('&amp;', '&'));
