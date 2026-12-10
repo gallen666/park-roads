@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="了解城市中小企业经营改善的项目流程、企业授权、脱敏评价和采购核查事项。">
+  <meta name="description" content="OpenFlowOne 城市中小企业经营改善建议版：连接企业经营诊断、项目服务交付与政府脱敏成效评价。">
   <meta name="robots" content="noindex,nofollow">
   <link rel="icon" href="/government-parks/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://openflowone.hk/government-parks/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="OpenFlowOne 政府与园区服务">
-  <meta property="og:description" content="企业经营诊断、园区服务与政府项目成效评价的实施流程。">
+  <meta property="og:title" content="OpenFlowOne 政府与园区建议版">
+  <meta property="og:description" content="城市中小企业经营改善的三层治理、90天建议试点与采购准备框架。">
   <meta property="og:url" content="https://openflowone.hk/government-parks/">
-  <title>OpenFlowOne 政府与园区服务 · 城市中小企业经营改善</title>
+  <title>OpenFlowOne 政府与园区建议版 · 城市中小企业经营改善</title>
   <style>
     :root {
       color-scheme: dark;
@@ -63,6 +63,22 @@
     .skip:focus { left: 8px; }
     :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
     .shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+
+    .proposal-bar {
+      border-bottom: 1px solid rgba(244, 198, 106, .22);
+      color: #dbcfae;
+      background: rgba(244, 198, 106, .055);
+      font-size: 11px;
+      line-height: 1.55;
+      letter-spacing: .02em;
+    }
+    .proposal-bar .shell {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 9px 0;
+    }
+    .proposal-bar b { color: var(--gold); }
 
     .topbar {
       position: sticky;
@@ -226,6 +242,22 @@
       font-size: 11px;
       line-height: 1.65;
     }
+
+    .pilot-strip {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(4, 1fr);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(11, 23, 40, .82);
+    }
+    .pilot-strip > div { min-height: 96px; padding: 20px; border-left: 1px solid var(--line); }
+    .pilot-strip > div:first-child { border-left: 0; }
+    .pilot-strip .label { color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+    .pilot-strip strong { display: block; margin-top: 7px; font-size: 24px; letter-spacing: -.02em; }
+    .pilot-strip p { margin: 7px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .pilot-strip .proposal-cell { background: var(--gold-soft); }
+    .pilot-strip .proposal-cell strong { color: var(--gold); font-size: 16px; }
 
     .section { padding: 82px 0; border-top: 1px solid rgba(158, 176, 198, .12); }
     .section-head {
@@ -432,6 +464,24 @@
     .state-needed { color: var(--gold); background: var(--gold-soft); }
     .readiness-disclaimer { margin: 18px 0 0; color: var(--muted); font-size: 10px; line-height: 1.65; }
 
+    .commercial {
+      display: grid;
+      grid-template-columns: .62fr .38fr;
+      gap: 28px;
+      padding: 34px;
+      border: 1px solid rgba(56, 189, 248, .35);
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, .075), rgba(96, 165, 250, .035));
+    }
+    .commercial h3 { margin: 0; font-size: clamp(26px, 3.2vw, 38px); }
+    .commercial > div > p { margin: 15px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.75; }
+    .price-card { padding: 22px; border: 1px solid var(--line); border-radius: 15px; background: rgba(7, 17, 31, .68); }
+    .price-card small { color: var(--muted); }
+    .price-card strong { display: block; margin: 9px 0; color: var(--blue-2); font-size: 27px; }
+    .price-card p { margin: 0; color: var(--gold); font-size: 9.5px; line-height: 1.6; }
+    .commercial-rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 20px; }
+    .commercial-rules div { padding: 13px; border: 1px solid var(--line); border-radius: 10px; color: #d5e0ec; font-size: 11px; }
+
     .final-cta { padding: 90px 0; text-align: center; }
     .final-cta h2 { max-width: 830px; margin: 0 auto; font-size: clamp(36px, 5vw, 58px); letter-spacing: -.05em; }
     .final-cta p { max-width: 760px; margin: 20px auto 0; color: var(--muted); line-height: 1.78; }
@@ -447,7 +497,9 @@
       nav a:not(.nav-button) { display: none; }
       .hero { grid-template-columns: 1fr; }
       .governance-preview { max-width: 720px; }
-
+      .pilot-strip { grid-template-columns: repeat(4, 1fr); }
+      .pilot-strip .proposal-cell { grid-column: 1 / -1; }
+      .pilot-strip > div:nth-child(2) { border-left: 0; }
       .value-grid { grid-template-columns: repeat(2, 1fr); }
       .city-loop { grid-template-columns: 1fr; }
       .loop-step { min-height: 0; border-top: 1px solid var(--line); border-left: 0; }
@@ -458,13 +510,14 @@
       .phase { padding: 0 0 28px 28px; }
       .phase::before { top: 4px; left: -6px; }
       .phase h3 { min-height: 0; }
-      .demo-shell, .readiness-grid { grid-template-columns: 1fr; }
+      .demo-shell, .readiness-grid, .commercial { grid-template-columns: 1fr; }
       .demo-aside { border-right: 0; border-bottom: 1px solid var(--line); }
     }
 
     @media (max-width: 760px) {
       .shell { width: min(100% - 24px, 1180px); }
-
+      .proposal-bar .shell { display: block; }
+      .proposal-bar span { display: block; margin-top: 3px; }
       .topbar .shell { min-height: 66px; }
       .brand-mark { width: 35px; height: 35px; }
       .brand small { max-width: 160px; }
@@ -475,14 +528,17 @@
       .actions .button { width: 100%; }
       .preview-node { grid-template-columns: 40px 1fr; }
       .preview-node .scope { grid-column: 2; }
-
+      .pilot-strip { grid-template-columns: repeat(2, 1fr); }
+      .pilot-strip > div:nth-child(4) { border-left: 0; border-top: 1px solid var(--line); }
+      .pilot-strip > div:nth-child(3), .pilot-strip > div:nth-child(5) { border-top: 1px solid var(--line); }
       .section { padding: 64px 0; }
       .section-head { grid-template-columns: 1fr; gap: 18px; }
       .problem-grid, .value-grid, .layer-grid, .metric-panel.active, .deliverables { grid-template-columns: 1fr; }
       .layer { min-height: 0; padding-bottom: 132px; }
       .demo-main, .demo-aside { padding: 21px; }
       .evidence-meta { grid-template-columns: 1fr; }
-
+      .commercial { padding: 23px; }
+      .commercial-rules { grid-template-columns: 1fr; }
       footer { padding-bottom: 110px; }
       footer .shell { grid-template-columns: 1fr; }
       .mobile-cta {
@@ -514,18 +570,25 @@
 <body>
   <a class="skip" href="#main">跳到主要内容</a>
 
+  <div class="proposal-bar">
+    <div class="shell">
+      <div><b>建议版本 · 非正式采购文件</b></div>
+      <span>所有试点数字、预算与演示内容均为方案建议，不代表既有客户、合同或成效。</span>
+    </div>
+  </div>
+
   <header class="topbar">
     <div class="shell">
       <a class="brand" href="/" aria-label="返回 OpenFlowOne 首页">
         <span class="brand-mark">O</span>
-        <span>OpenFlowOne<small>城市中小企业经营服务</small></span>
+        <span>OpenFlowOne<small>城市中小企业经营提升系统 · 建议版</small></span>
       </a>
       <nav aria-label="页面导航">
         <a href="/">返回 OpenFlowOne</a>
         <a href="/management-os/">十大经营系统</a>
         <a href="#value">城市价值</a>
         <a href="#layers">三层架构</a>
-        <a href="#pilot">试点流程</a>
+        <a href="#pilot">90天试点</a>
         <a href="#demo">虚构演示</a>
         <a href="#readiness">安全与采购</a>
         <a class="nav-button" href="/contact/?intent=review&amp;source=government-parks">预约方案评审</a>
@@ -536,14 +599,15 @@
   <main id="main">
     <section class="shell hero" id="top" aria-labelledby="hero-title">
       <div>
-        <p class="eyebrow">CITY SME IMPROVEMENT SYSTEM</p>
-        <h1 id="hero-title"><span class="hero-line">政府与园区的</span><br><span class="accent-word">企业经营服务</span></h1>
+        <p class="eyebrow">CITY SME IMPROVEMENT SYSTEM · PROPOSAL</p>
+        <h1 id="hero-title"><span class="hero-line">让企业改善有证据，</span><br><span class="hero-line">让产业服务预算</span><span class="accent-word">可复盘</span></h1>
         <p class="hero-lead">面向城市经贸部门、产业园区与中小企业服务机构，连接企业经营诊断、服务资源配置、行动执行与脱敏成效评价。企业保留经营数据控制权，政府只查看经授权的项目进度与聚合结果。</p>
         <div class="actions">
-          <a class="button primary" href="#pilot">查看试点流程</a>
+          <a class="button primary" href="#pilot">查看90天试点方案</a>
           <a class="button" href="/park-standard/">园区标准</a>
           <a class="button" href="#demo">查看虚构企业演示</a>
         </div>
+        <p class="hero-note">建议试点配置：1个园区 · 20家企业 · 90天 · 3个优先模块</p>
       </div>
 
       <aside class="governance-preview" aria-labelledby="governance-preview-title">
@@ -571,10 +635,18 @@
       </aside>
     </section>
 
+    <div class="shell pilot-strip" aria-label="建议试点配置">
+      <div class="proposal-cell"><span class="label">PROPOSAL STATUS</span><strong>受控试点建议</strong><p>先证明过程可执行，再讨论规模采购</p></div>
+      <div><span class="label">建议范围</span><strong>1个园区</strong><p>由经贸、园区或企业服务机构牵头</p></div>
+      <div><span class="label">建议企业数</span><strong>20家</strong><p>不是既有客户数量</p></div>
+      <div><span class="label">建议周期</span><strong>90天</strong><p>长期结果需6–12个月复评</p></div>
+      <div><span class="label">优先模块</span><strong>3个</strong><p>产品、营销、财务现金</p></div>
+    </div>
+
     <section class="section" id="value" aria-labelledby="public-problem-title">
       <div class="shell">
         <div class="section-head">
-          <div><p class="kicker">THE PUBLIC PROBLEM</p><h2 id="public-problem-title">企业服务项目要核实哪些问题</h2></div>
+          <div><p class="kicker">THE PUBLIC PROBLEM</p><h2 id="public-problem-title">政府购买的不是AI报告，而是可验证的企业改善过程</h2></div>
           <p class="section-intro">传统企业服务项目常见三个断点：诊断与执行分离、服务过程难以复盘、企业敏感数据与政府绩效评价边界不清。</p>
         </div>
         <div class="problem-grid">
@@ -585,7 +657,7 @@
 
         <div class="section-head" style="margin-top:70px">
           <div><p class="kicker">PUBLIC VALUE</p><h2>把单家企业改善，转化为城市可问责的服务体系</h2></div>
-          <p class="section-intro">项目方可以据此核对服务是否匹配企业需求，以及具体行动是否完成。</p>
+          <p class="section-intro">公共价值来自更精准的服务、更完整的行动证据和更清晰的数据权限，而不是AI输出数量。</p>
         </div>
         <div class="value-grid">
           <article class="card"><span class="card-no">A</span><h3>提高服务精准度</h3><p>先识别企业真实经营缺口，再匹配顾问、培训、市场、融资或数字化服务。</p></article>
@@ -600,7 +672,7 @@
       <div class="shell">
         <div class="section-head">
           <div><p class="kicker">CITY-TO-COMPANY LOOP</p><h2 id="loop-title">从城市发现问题，到企业完成改善，再回到公共成效评价</h2></div>
-          <p class="section-intro">Park-ROADS 用于讨论园区层面的问题，十大经营系统用于整理企业经营资料。企业数据的共享范围由参与企业授权。</p>
+          <p class="section-intro">Park-ROADS与十大经营系统不再是两个并列页面，而是一条有权限边界的城市—企业服务闭环。</p>
         </div>
         <div class="city-loop">
           <article class="loop-step"><span class="num">01</span><h3>Park-ROADS发现问题</h3><p>识别园区、产业与服务体系中的候选短板；情景结果不自动作为正式政策结论。</p></article>
@@ -617,7 +689,7 @@
       <div class="shell">
         <div class="section-head">
           <div><p class="kicker">THREE-LAYER GOVERNANCE</p><h2 id="layers-title">企业、项目运营方和政府，各自只看到完成职责所需的信息</h2></div>
-          <p class="section-intro">项目开始前，各方应明确可查看的数据、使用目的和授权范围。</p>
+          <p class="section-intro">把“谁能看到什么”写进产品结构，而不是只放在隐私声明里。</p>
         </div>
         <div class="layer-grid">
           <article class="layer">
@@ -646,36 +718,37 @@
     <section class="section" id="pilot" aria-labelledby="pilot-title">
       <div class="shell">
         <div class="section-head">
-          <div><p class="kicker">PILOT WORKFLOW</p><h2 id="pilot-title">企业服务试点流程</h2></div>
-          <p class="section-intro">参与方先约定服务对象、周期和评价指标，再按阶段归集证据。经营结果按约定观察期复核。</p>
+          <div><p class="kicker">90-DAY CONTROLLED PILOT</p><h2 id="pilot-title">先用20家企业证明过程可执行，再讨论城市规模化</h2></div>
+          <p class="section-intro">90天验收过程质量；利润、现金流、就业和存活情况等长期结果在试点结束后6–12个月复评。</p>
         </div>
-        <div class="timeline" aria-label="试点实施阶段">
-          <article class="phase"><span class="days">准备</span><h3>基线与治理</h3><p>确认授权、数据边界、企业基线、优先模块与退出机制。</p></article>
-          <article class="phase"><span class="days">诊断</span><h3>事实与诊断</h3><p>建立可追溯事实库，形成所选模块的待审核底稿并由企业逐项确认。</p></article>
-          <article class="phase"><span class="days">执行</span><h3>行动与服务</h3><p>把确认问题转为任务，匹配服务并记录责任、标准、时间与证据。</p></article>
-          <article class="phase"><span class="days">验收</span><h3>验收与复评计划</h3><p>形成企业独立结果、城市脱敏汇总、未完成事项和长期复评安排。</p></article>
-          <article class="phase"><span class="days">跟踪</span><h3>独立结果复评</h3><p>跟踪经营、就业、融资准备与持续采用，不把短期变化当作因果结论。</p></article>
+        <div class="timeline" aria-label="90天建议试点时间线">
+          <article class="phase"><span class="days">0–15天</span><h3>基线与治理</h3><p>确认授权、数据边界、企业基线、优先模块与退出机制。</p></article>
+          <article class="phase"><span class="days">16–45天</span><h3>事实与诊断</h3><p>建立可追溯事实库，形成三个模块待审核底稿并由企业逐项确认。</p></article>
+          <article class="phase"><span class="days">46–75天</span><h3>行动与服务</h3><p>把确认问题转为任务，匹配服务并记录责任、标准、时间与证据。</p></article>
+          <article class="phase"><span class="days">76–90天</span><h3>验收与复评计划</h3><p>形成企业独立结果、城市脱敏汇总、未完成事项和长期复评安排。</p></article>
+          <article class="phase"><span class="days">6–12个月</span><h3>独立结果复评</h3><p>跟踪经营、就业、融资准备与持续采用，不把短期变化当作因果结论。</p></article>
         </div>
-        <div class="deliverables" aria-label="试点交付材料">
-          <div class="deliverable">企业基线记录</div>
-          <div class="deliverable">所选模块的工作底稿</div>
+        <div class="deliverables" aria-label="建议交付物">
+          <div class="deliverable"><b>20</b> 份企业基线记录</div>
+          <div class="deliverable"><b>60</b> 份优先模块底稿</div>
           <div class="deliverable">企业行动台账</div>
           <div class="deliverable">项目服务交付台账</div>
           <div class="deliverable">城市脱敏聚合报告</div>
           <div class="deliverable">安全与数据退出记录</div>
         </div>
+        <p class="hero-note">以上交付物数量是建议范围，不代表已经完成的真实项目或保证达到的结果。</p>
       </div>
     </section>
 
     <section class="section" id="measurement" aria-labelledby="measurement-title">
       <div class="shell">
         <div class="section-head">
-          <div><p class="kicker">MEASUREMENT BEFORE CLAIMS</p><h2 id="measurement-title">如何评价过程、经营结果和公共服务成效</h2></div>
+          <div><p class="kicker">MEASUREMENT BEFORE CLAIMS</p><h2 id="measurement-title">90天评价过程质量，6–12个月再评价经营结果</h2></div>
           <p class="section-intro">先定义基线、时间和证据，再谈改善。指标变化不自动等于项目因果效果。</p>
         </div>
         <div class="metric-switch" role="tablist" aria-label="成效指标分类">
-          <button id="metric-tab-process" role="tab" aria-selected="true" aria-controls="metric-process" data-metric="process">过程指标</button>
-          <button id="metric-tab-business" role="tab" aria-selected="false" aria-controls="metric-business" data-metric="business">经营指标</button>
+          <button id="metric-tab-process" role="tab" aria-selected="true" aria-controls="metric-process" data-metric="process">90天过程指标</button>
+          <button id="metric-tab-business" role="tab" aria-selected="false" aria-controls="metric-business" data-metric="business">6–12个月经营指标</button>
           <button id="metric-tab-public" role="tab" aria-selected="false" aria-controls="metric-public" data-metric="public">项目公共指标</button>
         </div>
         <div class="metric-panel active" id="metric-process" role="tabpanel" aria-labelledby="metric-tab-process">
@@ -693,7 +766,7 @@
           <article class="metric-item"><b>资源配置变化</b><p>共性问题是否改变培训、咨询、融资和数字化资源投向。</p></article>
           <article class="metric-item"><b>规模化证据</b><p>单家成本、满意度、数据质量和中长期结果是否支持扩大试点。</p></article>
         </div>
-        <p class="causality-note">复核时记录基线、对照口径、观察期和独立复核人。分析指标变化时，同时核对市场环境、季节与其他可能影响结果的因素。</p>
+        <p class="causality-note">重要：正式评价需要明确基线、对照口径、时间边界和独立复核；本建议版不承诺因果成效。</p>
       </div>
     </section>
 
@@ -737,8 +810,8 @@
     <section class="section" id="readiness" aria-labelledby="readiness-title">
       <div class="shell">
         <div class="section-head">
-          <div><p class="kicker">PROCUREMENT READINESS</p><h2 id="readiness-title">采购前的核查事项</h2></div>
-          <p class="section-intro">评审时可逐项核对数据处理安排、安全措施及其证明材料。</p>
+          <div><p class="kicker">PROCUREMENT READINESS</p><h2 id="readiness-title">方法边界已经建立，采购材料必须逐项补齐</h2></div>
+          <p class="section-intro">状态标签必须反映真实成熟度；不使用一排绿色勾号制造“已经全部完成”的印象。</p>
         </div>
         <div class="readiness-grid">
           <article class="readiness-card">
@@ -759,9 +832,9 @@
               <li><span>SSO、MFA、权限矩阵与审计日志</span><span class="state-label state-needed">待验证</span></li>
               <li><span>加密、备份、RTO/RPO与事件响应</span><span class="state-label state-needed">待验证</span></li>
               <li><span>第三方安全测试、SLA与无锁定退出</span><span class="state-label state-needed">建议补齐</span></li>
-              <li><span>模型标识、来源准确率、偏差与人工复核</span><span class="state-label state-needed">建议补齐</span></li>
+              <li><span>模型版本、来源准确率、偏差与人工复核</span><span class="state-label state-needed">建议补齐</span></li>
             </ul>
-            <p class="readiness-disclaimer">核查时记录每项要求的证明材料、核查日期和负责人，对待核实事项约定复核时间。</p>
+            <p class="readiness-disclaimer">以上是建议采购清单，不表示OpenFlowOne当前已经取得相关认证或完成全部材料。进入正式采购前应按证据逐项更新状态。</p>
           </article>
         </div>
       </div>
@@ -769,30 +842,39 @@
 
     <section class="section" id="commercial" aria-labelledby="commercial-title">
       <div class="shell">
-        <div class="section-head">
-          <div><p class="kicker">PROJECT SCOPE</p><h2 id="commercial-title">项目范围与验收</h2></div>
-          <p class="section-intro">评审时请明确参加单位、服务事项、可使用的数据和交付物。项目双方根据实际工作量约定预算、验收标准与复核责任。</p>
+        <div class="commercial">
+          <div>
+            <p class="kicker">PILOT COMMERCIAL MODEL</p>
+            <h3 id="commercial-title">固定范围、分阶段付款，达不到标准就停止</h3>
+            <p>建议先做20家企业、90天、3个优先模块。政府只看脱敏聚合结果；不自动续费，未达到验收闸门不进入规模采购。</p>
+            <div class="commercial-rules"><div>启动与基线确认｜阶段付款</div><div>底稿与服务交付｜阶段付款</div><div>最终验收｜保留不少于10%尾款</div><div>未达到闸门｜整改或停止</div></div>
+          </div>
+          <aside class="price-card" aria-label="建议预算区间">
+            <small>建议采购结构 · 非正式报价</small>
+            <strong>人民币30万–60万元</strong>
+            <p>仅为方案设计参考，不代表现有价格、政府采购市场估值或成效承诺。实际范围、人工投入、安全要求和价格须经双方确认。</p>
+          </aside>
         </div>
       </div>
     </section>
 
     <section class="shell final-cta" id="decision" aria-labelledby="decision-title">
       <p class="kicker">VERIFY BEFORE SCALE</p>
-      <h2 id="decision-title">预约政府与园区服务评审</h2>
-      <p>评审前可整理企业需求、期望取得的交付物和采购核查事项，以便共同确认服务范围。</p>
+      <h2 id="decision-title">先验证一家企业的完整闭环，再决定是否扩大到一个园区</h2>
+      <p>建议从可点击的虚构演示、完整样例交付物和安全采购材料开始。只有当过程可执行、结果可复核、数据边界可接受时，才进入付费试点和规模化讨论。</p>
       <div class="actions">
         <a class="button primary" href="/contact/?intent=review&amp;source=government-parks">预约政府与园区方案评审</a>
         <a class="button" href="#demo">查看虚构企业完整样例</a>
         <a class="button" href="/contact/?intent=materials&amp;source=government-parks">索取采购与安全材料</a>
       </div>
-      <div class="final-note">联系页会在浏览器中生成带编号的邮件草稿。本网站不直接上传或保存填写内容，发送前由申请人自行确认。</div>
+      <div class="final-note">本建议版仅用于方案讨论，不构成采购要约、成效承诺、法律意见、财务意见或投资建议。联系页会在浏览器中生成带唯一编号的邮件；本网站不直接上传或保存填写内容，发送前由申请人自行确认。</div>
     </section>
   </main>
 
   <footer>
     <div class="shell">
-      <div><b>OpenFlowOne · 政府与园区服务</b></div>
-      <div>运营主体 · 太能控股有限公司<br><a href="mailto:jitao.dai@163.com">jitao.dai@163.com</a> · <a href="/privacy/">联系入口隐私说明</a></div>
+      <div><b>OpenFlowOne · 城市中小企业经营改善建议版</b><br>版本 0.1 · 2026-11-05 · 新增独立模块 · OpenFlowOne 原有内容保持不变</div>
+      <div>运营主体公开信息来自 OpenFlowOne 官网；更新时应重新核验：<br>太能控股有限公司 · jitao.dai@163.com · <a href="/privacy/">联系入口隐私说明</a></div>
     </div>
   </footer>
 
@@ -828,4 +910,5 @@
   </script>
 </body>
 </html>
+
 

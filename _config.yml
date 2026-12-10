@@ -3,4 +3,3 @@ exclude:
   - README.md
   - docs
   - tests
-  - AGENTS.md
