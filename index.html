@@ -101,6 +101,16 @@
   .hero-stat{text-align:center;padding:10px}
   .hero-stat .num{font-size:28px;font-weight:800;color:var(--accent)}
   .hero-stat .lab{color:var(--muted);font-size:11px;margin-top:3px}
+  .home-layers{max-width:1500px;margin:0 auto;padding:32px 22px 0}
+  .home-layers h2{margin:0 0 14px;font-size:22px}
+  .home-layer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .home-layer{--layer-color:var(--accent);display:flex;flex-direction:column;padding:18px 20px;background:linear-gradient(145deg,#132238,var(--card2));border:1px solid var(--line);border-top:2px solid var(--layer-color);border-radius:10px}
+  .home-layer:nth-child(2){--layer-color:var(--accent2)}
+  .home-layer h3{margin:0 0 12px;font-size:17px;color:var(--layer-color)}
+  .home-layer ul{margin:0;padding:0;list-style:none}
+  .home-layer li+li{border-top:1px solid var(--line)}
+  .home-layer a,.home-layer button{display:block;width:100%;padding:7px 0;border:0;background:none;color:var(--txt);font:inherit;text-align:left;cursor:pointer}
+  .home-layer a:hover,.home-layer button:hover{color:var(--layer-color);text-decoration:underline}
   .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:36px 22px;max-width:1500px;margin:0 auto}
   .feature{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
   .feature .icon{font-size:22px;margin-bottom:8px}
@@ -115,16 +125,19 @@
   .top-panel .canvas-wrap{position:relative;height:calc(100% - 22px)}
   .arrow-strip{position:absolute;top:50%;font-size:20px;color:var(--muted);opacity:.5;transform:translateY(-50%);z-index:5;pointer-events:none}
 
-  .dtsi-headline{height:280px;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;padding:14px;background:linear-gradient(135deg,#0f243f 0%,#091222 100%);border:1px solid var(--accent);border-radius:8px;text-align:center;box-shadow:0 0 30px rgba(56,189,248,.08) inset}
+  .dtsi-headline{min-height:280px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:8px;padding:14px;background:linear-gradient(135deg,#0f243f 0%,#091222 100%);border:1px solid var(--accent);border-radius:8px;text-align:center;box-shadow:0 0 30px rgba(56,189,248,.08) inset}
   .dtsi-headline .lbl{font-size:10.5px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;font-weight:700}
   .dtsi-headline .big{font-size:62px;font-weight:900;color:var(--accent);line-height:1;letter-spacing:-2px}
   .dtsi-headline .big .pct{font-size:24px;font-weight:700;margin-left:2px}
   .dtsi-headline .delta{font-size:12px;color:var(--good);margin-top:4px}
   .dtsi-headline .delta.neg{color:var(--bad)}
-  .dtsi-headline .baseline{font-size:11px;color:var(--muted);margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+  .dtsi-headline .baseline{font-size:11px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
   .dtsi-headline .baseline b{color:#cbd5e1}
   .dtsi-headline .formula{font-size:9px;color:var(--muted);margin-top:6px;font-family:Menlo,Consolas,monospace;line-height:1.4}
   .dtsi-headline .formula b{color:var(--accent)}
+  .dtsi-spread{padding:8px 0 0;border-top:1px solid var(--line);font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+  .dtsi-spread b{font-size:13px;color:var(--txt);font-variant-numeric:tabular-nums}
+  .dtsi-spread a{display:inline-block;margin-top:3px}
 
   /* 因果箭头 */
   .causal-row{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 18px;background:#080d17;color:var(--muted);font-size:11px;border-bottom:1px solid var(--line)}
@@ -662,6 +675,7 @@
     .top-panel{height:240px}
     .stake-grid{grid-template-columns:1fr}
     .secondary-charts{grid-template-columns:1fr}
+    .home-layer-grid{grid-template-columns:1fr}
     .feature-grid{grid-template-columns:1fr;padding:24px}
     .hero-stats{grid-template-columns:repeat(2,1fr)}
     .method-grid{grid-template-columns:repeat(3,1fr)}
@@ -708,6 +722,7 @@
     <button class="iconbtn" id="btn_share" title="复制可分享链接" aria-label="复制当前情景的可分享 URL 到剪贴板">🔗</button>
     <span class="sep" style="width:1px;height:20px;background:var(--line);margin:0 4px" role="separator" aria-orientation="vertical"></span>
     <button class="btn sm" id="btn_compare" title="切换 baseline 灰线" aria-label="切换基线对比视图" aria-pressed="true">📊 基线对比</button>
+    <button class="btn sm gold" type="button" data-a4-brief>A4 一页纸简报</button>
     <button class="btn sm danger" id="btn_reset_top" aria-label="重置全部 35 滑杆到默认值">↺ 重置</button>
   </div>
   <!-- En-ROADS 风格：始终在右上角显示的"招牌指标"徽章 -->
@@ -744,6 +759,36 @@
       <div class="hero-stat"><div class="num">2</div><div class="lab">层加权核算</div></div>
     </div>
   </div>
+
+  <section class="home-layers" id="home-layers" aria-labelledby="home-layers-title">
+    <h2 id="home-layers-title">园区、政府与企业三层导览</h2>
+    <div class="home-layer-grid">
+      <article class="home-layer">
+        <h3>宏观园区共治</h3>
+        <ul>
+          <li><button type="button" data-go="sandbox">政策沙盘</button></li>
+          <li><a href="/park-standard/">园区标准自评</a></li>
+          <li><a href="book-workbench.html">书中五步法</a></li>
+        </ul>
+      </article>
+      <article class="home-layer">
+        <h3>中观政府与城市问责</h3>
+        <ul>
+          <li><a href="/government-parks/?source=home-layers">三层脱敏治理与 20 家企业试点</a></li>
+          <li><a href="/contact/?intent=review&amp;source=homepage">方案评审预约</a></li>
+        </ul>
+      </article>
+      <article class="home-layer">
+        <h3>微观企业经营交付</h3>
+        <ul>
+          <li><a href="/management-os/?source=home-layers">十大经营底稿</a></li>
+          <li><a href="/legalflow/">律序合同</a></li>
+          <li><a href="/finance/">财务审查</a></li>
+          <li><a href="/growth-os/">Growth OS</a></li>
+        </ul>
+      </article>
+    </div>
+  </section>
 
   <div class="feature-grid">
     <div class="feature">
@@ -826,6 +871,11 @@
       <div class="baseline">
         <div>基线 baseline DTSI = <b id="baseline_v">50.0%</b></div>
         <div class="formula">DTSI = <b>0.257</b>·政府 + <b>0.187</b>·资产 + <b>0.143</b>·运营<br>+ <b>0.120</b>·企业 + <b>0.110</b>·科研 + <b>0.093</b>·员工 + <b>0.090</b>·居民</div>
+      </div>
+      <div class="dtsi-spread">
+        <div><b>七方极差</b> <b id="spread_gap">—</b> 分</div>
+        <div id="spread_extremes"></div>
+        <a href="/park-standard/">书稿情景核算 · 团标分级见标准页</a>
       </div>
     </div>
   </div>
@@ -1073,8 +1123,9 @@
     <!-- 操作区 -->
     <div class="panel">
       <h2>⚡ 一键操作</h2>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <div role="toolbar" aria-label="治理洞察操作" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
         <button class="btn primary" id="ih_refresh" aria-label="重新跑诊断">🔄 重新诊断</button>
+        <button class="btn gold" type="button" data-a4-brief>A4 一页纸简报</button>
         <button class="btn" data-go="sandbox" aria-label="跳到沙盘调整滑杆">🎯 去沙盘调整</button>
         <button class="btn" id="ih_apply_min" aria-label="一键将所有 < 50 的指标自动提升到 60">✨ 一键改善（&lt;50 → 60）</button>
         <a class="btn" id="ih_request" href="mailto:jitao.dai@163.com?subject=%E8%B5%84%E6%96%99%E7%B4%A2%E5%8F%96%EF%BD%9CPark-ROADS%20%E6%B2%99%E7%9B%98%E9%A2%84%E8%AE%BE%E6%83%85%E6%99%AF%E8%AF%8A%E6%96%AD%E6%8A%A5%E5%91%8A&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%81%0D%0A%0D%0A%E6%88%91%E6%83%B3%E7%B4%A2%E5%8F%96%E3%80%8APark-ROADS%20%E6%B2%99%E7%9B%98%E9%A2%84%E8%AE%BE%E6%83%85%E6%99%AF%E8%AF%8A%E6%96%AD%E6%8A%A5%E5%91%8A%E3%80%8B%E3%80%82%E8%AF%B7%E5%91%8A%E7%9F%A5%E5%8F%96%E5%BE%97%E8%BF%99%E4%BB%BD%E8%B5%84%E6%96%99%E7%9A%84%E6%96%B9%E5%BC%8F%EF%BC%8C%E8%B0%A2%E8%B0%A2%E3%80%82">致信索取预设情景报告</a>
@@ -1410,6 +1461,7 @@
 <script src="book-data.js"></script>
 <script src="openflow-core.js"></script>
 <script src="book-core.js"></script>
+<script src="portal-brief.js"></script>
 <script>
 /* =========================================================================
    STAKEHOLDERS / INDICATORS / WEIGHTS — 论文表 6.1–6.7
@@ -1940,6 +1992,11 @@ function rerun(){
   document.getElementById('ih_request').hidden = !published;
   const stakeScores = {}, baseScores = {};
   for(const st of STAKES){ stakeScores[st.id] = computeStakeScore(state, st); baseScores[st.id] = 50; }
+  const { gap, high, low } = PortalBrief.bookSpread(state);
+  document.getElementById('spread_gap').textContent = gap;
+  document.getElementById('spread_extremes').textContent = gap === '0'
+    ? '七方并列最高与最低'
+    : `最高 ${high.name} · 最低 ${low.name}`;
   // 更新主体卡
   for(const st of STAKES){
     const s = stakeScores[st.id];
@@ -2334,6 +2391,18 @@ function ihExportReport(){
   showToast('📋 诊断报告已下载');
 }
 // 绑定按钮
+for(const button of document.querySelectorAll('[data-a4-brief]')){
+  button.addEventListener('click', () => {
+    const html = PortalBrief.buildA4BriefHTML(state, baseline);
+    const preview = window.open('', '_blank');
+    if(!preview){ showToast('请允许弹出窗口以查看 A4 简报'); return; }
+    preview.opener = null;
+    preview.document.open();
+    preview.document.write(html);
+    preview.document.close();
+    preview.document.getElementById('print-brief').addEventListener('click', () => preview.print());
+  });
+}
 document.addEventListener('DOMContentLoaded', () => {
   const bRefresh = document.getElementById('ih_refresh');
   const bMin = document.getElementById('ih_apply_min');
