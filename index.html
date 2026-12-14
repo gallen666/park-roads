@@ -1085,59 +1085,6 @@
   </div>
 </section>
 
-<!-- ========== 企业赋能 (中小企业 AI 管理系统) ========== -->
-<section id="empower" class="section">
-  <div class="container">
-    <h1 class="page-title">💼 企业赋能 <span class="badge gold">中小企业 AI 管理系统</span></h1>
-    <p class="page-sub">继涛博士为中小企业提供的 AI 管理系统：输入公司名称与计划书，生成 10 大工作台 × 4 维分析，导出 Sequoia 10 页融资 BP。公网版基于已知事实填栏，缺数不编。</p>
-
-    <!-- 输入区 -->
-    <div class="panel" style="margin-bottom:14px">
-      <h2>📝 企业信息录入</h2>
-      <div class="hint">输入公司名称（必填），可选粘贴商业计划书或上传文本文件。数据保存在浏览器本地。</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px">
-        <div>
-          <label style="display:block;color:var(--muted);font-size:11px;margin-bottom:4px">公司名称 *</label>
-          <input type="text" id="emp_company" placeholder="例如：OpenFlow 科技" style="width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);padding:8px 10px;border-radius:5px;font-size:13px" />
-        </div>
-        <div>
-          <label style="display:block;color:var(--muted);font-size:11px;margin-bottom:4px">商业计划书文件（可选）</label>
-          <input type="file" id="emp_file" accept=".txt,.md,.csv" style="width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);padding:6px 10px;border-radius:5px;font-size:13px" />
-        </div>
-      </div>
-      <div style="margin-top:10px">
-        <label style="display:block;color:var(--muted);font-size:11px;margin-bottom:4px">或粘贴计划书文本（可选）</label>
-        <textarea id="emp_bp_text" placeholder="粘贴商业计划书内容..." style="width:100%;height:100px;background:var(--card2);border:1px solid var(--line);color:var(--txt);padding:8px 10px;border-radius:5px;font-size:12px;resize:vertical"></textarea>
-      </div>
-      <div style="margin-top:10px;display:flex;gap:8px">
-        <button class="btn primary" id="emp_analyze" aria-label="分析企业现状">🔍 分析企业现状</button>
-        <button class="btn" id="emp_clear" aria-label="清空所有数据">🗑 清空数据</button>
-        <span id="emp_status" style="color:var(--muted);font-size:12px;margin-left:auto;align-self:center"></span>
-      </div>
-    </div>
-
-    <!-- 10 工作台 -->
-    <div class="panel" style="margin-bottom:14px">
-      <h2>📊 企业现状：10 大工作台分析</h2>
-      <div class="hint">每个工作台 4 列：工具、方法、行动实践、我的应用。「我的应用」栏可编辑并自动保存。</div>
-      <div id="emp_workbenches" style="margin-top:10px">
-        <!-- 工作台将在这里动态生成 -->
-      </div>
-    </div>
-
-    <!-- 导出区 -->
-    <div class="panel">
-      <h2>📄 导出 Sequoia 10 页融资 BP</h2>
-      <div class="hint">基于工作台数据导出标准 10 页融资路演文档：宗旨、痛点、方案、时机、市场、竞争、产品与商业模式、团队、财务、愿景。</div>
-      <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
-        <a class="btn" id="emp_request" href="mailto:jitao.dai@163.com?subject=%E8%B5%84%E6%96%99%E7%B4%A2%E5%8F%96%EF%BD%9CSequoia%20%E5%8D%81%E9%A1%B5%E8%9E%8D%E8%B5%84%20BP%20%E6%A8%A1%E6%9D%BF&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%81%0D%0A%0D%0A%E6%88%91%E6%83%B3%E7%B4%A2%E5%8F%96%E3%80%8ASequoia%20%E5%8D%81%E9%A1%B5%E8%9E%8D%E8%B5%84%20BP%20%E6%A8%A1%E6%9D%BF%E3%80%8B%E3%80%82%E8%AF%B7%E5%91%8A%E7%9F%A5%E5%8F%96%E5%BE%97%E8%BF%99%E4%BB%BD%E8%B5%84%E6%96%99%E7%9A%84%E6%96%B9%E5%BC%8F%EF%BC%8C%E8%B0%A2%E8%B0%A2%E3%80%82">致信索取融资 BP 模板</a>
-        <button class="btn primary" id="emp_export" aria-label="导出融资 BP" hidden>导出我的融资 BP</button>
-        <span style="color:var(--muted);font-size:11px">填写「我的应用」后可导出企业融资 BP，缺失数据显示为「待取数」。</span>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ========== WORKSHOP ========== -->
 <section id="workshop" class="section">
   <div class="container">
@@ -1461,6 +1408,7 @@
 <div class="toast" id="toast">复制成功</div>
 
 <script src="book-data.js"></script>
+<script src="openflow-core.js"></script>
 <script src="book-core.js"></script>
 <script>
 /* =========================================================================
@@ -1545,6 +1493,7 @@ const ROLES = [
    ROUTING
    ========================================================================= */
 function go(id){
+  if(id === 'empower'){ location.assign('/empower/'); return; }
   document.querySelectorAll('.section').forEach(s => s.classList.remove('show'));
   const sec = document.querySelector('#'+id);
   if(sec) sec.classList.add('show');
@@ -1555,7 +1504,6 @@ function go(id){
   const hud = document.getElementById('hud_badge');
   if(hud) hud.classList.toggle('show', id==='sandbox');
   window.scrollTo({top:0,behavior:'smooth'});
-    if(id === 'empower'){ location.assign('/empower/'); return; }
   if(location.hash !== '#'+id) window.history.replaceState(null,'','#'+id+(location.search||''));
   setTimeout(()=>{ for(const k in charts) if(charts[k]) charts[k].resize(); },50);
   // AI 诊断页：每次进入自动重跑
@@ -1570,7 +1518,7 @@ document.querySelectorAll('[data-go]').forEach(el => {
     if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(el.dataset.go); }
   });
 });
-window.addEventListener('hashchange', () => { const id = (location.hash||'#home').replace('#',''); if(document.getElementById(id)) go(id); });
+window.addEventListener('hashchange', () => { const id = (location.hash||'#home').replace('#',''); if(id === 'empower' || document.getElementById(id)) go(id); });
 
 /* =========================================================================
    STATE / HISTORY (Undo/Redo)
@@ -2699,13 +2647,13 @@ const METHOD_TABLE = [
 const SURVEY_LIST = [
   { id:'scoring',  type:'scoring',  icon:'📊', title:'平台工具 · 35 指标百分比评分', desc:'对每个指标打 0–100%（最直接），系统立即算出你的 DTSI；可一键回灌沙盘', count:'35 个指标', priority:1 },
   { id:'ahp',      type:'ahp',      icon:'⚖️', title:'平台工具 · AHP 主体两两对比', desc:'按 Saaty 1–9 标度对 7 主体做两两比较 → 算出你自己版本的 7 主体权重', count:'21 个对比', priority:2 },
-  { id:'gov',      type:'needs',    icon:'🏛', title:'平台工具 · 地方政府需求问卷',     desc:'政府视角：经济、人才、生态、政务效能',     count:'10 题（平台节选，未核验完整原问卷）' },
-  { id:'asset',    type:'needs',    icon:'💰', title:'平台工具 · 资产持有方需求问卷',   desc:'资产方视角：增值、ROI、品牌、ESG',         count:'10 题（平台节选，未核验完整原问卷）' },
-  { id:'ops',      type:'needs',    icon:'⚙️', title:'平台工具 · 园区运营方需求问卷',   desc:'运营方视角：服务、效率、安防、协同',       count:'10 题（平台节选，未核验完整原问卷）' },
-  { id:'biz',      type:'needs',    icon:'🏢', title:'平台工具 · 入驻企业需求问卷',     desc:'企业视角：转型程度、竞争力、客户体验',     count:'10 题（平台节选，未核验完整原问卷）' },
-  { id:'res',      type:'needs',    icon:'🔬', title:'平台工具 · 科研院所需求问卷',     desc:'科研视角：成果转化、合作网络、人才培养',   count:'10 题（平台节选，未核验完整原问卷）' },
-  { id:'tal',      type:'needs',    icon:'🎓', title:'平台工具 · 入驻企业员工需求问卷', desc:'员工视角：技能提升、工作满意度、职业发展', count:'10 题（平台节选，未核验完整原问卷）' },
-  { id:'com',      type:'needs',    icon:'🌳', title:'平台工具 · 周边居民需求问卷',     desc:'居民视角：数字接入、生活质量、社区参与',   count:'10 题（平台节选，未核验完整原问卷）' },
+  { id:'gov',      type:'needs',    icon:'🏛', title:'平台工具 · 地方政府需求问卷',     desc:'政府视角：经济、人才、生态、政务效能',     count:'35 题（平台节选，未核验完整原问卷）' },
+  { id:'asset',    type:'needs',    icon:'💰', title:'平台工具 · 资产持有方需求问卷',   desc:'资产方视角：增值、ROI、品牌、ESG',         count:'33 题（平台节选，未核验完整原问卷）' },
+  { id:'ops',      type:'needs',    icon:'⚙️', title:'平台工具 · 园区运营方需求问卷',   desc:'运营方视角：服务、效率、安防、协同',       count:'40 题（平台节选，未核验完整原问卷）' },
+  { id:'biz',      type:'needs',    icon:'🏢', title:'平台工具 · 入驻企业需求问卷',     desc:'企业视角：转型程度、竞争力、客户体验',     count:'29 题（平台节选，未核验完整原问卷）' },
+  { id:'res',      type:'needs',    icon:'🔬', title:'平台工具 · 科研院所需求问卷',     desc:'科研视角：成果转化、合作网络、人才培养',   count:'32 题（平台节选，未核验完整原问卷）' },
+  { id:'tal',      type:'needs',    icon:'🎓', title:'平台工具 · 入驻企业员工需求问卷', desc:'员工视角：技能提升、工作满意度、职业发展', count:'30 题（平台节选，未核验完整原问卷）' },
+  { id:'com',      type:'needs',    icon:'🌳', title:'平台工具 · 周边居民需求问卷',     desc:'居民视角：数字接入、生活质量、社区参与',   count:'34 题（平台节选，未核验完整原问卷）' },
   { id:'method',   type:'method',   icon:'📚', title:'平台工具 · 七方需求与考察方法表', desc:'每个指标的具体考察方法（平台考察方法节选）',     count:'24 行（精选）', priority:3 },
 ];
 
@@ -2883,35 +2831,16 @@ function updateLiveDTSI(){
   const ans = loadAns('scoring');
   const checked = BookCore.score(ans);
   if(checked.total === null){ const el=document.getElementById('liveDTSI'); if(el) el.textContent='待补 '+checked.missing.length+' 项'; const ls=document.getElementById('liveStakeScores'); if(ls) ls.textContent='缺答不默认 50%。'; return; }
-  let dtsi = 0;
-  const stakeScores = {};
-  for(const st of STAKES){
-    let stakeScore = 0;
-    for(const idc of st.indicators){
-      const v = (ans[idc.id] !== undefined) ? ans[idc.id] : 50;
-      stakeScore += v * idc.w;
-    }
-    stakeScores[st.id] = stakeScore;
-    dtsi += stakeScore * st.stakeWeight;
-  }
+  const {total:dtsi,groups:stakeScores} = checked;
   const lvEl = document.getElementById('liveDTSI'); if(lvEl) lvEl.textContent = dtsi.toFixed(1) + '%';
   const lsEl = document.getElementById('liveStakeScores');
   if(lsEl) lsEl.innerHTML = STAKES.map(st => `<div style="background:var(--card);padding:6px 10px;border-radius:5px;border-left:3px solid ${st.color}"><b style="color:${st.color}">${st.short}</b> ${stakeScores[st.id].toFixed(1)}</div>`).join('');
 }
 function showScoringResult(){
   const ans = loadAns('scoring');
-  if(BookCore.score(ans).total === null){ showToast('请明确填写全部35项；缺答不默认50%'); return; }
+  const {total:dtsi,groups:stakeScores} = BookCore.score(ans);
+  if(dtsi === null){ showToast('请明确填写全部35项；缺答不默认50%'); return; }
   document.getElementById('applyToSandbox').hidden=false;
-  const checked = BookCore.score(ans);
-  if(checked.total === null){ const el=document.getElementById('liveDTSI'); if(el) el.textContent='待补 '+checked.missing.length+' 项'; const ls=document.getElementById('liveStakeScores'); if(ls) ls.textContent='缺答不默认 50%。'; return; }
-  let dtsi = 0;
-  const stakeScores = {};
-  for(const st of STAKES){
-    let s = 0;
-    for(const idc of st.indicators){ s += ((ans[idc.id]!==undefined)?ans[idc.id]:50) * idc.w; }
-    stakeScores[st.id] = s;
-    dtsi += s * st.stakeWeight;
-  }
   document.getElementById('survey_runner').style.display = 'none';
   document.getElementById('survey_result').style.display = 'block';
   document.getElementById('resultBody').innerHTML = `
@@ -3074,287 +3003,6 @@ document.getElementById('applyToSandbox').addEventListener('click', () => {
 renderSurveyList();
 
 /* =========================================================================
-   企业赋能 (中小企业 AI 管理系统)
-   ========================================================================= */
-const WORKBENCHES = [
-  { id: 'wb01', name: '01 战略设计', fields: ['定标', '对标', '标准', '超标'] },
-  { id: 'wb02', name: '02 价值创造', fields: ['工具', '方法', '行动实践', '我的应用'] },
-  { id: 'wb03', name: '03 产品战略', fields: ['工具', '方法', '行动实践', '我的应用'] },
-  { id: 'wb04', name: '04 组织发展', fields: ['工具', '方法', '行动实践', '我的应用'] },
-  { id: 'wb05', name: '05 预算管理', fields: ['工具', '方法', '行动实践', '我的应用'] },
-  { id: 'wb06', name: '06 营销管理', fields: ['工具', '方法', '行动实践', '我的应用'] },
-  { id: 'wb07', name: '07 用户经营', fields: ['工具', '方法', '行动实践', '我的应用'] },
-  { id: 'wb08', name: '08 绩效管理', fields: ['工具', '方法', '行动实践', '我的应用'] },
-  { id: 'wb09', name: '09 财务管理', fields: ['工具', '方法', '行动实践', '我的应用'] },
-  { id: 'wb10', name: '10 资本管理', fields: ['工具', '方法', '行动实践', '我的应用'] }
-];
-
-// 教学常量占位（不编造具体案例）
-const WORKBENCH_TEMPLATES = {
-  wb01: { tool: '战略定位画布', method: '竞品对标分析', action: '季度战略评审会', app: '' },
-  wb02: { tool: '价值主张画布', method: '客户访谈法', action: '价值假设验证', app: '' },
-  wb03: { tool: '产品路线图', method: '用户故事地图', action: '产品迭代计划', app: '' },
-  wb04: { tool: '组织能力雷达', method: '岗位胜任力模型', action: '人才盘点会议', app: '' },
-  wb05: { tool: '三年滚动预算', method: '零基预算法', action: '月度经营分析会', app: '' },
-  wb06: { tool: '营销漏斗模型', method: 'AARRR 增长模型', action: '营销活动复盘', app: '' },
-  wb07: { tool: '用户旅程地图', method: 'NPS 净推荐值', action: '用户运营看板', app: '' },
-  wb08: { tool: 'OKR 目标管理', method: '平衡计分卡', action: '季度绩效面谈', app: '' },
-  wb09: { tool: '三大财务报表', method: '现金流预测', action: '财务健康检查', app: '' },
-  wb10: { tool: '融资时间表', method: '估值模型', action: '投资人路演', app: '' }
-};
-
-const SEQUOIA_PAGES = [
-  { id: 'purpose', title: '1. 宗旨', prompt: '用一句话说明公司的使命' },
-  { id: 'problem', title: '2. 痛点', prompt: '你要解决的痛点是什么？为什么现状会失败？' },
-  { id: 'solution', title: '3. 方案', prompt: '你的解决方案是什么？' },
-  { id: 'timing', title: '4. 时机', prompt: '为什么是现在？' },
-  { id: 'market', title: '5. 市场', prompt: '市场规模（TAM/SAM/SOM）' },
-  { id: 'competition', title: '6. 竞争', prompt: '主要竞品有哪些？' },
-  { id: 'business', title: '7. 产品与商业模式', prompt: '产品形态和收费模式' },
-  { id: 'team', title: '8. 团队', prompt: '核心团队成员背景' },
-  { id: 'finance', title: '9. 财务', prompt: '收入、成本、融资情况' },
-  { id: 'vision', title: '10. 愿景', prompt: '3-5年后的目标状态' }
-];
-
-let currentCompany = '';
-let empData = {};
-
-function getEmpStorageKey() {
-  return 'emp_data_' + currentCompany.replace(/[^a-zA-Z0-9\u4e00-\u9fa5]/g, '_');
-}
-
-function saveEmpData() {
-  if (!currentCompany) return;
-  localStorage.setItem(getEmpStorageKey(), JSON.stringify(empData));
-}
-
-function loadEmpData() {
-  if (!currentCompany) return;
-  const stored = localStorage.getItem(getEmpStorageKey());
-  if (stored) {
-    try {
-      empData = JSON.parse(stored);
-    } catch (e) {
-      empData = {};
-    }
-  } else {
-    empData = {};
-  }
-}
-
-function hasCompanyReport(){
-  return Boolean(currentCompany) && WORKBENCHES.some(wb => empData[wb.id]?.app?.trim());
-}
-function updateCompanyReportAction(){
-  const filled = hasCompanyReport();
-  document.getElementById('emp_export').hidden = !filled;
-  document.getElementById('emp_request').hidden = filled;
-}
-function renderWorkbenches() {
-  updateCompanyReportAction();
-  const container = document.getElementById('emp_workbenches');
-  if (!currentCompany) {
-    container.innerHTML = '<p style="color:var(--muted);text-align:center;padding:40px 0">请先输入公司名称并点击「分析企业现状」</p>';
-    return;
-  }
-
-  let html = '';
-  WORKBENCHES.forEach(wb => {
-    const tmpl = WORKBENCH_TEMPLATES[wb.id];
-    const data = empData[wb.id] || { tool: tmpl.tool, method: tmpl.method, action: tmpl.action, app: '' };
-
-    html += `
-      <div class="emp-workbench" style="background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:12px">
-        <h3 style="margin:0 0 10px 0;color:var(--accent);font-size:14px">${wb.name}</h3>
-        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
-          <div>
-            <div style="color:var(--muted);font-size:10px;margin-bottom:4px">工具</div>
-            <div style="background:var(--card);border:1px solid var(--line);padding:6px 8px;border-radius:4px;font-size:12px;min-height:60px">${data.tool || '待取数'}</div>
-          </div>
-          <div>
-            <div style="color:var(--muted);font-size:10px;margin-bottom:4px">方法</div>
-            <div style="background:var(--card);border:1px solid var(--line);padding:6px 8px;border-radius:4px;font-size:12px;min-height:60px">${data.method || '待取数'}</div>
-          </div>
-          <div>
-            <div style="color:var(--muted);font-size:10px;margin-bottom:4px">行动实践</div>
-            <div style="background:var(--card);border:1px solid var(--line);padding:6px 8px;border-radius:4px;font-size:12px;min-height:60px">${data.action || '待取数'}</div>
-          </div>
-          <div>
-            <div style="color:var(--muted);font-size:10px;margin-bottom:4px">我的应用 <span style="color:var(--accent2)">(可编辑)</span></div>
-            <textarea class="emp-app-field" data-wb="${wb.id}" style="width:100%;height:60px;background:var(--bg);border:1px solid var(--accent);color:var(--txt);padding:6px 8px;border-radius:4px;font-size:12px;resize:vertical">${data.app || ''}</textarea>
-          </div>
-        </div>
-      </div>
-    `;
-  });
-
-  container.innerHTML = html;
-
-  // 绑定「我的应用」自动保存
-  document.querySelectorAll('.emp-app-field').forEach(field => {
-    field.addEventListener('input', e => {
-      const wbId = e.target.dataset.wb;
-      if (!empData[wbId]) empData[wbId] = { ...WORKBENCH_TEMPLATES[wbId] };
-      empData[wbId].app = e.target.value;
-      updateCompanyReportAction();
-      saveEmpData();
-    });
-  });
-}
-
-function analyzeCompany() {
-  const company = document.getElementById('emp_company').value.trim();
-  if (!company) {
-    alert('请输入公司名称');
-    return;
-  }
-
-  currentCompany = company;
-  loadEmpData();
-
-  // 读取文件或文本
-  const bpText = document.getElementById('emp_bp_text').value.trim();
-  const fileInput = document.getElementById('emp_file');
-
-  if (fileInput.files.length > 0) {
-    const file = fileInput.files[0];
-    const reader = new FileReader();
-    reader.onload = e => {
-      const text = e.target.result;
-      extractFromBP(text);
-    };
-    reader.readAsText(file);
-  } else if (bpText) {
-    extractFromBP(bpText);
-  } else {
-    // 无输入，使用模板
-    WORKBENCHES.forEach(wb => {
-      if (!empData[wb.id]) {
-        empData[wb.id] = { ...WORKBENCH_TEMPLATES[wb.id] };
-      }
-    });
-    renderWorkbenches();
-  }
-
-  document.getElementById('emp_status').textContent = `已加载：${currentCompany}`;
-}
-
-function extractFromBP(text) {
-  // 简单的关键词提取（不调用 LLM）
-  // 只提取明显的句子，不编造数据
-
-  WORKBENCHES.forEach(wb => {
-    if (!empData[wb.id]) {
-      empData[wb.id] = { ...WORKBENCH_TEMPLATES[wb.id] };
-    }
-  });
-
-  // 尝试提取一些基础信息到「我的应用」
-  const lines = text.split(/[\n\r]+/).filter(l => l.trim().length > 10);
-
-  // 如果有明确的战略/愿景相关句子，放到战略设计
-  const strategyKeywords = ['战略', '定位', '愿景', '使命'];
-  const strategyLine = lines.find(l => strategyKeywords.some(k => l.includes(k)));
-  if (strategyLine && !empData.wb01.app) {
-    empData.wb01.app = strategyLine.substring(0, 100);
-  }
-
-  // 如果有产品相关句子，放到产品战略
-  const productKeywords = ['产品', '服务', '功能', '技术'];
-  const productLine = lines.find(l => productKeywords.some(k => l.includes(k)));
-  if (productLine && !empData.wb03.app) {
-    empData.wb03.app = productLine.substring(0, 100);
-  }
-
-  saveEmpData();
-  renderWorkbenches();
-  showToast('✅ 已从计划书提取信息，其余字段请手动补充');
-}
-
-function clearEmpData() {
-  if (!confirm('确定清空所有企业数据？')) return;
-
-  currentCompany = '';
-  empData = {};
-  document.getElementById('emp_company').value = '';
-  document.getElementById('emp_bp_text').value = '';
-  document.getElementById('emp_file').value = '';
-  document.getElementById('emp_status').textContent = '';
-
-  if (currentCompany) {
-    localStorage.removeItem(getEmpStorageKey());
-  }
-
-  renderWorkbenches();
-  showToast('✅ 已清空数据');
-}
-
-function exportSequoiaBP() {
-  if (!hasCompanyReport()) return;
-
-  let content = `# ${currentCompany} 融资路演 BP\n\n`;
-  content += `继涛博士中小企业 AI 管理系统生成\n`;
-  content += `生成时间：${new Date().toLocaleString('zh-CN')}\n\n`;
-  content += `---\n\n`;
-
-  SEQUOIA_PAGES.forEach((page, idx) => {
-    content += `## ${page.title}\n\n`;
-    content += `**提示：** ${page.prompt}\n\n`;
-
-    // 尝试从工作台数据填充
-    let extracted = '待取数';
-
-    if (page.id === 'purpose' && empData.wb01 && empData.wb01.app) {
-      extracted = empData.wb01.app;
-    } else if (page.id === 'solution' && empData.wb03 && empData.wb03.app) {
-      extracted = empData.wb03.app;
-    } else if (page.id === 'business' && empData.wb03 && empData.wb03.app) {
-      extracted = empData.wb03.app;
-    } else if (page.id === 'finance' && empData.wb09 && empData.wb09.app) {
-      extracted = empData.wb09.app;
-    } else if (page.id === 'vision' && empData.wb01 && empData.wb01.app) {
-      extracted = empData.wb01.app;
-    }
-
-    content += `${extracted}\n\n`;
-    content += `---\n\n`;
-  });
-
-  content += `\n\n## 附：10 大工作台分析\n\n`;
-  WORKBENCHES.forEach(wb => {
-    const data = empData[wb.id] || {};
-    content += `### ${wb.name}\n\n`;
-    content += `- **工具：** ${data.tool || '待取数'}\n`;
-    content += `- **方法：** ${data.method || '待取数'}\n`;
-    content += `- **行动实践：** ${data.action || '待取数'}\n`;
-    content += `- **我的应用：** ${data.app || '待取数'}\n\n`;
-  });
-
-  content += `\n---\n\n`;
-  content += `*本文档由继涛博士中小企业 AI 管理系统生成*\n`;
-  content += `*公网版基于计划书/已知事实填栏，缺数不编*\n`;
-
-  // 下载为文本文件
-  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `${currentCompany}_Sequoia_BP_${new Date().toISOString().split('T')[0]}.txt`;
-  a.click();
-  URL.revokeObjectURL(url);
-
-  showToast('✅ BP 已导出');
-}
-
-// 绑定事件
-document.getElementById('emp_analyze').addEventListener('click', analyzeCompany);
-document.getElementById('emp_clear').addEventListener('click', clearEmpData);
-document.getElementById('emp_export').addEventListener('click', exportSequoiaBP);
-
-// 初始化
-renderWorkbenches();
-
-/* =========================================================================
    INIT
    ========================================================================= */
 buildSandbox();
@@ -3363,7 +3011,7 @@ buildRoleCards();
 const loaded = loadFromURL();
 if(loaded) syncSliders();
 const initial = (location.hash||'#home').replace('#','').split('?')[0];
-go(document.getElementById(initial) ? initial : 'home');
+go(initial === 'empower' || document.getElementById(initial) ? initial : 'home');
 document.getElementById('btn_compare').classList.add('active');
 rerun();
 updateUndoRedo();
