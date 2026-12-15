@@ -38,6 +38,7 @@
 <style>
   [hidden]{display:none!important}
   :root{
+    --topbar-h:0px;
     --bg:#0a1019; --card:#111a2c; --card2:#0e1726; --line:#1f2b41;
     --txt:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --accent2:#fbbf24;
     --good:#22c55e; --bad:#ef4444; --warn:#f59e0b;
@@ -50,15 +51,16 @@
   a:hover{text-decoration:underline}
 
   /* ============ TOPBAR ============ */
-  .topbar{position:sticky;top:0;z-index:80;background:rgba(10,16,25,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:8px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;cursor:pointer}
+  .topbar{position:sticky;top:0;z-index:80;background:rgba(10,16,25,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:6px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 10px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;cursor:pointer;white-space:nowrap}
   .logo .accent{color:var(--accent)}
   .logo .ver{font-size:9px;background:var(--accent);color:#000;padding:1px 5px;border-radius:3px;font-weight:800;vertical-align:middle}
-  nav{display:flex;gap:2px;margin-left:14px;flex-wrap:wrap}
-  nav .navlink{padding:5px 11px;color:var(--muted);font-size:13px;cursor:pointer;border-radius:5px;font-weight:500;transition:all .15s}
+  .topbar nav{grid-column:2/-1;display:flex;gap:2px;min-width:0;overflow-x:auto;padding:2px;scrollbar-width:thin}
+  nav .navlink{flex:none;white-space:nowrap;padding:5px 9px;color:var(--muted);font-size:13px;cursor:pointer;border-radius:5px;font-weight:500;transition:all .15s}
   nav .navlink:hover{color:var(--txt);background:var(--card)}
   nav .navlink.active{color:var(--accent);background:var(--card)}
-  .toolbar-actions{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .toolbar-actions{grid-column:1/3;grid-row:2;display:flex;align-items:center;gap:6px;min-width:0;overflow-x:auto;padding:2px;scrollbar-width:thin}
+  .toolbar-actions > *{flex:none}
   .iconbtn{background:var(--card);border:1px solid var(--line);color:var(--muted);width:30px;height:30px;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:14px;transition:all .15s}
   .iconbtn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
   .iconbtn:disabled{opacity:.35;cursor:not-allowed}
@@ -81,6 +83,7 @@
 
   /* ============ SECTIONS ============ */
   .section{display:none}
+  main[id],main [id],.section,.scen-lib,.top-strip,.dtsi-headline{scroll-margin-top:calc(var(--topbar-h) + 8px)}
   .section.show{display:block}
   .container{max-width:1500px;margin:0 auto;padding:14px 18px}
   h1.page-title{font-size:26px;font-weight:800;margin:0 0 6px 0;letter-spacing:-.4px}
@@ -125,7 +128,7 @@
   .top-panel .canvas-wrap{position:relative;height:calc(100% - 22px)}
   .arrow-strip{position:absolute;top:50%;font-size:20px;color:var(--muted);opacity:.5;transform:translateY(-50%);z-index:5;pointer-events:none}
 
-  .dtsi-headline{min-height:280px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:8px;padding:14px;background:linear-gradient(135deg,#0f243f 0%,#091222 100%);border:1px solid var(--accent);border-radius:8px;text-align:center;box-shadow:0 0 30px rgba(56,189,248,.08) inset}
+  .dtsi-headline{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:12px;background:linear-gradient(135deg,#0f243f 0%,#091222 100%);border:1px solid var(--accent);border-radius:8px;text-align:center;box-shadow:0 0 30px rgba(56,189,248,.08) inset}
   .dtsi-headline .lbl{font-size:10.5px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;font-weight:700}
   .dtsi-headline .big{font-size:62px;font-weight:900;color:var(--accent);line-height:1;letter-spacing:-2px}
   .dtsi-headline .big .pct{font-size:24px;font-weight:700;margin-left:2px}
@@ -134,6 +137,7 @@
   .dtsi-headline .baseline{font-size:11px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
   .dtsi-headline .baseline b{color:#cbd5e1}
   .dtsi-headline .formula{font-size:9px;color:var(--muted);margin-top:6px;font-family:Menlo,Consolas,monospace;line-height:1.4}
+  .dtsi-headline .formula span{display:inline-block;white-space:nowrap}
   .dtsi-headline .formula b{color:var(--accent)}
   .dtsi-spread{padding:8px 0 0;border-top:1px solid var(--line);font-size:11px;color:var(--muted);overflow-wrap:anywhere}
   .dtsi-spread b{font-size:13px;color:var(--txt);font-variant-numeric:tabular-nums}
@@ -516,10 +520,10 @@
   .dd-legend-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .dd-legend-item b{color:var(--txt);font-feature-settings:"tnum"}
   /* ============ HUD BADGE (En-ROADS 招牌指标) ============ */
-  .hud-badge{margin-left:auto;background:linear-gradient(135deg,rgba(56,189,248,.10),rgba(167,139,250,.06));border:1px solid rgba(56,189,248,.25);border-radius:10px;padding:6px 14px;display:none;flex-direction:column;align-items:flex-end;line-height:1;text-align:right;min-width:110px;box-shadow:0 0 24px rgba(56,189,248,.06) inset}
+  .hud-badge{grid-column:3;grid-row:2;justify-self:end;background:linear-gradient(135deg,rgba(56,189,248,.10),rgba(167,139,250,.06));border:1px solid rgba(56,189,248,.25);border-radius:10px;padding:4px 8px;display:none;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 0 24px rgba(56,189,248,.06) inset}
   .hud-badge.show{display:flex}
   .hud-badge-label{font-size:9.5px;color:var(--accent);letter-spacing:1.5px;font-weight:700;text-transform:uppercase}
-  .hud-badge-num{font-size:30px;font-weight:700;color:#fbbf24;font-feature-settings:"tnum";margin:2px 0;text-shadow:0 0 16px rgba(251,191,36,.25);transition:color .25s}
+  .hud-badge-num{font-size:20px;font-weight:700;color:#fbbf24;font-feature-settings:"tnum";margin:2px 0;text-shadow:0 0 16px rgba(251,191,36,.25);transition:color .25s}
   .hud-badge.grade-good .hud-badge-num{color:#34d399;text-shadow:0 0 16px rgba(52,211,153,.25)}
   .hud-badge.grade-bad .hud-badge-num{color:#fb7185;text-shadow:0 0 16px rgba(251,113,133,.25)}
   .hud-badge-meta{font-size:10.5px;color:var(--muted);font-weight:500}
@@ -601,6 +605,7 @@
   .qcard .qhead{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
   .qcard .qhead .qnum{font-size:11px;background:var(--accent);color:#000;padding:2px 8px;border-radius:4px;font-weight:700}
   .qcard .qhead .qtxt{font-size:14px;font-weight:600;color:var(--txt);line-height:1.6;flex:1}
+  .needs-priority{display:block;width:100%;min-height:56px;margin:4px 0 8px;padding:8px;background:var(--card);color:var(--txt);border:1px solid var(--line)}
   .qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
   .qopt{padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:6px;cursor:pointer;font-size:13px;color:var(--txt);transition:all .15s;display:flex;align-items:center;gap:8px}
   .qopt:hover{border-color:var(--accent);color:var(--accent)}
@@ -671,7 +676,14 @@
   }
 
   @media (max-width: 900px){
-    .top-strip{grid-template-columns:1fr;height:auto}
+    .topbar{padding:5px 10px;grid-template-columns:minmax(0,1fr) auto}
+    .topbar nav{grid-column:1/-1;grid-row:2}
+    .hud-badge{grid-column:2;grid-row:1}
+    .hud-badge-meta{display:none}
+    .toolbar-actions{grid-column:1/-1;grid-row:3}
+    .top-strip{grid-template-columns:minmax(0,1fr)}
+    .dtsi-headline{grid-row:1}
+    .dtsi-headline .big{font-size:48px}
     .top-panel{height:240px}
     .stake-grid{grid-template-columns:1fr}
     .secondary-charts{grid-template-columns:1fr}
@@ -837,7 +849,6 @@
     <button class="scen-btn" data-scen="flywheel" title="数字飞轮 2028：政府+运营+服务联动">⚡ 数字飞轮<span class="scen-btn-meta">DTSI ≈ 65</span></button>
     <button class="scen-btn" data-scen="net-zero" title="净零治理 2030：所有主体均衡升至 75">🌟 净零治理<span class="scen-btn-meta">DTSI ≈ 75</span></button>
     <button class="scen-btn" data-scen="aggressive" title="激进改革：全面 90 分">🔥 激进改革<span class="scen-btn-meta">DTSI ≈ 90</span></button>
-    <span style="margin-left:auto;font-size:10.5px;color:var(--muted)">💡 加载后可继续微调</span>
   </div>
 
   <!-- 因果说明 -->
@@ -870,7 +881,7 @@
       </div>
       <div class="baseline">
         <div>基线 baseline DTSI = <b id="baseline_v">50.0%</b></div>
-        <div class="formula">DTSI = <b>0.257</b>·政府 + <b>0.187</b>·资产 + <b>0.143</b>·运营<br>+ <b>0.120</b>·企业 + <b>0.110</b>·科研 + <b>0.093</b>·员工 + <b>0.090</b>·居民</div>
+        <div class="formula"><span>DTSI = <b>0.257</b>·政府</span> <span>+ <b>0.187</b>·资产</span> <span>+ <b>0.143</b>·运营</span> <span>+ <b>0.120</b>·企业</span> <span>+ <b>0.110</b>·科研</span> <span>+ <b>0.093</b>·员工</span> <span>+ <b>0.090</b>·居民</span></div>
       </div>
       <div class="dtsi-spread">
         <div><b>七方极差</b> <b id="spread_gap">—</b> 分</div>
@@ -885,6 +896,14 @@
     <div class="dd-label">📐 当前 DTSI <b id="dd_total">--</b> = <span class="dd-formula-tag">7 主体加权贡献</span></div>
     <div class="dd-bar" id="dd_bar" aria-hidden="true"></div>
     <div class="dd-legend" id="dd_legend"></div>
+  </div>
+
+  <div class="tool-row" role="group" aria-label="统一本地档案">
+    <button type="button" class="btn sm" id="workspace_save">保存情景到项目档案</button>
+    <button type="button" class="btn sm" id="workspace_load">读取档案情景</button>
+    <button type="button" class="btn sm" id="workspace_export">导出项目档案</button>
+    <label class="btn sm" for="workspace_import">导入项目档案</label>
+    <input type="file" class="sr-only" id="workspace_import" accept="application/json,.json">
   </div>
 
   <!-- 工具行 -->
@@ -1462,6 +1481,7 @@
 <script src="openflow-core.js"></script>
 <script src="book-core.js"></script>
 <script src="portal-brief.js"></script>
+<script src="workspace-bus.js"></script>
 <script>
 /* =========================================================================
    STAKEHOLDERS / INDICATORS / WEIGHTS — 论文表 6.1–6.7
@@ -1544,6 +1564,12 @@ const ROLES = [
 /* =========================================================================
    ROUTING
    ========================================================================= */
+const topbar = document.querySelector('.topbar');
+function syncTopbarHeight(){
+  document.documentElement.style.setProperty('--topbar-h', topbar.getBoundingClientRect().height + 'px');
+}
+new ResizeObserver(syncTopbarHeight).observe(topbar);
+
 function go(id){
   if(id === 'empower'){ location.assign('/empower/'); return; }
   document.querySelectorAll('.section').forEach(s => s.classList.remove('show'));
@@ -1555,8 +1581,9 @@ function go(id){
   // HUD badge (En-ROADS 风格 DTSI 招牌) — 仅在沙盘标签显示
   const hud = document.getElementById('hud_badge');
   if(hud) hud.classList.toggle('show', id==='sandbox');
-  window.scrollTo({top:0,behavior:'smooth'});
-  if(location.hash !== '#'+id) window.history.replaceState(null,'','#'+id+(location.search||''));
+  syncTopbarHeight();
+  window.scrollTo({top:0,behavior:'instant'});
+  if(location.hash.slice(1).split('?')[0] !== id) window.history.replaceState(null,'','#'+id);
   setTimeout(()=>{ for(const k in charts) if(charts[k]) charts[k].resize(); },50);
   // AI 诊断页：每次进入自动重跑
   if(id === 'insight' && typeof renderInsights === 'function') setTimeout(renderInsights, 60);
@@ -1570,7 +1597,22 @@ document.querySelectorAll('[data-go]').forEach(el => {
     if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(el.dataset.go); }
   });
 });
-window.addEventListener('hashchange', () => { const id = (location.hash||'#home').replace('#',''); if(id === 'empower' || document.getElementById(id)) go(id); });
+function routeFromHash(initial = false){
+  const fragment = location.hash || '#home';
+  const id = fragment.slice(1).split('?')[0];
+  if(id === 'sandbox' && loadFromURL(fragment)){
+    if(initial) history = [JSON.parse(JSON.stringify(state))];
+    else snapshot(null);
+    syncSliders();
+    if(!initial) rerun();
+  }
+  if(id === 'empower' || document.getElementById(id)?.classList.contains('section')) go(id);
+  else if(initial) {
+    if (location.hash && document.getElementById(fragment.slice(1))) syncTopbarHeight();
+    else go('home');
+  }
+}
+window.addEventListener('hashchange', () => routeFromHash());
 
 /* =========================================================================
    STATE / HISTORY (Undo/Redo)
@@ -2115,7 +2157,7 @@ function clearActive(){ document.querySelectorAll('[data-park].active,[data-sc].
 function applyState(newS, opts){
   // 锁定的指标不变
   for(const st of STAKES) for(const idc of st.indicators){
-    if(state[idc.id+'_lock']) continue;
+    if(opts?.respectLocks !== false && state[idc.id+'_lock']) continue;
     state[idc.id] = newS[idc.id];
   }
   syncSliders(); rerun(); snapshot(null);
@@ -2413,10 +2455,68 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* 处理 URL 携带的情景 */
-function loadFromURL(){
-  const m=location.hash.match(/\?s=([^&]+)/); if(!m)return false;
-  try{const arr=decodeURIComponent(m[1]).split(',').map(Number); if(arr.length!==35||!arr.every(BookCore.pct)){showToast('情景链接无效，保留默认演示值');return false;}let i=0;for(const st of STAKES)for(const idc of st.indicators)state[idc.id]=arr[i++];return true;}catch(e){showToast('情景链接无法解析');return false;}
+function loadFromURL(fragment){
+  const query = fragment.split('?')[1];
+  const encoded = new URLSearchParams(query).get('s');
+  if(encoded === null) return false;
+  const parts = encoded.split(',');
+  const values = parts.map(Number);
+  if(parts.length !== BookCore.metricIds.length || parts.some(part => !part.trim()) || !values.every(BookCore.pct)){
+    showToast('情景链接无效，保留当前情景');
+    return false;
+  }
+  BookCore.metricIds.forEach((id, i) => { state[id] = values[i]; });
+  return true;
 }
+
+function readSandboxValues(){
+  return Object.fromEntries(BookCore.metricIds.map(id => [id, state[id]]));
+}
+function loadWorkspaceScenario(values){
+  if(!BookCore.metricIds.every(id => BookCore.pct(values[id]))) throw Error('档案中的 35 项情景值尚未填齐');
+  clearActive();
+  document.querySelectorAll('[data-scen].active').forEach(button => button.classList.remove('active'));
+  applyState(values, {respectLocks:false});
+  window.history.replaceState(null,'','#sandbox');
+  go('sandbox');
+}
+function workspaceAction(id, action){
+  document.getElementById(id).addEventListener('click', () => {
+    try { action(); }
+    catch(e) { showToast(e.message); }
+  });
+}
+workspaceAction('workspace_save', () => {
+  OpenFlowBus.setSandboxValues(readSandboxValues());
+  showToast('已保存 35 项情景值到本地项目档案');
+});
+workspaceAction('workspace_load', () => {
+  loadWorkspaceScenario(OpenFlowBus.read().sandboxValues);
+  showToast('已读取档案中的 35 项情景值');
+});
+workspaceAction('workspace_export', () => {
+  const workspace = {...OpenFlowBus.read(), sandboxValues:readSandboxValues()};
+  const url = URL.createObjectURL(new Blob([JSON.stringify(workspace,null,2)], {type:'application/json'}));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Park-ROADS-项目档案.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+document.getElementById('workspace_import').addEventListener('change', async e => {
+  const input = e.currentTarget, file = input.files[0];
+  if(!file) return;
+  try {
+    if(file.size > 5e6) throw Error('文件超过 5 MB');
+    const workspace = OpenFlowBus.validate(JSON.parse(await file.text()));
+    if(!confirm('导入将替换当前浏览器中的统一本地档案。继续导入？')) return;
+    OpenFlowBus.write(workspace);
+    const complete = BookCore.metricIds.every(id => BookCore.pct(workspace.sandboxValues[id]));
+    if(complete) loadWorkspaceScenario(workspace.sandboxValues);
+    showToast(complete ? '已导入项目档案及 35 项情景值' : '已导入项目档案；情景值尚未填齐');
+  } catch(err) { showToast('导入失败：'+err.message); }
+  finally { input.value = ''; }
+});
 
 /* =========================================================================
    SURVEYS · 平台问卷节选 全 10 套调查问卷
@@ -2812,7 +2912,7 @@ function renderNeeds(s){
         </div>
       </div>`).join('')}
     <div class="nav-btn-row">
-      <span style="color:var(--muted);font-size:12px">填完后点 "查看结果" 看你的得分与对照</span>
+      <span style="color:var(--muted);font-size:12px">查看作答摘要并记录高优先诉求</span>
       <button class="btn primary" id="needs_submit">查看结果</button>
     </div>`;
   body.querySelectorAll('.qopt').forEach(o => {
@@ -2850,6 +2950,35 @@ function showNeedsResult(s){
   document.getElementById('survey_result').style.display='block';
   document.getElementById('applyToSandbox').hidden=true;
   document.getElementById('resultBody').innerHTML=`<div class="result-card"><h3>${data.name}需求记录</h3><p>已答 ${Object.keys(ans).length}/${data.questions.length}。这些选项表达需求与偏好，不是绩效或满意度量表，不计算 DTSI，也不回填五项指标。</p>${data.questions.map((q,i)=>`<p>Q${i+1}. ${q.q}<br>${ans[i]===undefined?'待补充':q.opts[ans[i]]}</p>`).join('')}<a href="#thesis">前往书稿方法查看行动工作台</a></div>`;
+  const complete = data.questions.every((q,i) => Number.isInteger(ans[i]) && q.opts[ans[i]] !== undefined);
+  if(complete){
+    const card = document.querySelector('#resultBody .result-card');
+    const label = document.createElement('label');
+    label.textContent = '高优先诉求（可选，可填写题号与说明）';
+    const priority = document.createElement('textarea');
+    priority.className = 'needs-priority';
+    priority.maxLength = 2000;
+    label.append(priority);
+    const save = document.createElement('button');
+    save.type = 'button';
+    save.className = 'btn primary';
+    save.textContent = '记入项目需求摘要（仅作诉求，不生成绩效分）';
+    save.onclick = () => {
+      try {
+        const answers = data.questions.map((q,i) => ({
+          question: q.q, option: q.opts[ans[i]], optionIndex: ans[i],
+        }));
+        OpenFlowBus.saveNeeds(s.id, {
+          source: '平台需求问卷节选', date: new Date().toISOString(),
+          answers, highPriority: priority.value.trim(),
+        });
+        showToast('已记入本地项目需求摘要');
+      } catch(e) { showToast('保存失败：'+e.message); }
+    };
+    card.append(label, save);
+    try { priority.value = OpenFlowBus.read().needsSummary[s.id].survey?.highPriority || ''; }
+    catch { /* Saving reports storage or format errors. */ }
+  }
   resultForApply=null;
 }
 
@@ -3077,10 +3206,7 @@ renderSurveyList();
 buildSandbox();
 buildWeightTables();
 buildRoleCards();
-const loaded = loadFromURL();
-if(loaded) syncSliders();
-const initial = (location.hash||'#home').replace('#','').split('?')[0];
-go(initial === 'empower' || document.getElementById(initial) ? initial : 'home');
+routeFromHash(true);
 document.getElementById('btn_compare').classList.add('active');
 rerun();
 updateUndoRedo();

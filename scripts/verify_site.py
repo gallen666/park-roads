@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the site tests and syntax-check the three calculator scripts."""
+"""Run the site tests and syntax-check the calculator and workspace scripts."""
 
 from pathlib import Path
 import subprocess
@@ -15,7 +15,7 @@ def main():
     subprocess.run(["node", "--test", *tests], cwd=ROOT, check=True)
 
     # Node syntax-checks one script per invocation.
-    for script in ("openflow-core.js", "book-core.js", "book-workbench.js"):
+    for script in ("openflow-core.js", "book-core.js", "book-workbench.js", "portal-brief.js", "workspace-bus.js"):
         subprocess.run(["node", "--check", script], cwd=ROOT, check=True)
 
 

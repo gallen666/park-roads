@@ -1,25 +1,21 @@
 'use strict';
-const S=window.BOOK_STAKES,C=window.BookCore,KEY='openflowone_book_20261018';
+const S=window.BOOK_STAKES,C=window.BookCore,B=window.OpenFlowBus;
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const emptyMetric=()=>({baseline:null,target:null,actual:null,raw:'',source:'',observedAt:'',owner:'',method:'',quality:'待核验',due:'',targetReason:'',actualSource:'',actualDate:'',actualQuality:'待核验'});
-function blank(){return {schema:1,weightVersion:C.VERSION,meta:{park:'',lead:'',baselineDate:'',reviewDate:'',goalAgreement:'',constraints:'',selectedAction:'',reviewer:'',decisionDate:'',decisionStatus:'待确认',decisionReason:'',nextReview:''},limits:{budget:null,months:null,staff:null},needs:Object.fromEntries(S.map(st=>[st.id,{text:'',source:'',participants:'',date:'',conflicts:''}])),metrics:Object.fromEntries(C.metricIds.map(id=>[id,emptyMetric()])),actions:[],decisions:[]};}
-let project=blank();
-function valid(input){
- if(!input||input.schema!==1||input.weightVersion!==C.VERSION)throw Error('档案版本不匹配，请保留原档案核对');
- const result=blank();
- const copyStrings=(to,from)=>{for(const key of Object.keys(to))if(typeof to[key]==='string'){if(typeof from?.[key]!=='string'||from[key].length>20000)throw Error('文本字段缺失或过长');to[key]=from[key];}};
- copyStrings(result.meta,input.meta);
- for(const k of Object.keys(result.limits)){const v=input.limits?.[k];if(v!==null&&!(typeof v==='number'&&Number.isFinite(v)&&v>=0))throw Error('资源约束必须为空或非负数字');result.limits[k]=v;}
- for(const st of S)copyStrings(result.needs[st.id],input.needs?.[st.id]);
- for(const id of C.metricIds){const r=input.metrics?.[id];copyStrings(result.metrics[id],r);for(const k of ['baseline','target','actual']){if(r?.[k]!==null&&!C.pct(r?.[k]))throw Error('指标百分比必须为空或0—100');result.metrics[id][k]=r[k];}}
- if(!Array.isArray(input.actions)||input.actions.length>100||!Array.isArray(input.decisions)||input.decisions.length>500)throw Error('方案或决定记录数量无效');
- const ids=new Set();
- result.actions=input.actions.map(a=>{if(typeof a.id!=='string'||!/^[\w-]{1,80}$/.test(a.id)||ids.has(a.id))throw Error('方案编号无效或重复');ids.add(a.id);const r={id:a.id,name:'',owner:'',source:'',assumptions:'',risk:'',start:'',end:'',cost:null,months:null,staff:null,targets:{}};copyStrings(r,a);for(const k of ['cost','months','staff']){if(a[k]!==null&&!(typeof a[k]==='number'&&Number.isFinite(a[k])&&a[k]>=0))throw Error('方案资源数值无效');r[k]=a[k];}for(const id of C.metricIds)if(a.targets?.[id]!==undefined){if(!C.pct(a.targets[id]))throw Error('方案目标值无效');r.targets[id]=a.targets[id];}return r;});
- // Stored snapshots are data only: render as text; no HTML or executable content.
- result.decisions=input.decisions.map(d=>{if(typeof d.at!=='string'||!d.snapshot||typeof d.snapshot!=='object'||typeof d.reason!=='string'||typeof d.reviewer!=='string')throw Error('决定记录格式无效');return {at:d.at,reviewer:d.reviewer,reason:d.reason,snapshot:d.snapshot};});
- return result;
+let project = B.blankBook();
+function loadWorkspace() {
+ const workspace = B.read();
+ project = B.toBook(workspace);
+ render();
+ renderWorkspaceReferences(workspace);
 }
-try{const raw=localStorage.getItem(KEY);if(raw)project=valid(JSON.parse(raw));}catch(e){$('saveStatus').textContent='未覆盖原档案：'+e.message;}
+function save() {
+ try {
+  B.update(workspace => B.fromBook(project, workspace));
+  $('saveStatus').textContent = '已保存在当前浏览器 · '+new Date().toLocaleTimeString('zh-CN');
+ } catch(e) {
+  $('saveStatus').textContent = '本机保存失败，请导出档案保存：'+e.message;
+ }
+}
 const numeric=(value)=>value.trim()===''?null:Number(value);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(project));$('saveStatus').textContent='已保存在当前浏览器 · '+new Date().toLocaleTimeString('zh-CN');}catch(e){$('saveStatus').textContent='本机保存失败，请导出档案保存：'+e.message;}}
 function input(label,attrs,value,type='text'){return `<label>${label}<input type="${type}" ${attrs} value="${esc(value)}"></label>`;}
@@ -32,6 +28,38 @@ function render(){
  $('metricRows').innerHTML=S.map(st=>`<h3>${esc(st.name)}（一级权重 ${st.stakeWeight}）</h3>`+st.indicators.map(i=>{const r=project.metrics[i.id],at=k=>`data-metric="${i.id}" data-field="${k}"`;return `<details id="metric-${i.id}"><summary>${esc(i.name)} · 三级权重 ${i.w} · <span data-metric-summary="${i.id}">${fmt(r.baseline)}</span></summary><p class="muted">${esc(i.desc)} 换算口径另案待确认。</p><div class="grid">${input('基准百分比（人工输入）',at('baseline')+' min="0" max="100" step="any"',r.baseline,'number')}${input('目标百分比',at('target')+' min="0" max="100" step="any"',r.target,'number')}${input('实测原始值与单位',at('raw'),r.raw)}${input('基准数据来源/证据位置',at('source'),r.source)}${input('观测日期',at('observedAt'),r.observedAt,'date')}${input('指标责任人',at('owner'),r.owner)}${text('换算方法及版本说明（尚待确认）',at('method'),r.method)}${quality(at('quality'),r.quality)}${input('目标截止日期',at('due'),r.due,'date')}${text('目标依据、资源安排与协商记录',at('targetReason'),r.targetReason)}${input('复评百分比',at('actual')+' min="0" max="100" step="any"',r.actual,'number')}${input('复评证据来源',at('actualSource'),r.actualSource)}${input('复评观测日期',at('actualDate'),r.actualDate,'date')}${quality(at('actualQuality'),r.actualQuality)}</div></details>`;}).join('')).join('');
  renderActions();update();
 }
+function renderWorkspaceReferences(workspace) {
+ const count = C.metricIds.filter(id => C.pct(workspace.sandboxValues[id])).length;
+ $('workspaceScenario').textContent = `档案中的沙盘情景：${count}/35 项。情景值独立于工作台基准和证据。`;
+ const root = $('surveyReferences');
+ root.replaceChildren();
+ for (const st of S) {
+  const {survey, scope} = workspace.needsSummary[st.id];
+  if (!survey) continue;
+  const details = document.createElement('details');
+  const title = document.createElement('summary');
+  title.textContent = st.name+' · 问卷'+scope;
+  const note = document.createElement('p');
+  note.textContent = [survey.source, survey.date?.slice?.(0,10),
+   '高优先诉求：'+(survey.highPriority || '尚未标注')].filter(Boolean).join(' · ');
+  const list = document.createElement('ol');
+  for (const [index, answer] of Object.entries(survey.answers || {})) {
+   const item = document.createElement('li');
+   item.textContent = answer?.question === undefined
+    ? `旧记录题号 ${Number(index)+1}，选项 ${'ABCD'[answer] || '待核对'}`
+    : answer.question+' — '+answer.option;
+   list.append(item);
+  }
+  details.append(title, note, list);
+  root.append(details);
+ }
+}
+window.addEventListener('storage', event => {
+ if (event.key !== B.KEY) return;
+ try { loadWorkspace(); }
+ catch(e) { $('saveStatus').textContent = '读取档案失败：'+e.message; }
+});
+
 function renderActions(){
  $('actionRows').innerHTML=project.actions.map(a=>{const at=k=>`data-action="${a.id}" data-field="${k}"`;return `<details open><summary>${esc(a.name||'未命名方案')}</summary><div class="grid">${input('方案名称',at('name'),a.name)}${input('执行负责人',at('owner'),a.owner)}${input('预算成本（万元）',at('cost')+' min="0" step="any"',a.cost,'number')}${input('所需周期（月）',at('months')+' min="0" step="any"',a.months,'number')}${input('人力（人月）',at('staff')+' min="0" step="any"',a.staff,'number')}${input('计划开始',at('start'),a.start,'date')}${input('计划结束',at('end'),a.end,'date')}${text('措施、作用机制与证据来源',at('source'),a.source)}${text('预期效果依据、假设和不确定性',at('assumptions'),a.assumptions)}${text('风险、受损主体及补偿安排',at('risk'),a.risk)}</div><details><summary>各指标的行动后假设值（空白表示沿用基准，非自动推演）</summary><div class="grid">${S.flatMap(st=>st.indicators.map(i=>input(st.short+' · '+i.name,`data-action-target="${a.id}" data-metric-id="${i.id}" min="0" max="100" step="any"`,a.targets[i.id],'number'))).join('')}</div></details></details>`;}).join('');
  refreshSelect();
@@ -64,10 +92,42 @@ $('addAction').onclick=()=>{project.actions.push({id:crypto.randomUUID(),name:''
 function download(name,text,type){const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function validateVisible(){const invalid=document.querySelector('input:invalid,select:invalid,textarea:invalid');if(invalid){invalid.closest('details')?.setAttribute('open','');invalid.reportValidity();throw Error('请修正页面中的无效输入再继续');}}
 $('exportJson').onclick=()=>{try{validateVisible();download('园区五步法档案-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(project,null,2),'application/json');}catch(e){$('saveStatus').textContent=e.message;}};
-$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>5e6)throw Error('文件超过5MB');const next=valid(JSON.parse(await f.text()));if(!confirm('导入将替换当前浏览器中的工作台内容。请先导出当前档案。继续导入？'))return;project=next;save();render();}catch(err){$('saveStatus').textContent='未导入、原档案保留：'+err.message;}e.target.value='';};
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>5e6)throw Error('文件超过5MB');const next=B.validateBook(JSON.parse(await f.text()));if(!confirm('导入将替换当前浏览器中的工作台内容。请先导出当前档案。继续导入？'))return;const workspace=B.update(current=>B.fromBook(next,current));project=B.toBook(workspace);render();renderWorkspaceReferences(workspace);$('saveStatus').textContent='已导入工作台档案';}catch(err){$('saveStatus').textContent='未导入、原档案保留：'+err.message;}e.target.value='';};
+$('exportWorkspace').onclick = () => {
+ try {
+  validateVisible();
+  const workspace = B.fromBook(project, B.read());
+  download('Park-ROADS-项目档案.json', JSON.stringify(workspace,null,2), 'application/json');
+ } catch(e) { $('saveStatus').textContent = e.message; }
+};
+$('importWorkspace').onchange = async e => {
+ const input = e.currentTarget, file = input.files[0];
+ if (!file) return;
+ try {
+  if (file.size > 5e6) throw Error('文件超过 5 MB');
+  const next = B.validate(JSON.parse(await file.text()));
+  if (!confirm('导入将替换当前浏览器中的统一本地档案。继续导入？')) return;
+  B.write(next);
+  loadWorkspace();
+  $('saveStatus').textContent = '已导入本地项目档案';
+ } catch(err) { $('saveStatus').textContent = '导入失败：'+err.message; }
+ finally { input.value = ''; }
+};
+$('sendScenario').onclick = () => {
+ try {
+  validateVisible();
+  const values = C.valuesOf(project.metrics,'baseline');
+  if (!C.metricIds.every(id => C.pct(values[id]))) throw Error('请先填齐 35 项基准百分比');
+  const workspace = B.setSandboxValues(values);
+  renderWorkspaceReferences(workspace);
+  $('saveStatus').textContent = '已另存沙盘情景。可在政策沙盘中读取档案情景。';
+ } catch(e) { $('saveStatus').textContent = e.message; }
+};
+
 $('recordDecision').onclick=()=>{try{validateVisible();const m=project.meta,a=project.actions.find(a=>a.id===m.selectedAction);if(!m.reviewer.trim()||!m.decisionDate||!m.decisionReason.trim())throw Error('请填写确认人、日期与理由');if(m.decisionStatus==='已人工确认'){
  if(!a)throw Error('请先选择具体行动方案');const r=C.actionEvaluation(project,a);if(r.feasible!==true)throw Error('资源数据待补或超限，请先调整方案');if(!a.owner.trim()||!a.source.trim()||!a.assumptions.trim()||!a.risk.trim())throw Error('请补齐行动负责人、措施依据、预期假设及风险安排');if(S.some(st=>!project.needs[st.id].text.trim()||!project.needs[st.id].source.trim()||!project.needs[st.id].date))throw Error('请先记录七方需求、来源与日期');if(!m.goalAgreement.trim()||!m.nextReview.trim())throw Error('请补齐目标协商记录和下一轮复评安排');if(C.evaluate(project).baseline.total===null)throw Error('基准数值尚未填齐');
  }
  const snapshot=JSON.parse(JSON.stringify({...project,decisions:undefined}));project.decisions.push({at:new Date().toISOString(),reviewer:m.reviewer,reason:m.decisionReason,snapshot});save();update();}catch(e){$('saveStatus').textContent=e.message;}};
 $('exportReport').onclick=()=>{try{validateVisible();const e=C.evaluate(project);const lines=['园区五步法逐项记录',`生成：${new Date().toISOString()}`,`园区：${project.meta.park}；负责人：${project.meta.lead}`,`权重版本：${C.VERSION}；换算细则/五级阈值：待确认；X-Flow：未启用`,'状态：人工百分比加权核算及行动假设。无正式预测、无认证；确认人自填，不构成身份签名。',`基准：${fmt(e.baseline.total)}；目标：${fmt(e.target.total)}；复评：${fmt(e.actual.total)}`,`基准证据缺失/未核验：${e.evidenceMissing.length}项；复评证据缺失/未核验：${e.actualMissing.length}项`,JSON.stringify(project.meta,null,2),'一、七方需求',...S.map(st=>st.name+'\n'+JSON.stringify(project.needs[st.id],null,2)),'二、35项指标（原始值、单位、来源、时点、目标、责任人、换算说明、证据状态、复评）',...S.flatMap(st=>st.indicators.map(i=>st.name+' / '+i.name+` / 三级权重${i.w}\n`+JSON.stringify(project.metrics[i.id],null,2))),'三、资源约束',JSON.stringify(project.limits,null,2),'四、候选方案（人工效果假设，非因果预测）',...project.actions.map(a=>JSON.stringify({action:a,evaluation:C.actionEvaluation(project,a)},null,2)),'五、人工决定与当时台账快照',JSON.stringify(project.decisions,null,2),'书稿样本清洗口径300→291→286，未经原始数据复算；案例时间口径与外部认可尚待核验。'];download('园区五步法逐项报告.txt',lines.join('\n\n'),'text/plain;charset=utf-8');}catch(e){$('saveStatus').textContent=e.message;}};
-render();
+try { loadWorkspace(); }
+catch(e) { render(); $('saveStatus').textContent = '读取档案失败：'+e.message; }
