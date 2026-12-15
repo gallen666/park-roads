@@ -142,6 +142,7 @@
   }
 
   const format = value => value === null ? '待补' : Number(value.toPrecision(6)).toString();
+  const formatGap = value => value === null ? '待补' : Number(Number(value).toFixed(2)).toString();
   const signed = value => (value > 0 ? '+' : '') + format(value);
   const status = feasible => feasible === null ? '待补' : feasible ? '上限内' : '超限';
   const number = value => value === '' ? null : Number(value);
@@ -275,7 +276,7 @@
           [...result.proposals.map((proposal, i) => ({
             ...proposal, label: demo ? stakes[i].name : '提案 ' + (i + 1),
           })), {...result.summary, label: '共识均值方案'}].map(({label, total, gap}) =>
-            '<tr><th scope="row">' + label + '</th><td>' + format(total) + '%</td><td>' + gap + '</td></tr>')) +
+            '<tr><th scope="row">' + label + '</th><td>' + format(total) + '%</td><td>' + formatGap(gap) + '</td></tr>')) +
           '<h3>分歧最大 Top 5 指标</h3>' + table(['指标', '最低', '最高', '提案极差（百分点）'],
             result.top.map(({name, min, max, gap}) =>
               '<tr><th scope="row">' + name + '</th><td>' + format(min) + '%</td><td>' + format(max) +
