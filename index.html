@@ -38,6 +38,7 @@
 <style>
   [hidden]{display:none!important}
   :root{
+    --topbar-h:0px;
     --bg:#0a1019; --card:#111a2c; --card2:#0e1726; --line:#1f2b41;
     --txt:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --accent2:#fbbf24;
     --good:#22c55e; --bad:#ef4444; --warn:#f59e0b;
@@ -50,15 +51,16 @@
   a:hover{text-decoration:underline}
 
   /* ============ TOPBAR ============ */
-  .topbar{position:sticky;top:0;z-index:80;background:rgba(10,16,25,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:8px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;cursor:pointer}
+  .topbar{position:sticky;top:0;z-index:80;background:rgba(10,16,25,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:6px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 10px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;cursor:pointer;white-space:nowrap}
   .logo .accent{color:var(--accent)}
   .logo .ver{font-size:9px;background:var(--accent);color:#000;padding:1px 5px;border-radius:3px;font-weight:800;vertical-align:middle}
-  nav{display:flex;gap:2px;margin-left:14px;flex-wrap:wrap}
-  nav .navlink{padding:5px 11px;color:var(--muted);font-size:13px;cursor:pointer;border-radius:5px;font-weight:500;transition:all .15s}
+  .topbar nav{grid-column:2/-1;display:flex;gap:2px;min-width:0;overflow-x:auto;padding:2px;scrollbar-width:thin}
+  nav .navlink{flex:none;white-space:nowrap;padding:5px 9px;color:var(--muted);font-size:13px;cursor:pointer;border-radius:5px;font-weight:500;transition:all .15s}
   nav .navlink:hover{color:var(--txt);background:var(--card)}
   nav .navlink.active{color:var(--accent);background:var(--card)}
-  .toolbar-actions{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .toolbar-actions{grid-column:1/3;grid-row:2;display:flex;align-items:center;gap:6px;min-width:0;overflow-x:auto;padding:2px;scrollbar-width:thin}
+  .toolbar-actions > *{flex:none}
   .iconbtn{background:var(--card);border:1px solid var(--line);color:var(--muted);width:30px;height:30px;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:14px;transition:all .15s}
   .iconbtn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
   .iconbtn:disabled{opacity:.35;cursor:not-allowed}
@@ -81,6 +83,7 @@
 
   /* ============ SECTIONS ============ */
   .section{display:none}
+  main[id],main [id],.section,.scen-lib,.top-strip,.dtsi-headline{scroll-margin-top:calc(var(--topbar-h) + 8px)}
   .section.show{display:block}
   .container{max-width:1500px;margin:0 auto;padding:14px 18px}
   h1.page-title{font-size:26px;font-weight:800;margin:0 0 6px 0;letter-spacing:-.4px}
@@ -101,6 +104,16 @@
   .hero-stat{text-align:center;padding:10px}
   .hero-stat .num{font-size:28px;font-weight:800;color:var(--accent)}
   .hero-stat .lab{color:var(--muted);font-size:11px;margin-top:3px}
+  .home-layers{max-width:1500px;margin:0 auto;padding:32px 22px 0}
+  .home-layers h2{margin:0 0 14px;font-size:22px}
+  .home-layer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .home-layer{--layer-color:var(--accent);display:flex;flex-direction:column;padding:18px 20px;background:linear-gradient(145deg,#132238,var(--card2));border:1px solid var(--line);border-top:2px solid var(--layer-color);border-radius:10px}
+  .home-layer:nth-child(2){--layer-color:var(--accent2)}
+  .home-layer h3{margin:0 0 12px;font-size:17px;color:var(--layer-color)}
+  .home-layer ul{margin:0;padding:0;list-style:none}
+  .home-layer li+li{border-top:1px solid var(--line)}
+  .home-layer a,.home-layer button{display:block;width:100%;padding:7px 0;border:0;background:none;color:var(--txt);font:inherit;text-align:left;cursor:pointer}
+  .home-layer a:hover,.home-layer button:hover{color:var(--layer-color);text-decoration:underline}
   .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:36px 22px;max-width:1500px;margin:0 auto}
   .feature{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
   .feature .icon{font-size:22px;margin-bottom:8px}
@@ -115,16 +128,20 @@
   .top-panel .canvas-wrap{position:relative;height:calc(100% - 22px)}
   .arrow-strip{position:absolute;top:50%;font-size:20px;color:var(--muted);opacity:.5;transform:translateY(-50%);z-index:5;pointer-events:none}
 
-  .dtsi-headline{height:280px;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;padding:14px;background:linear-gradient(135deg,#0f243f 0%,#091222 100%);border:1px solid var(--accent);border-radius:8px;text-align:center;box-shadow:0 0 30px rgba(56,189,248,.08) inset}
+  .dtsi-headline{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:12px;background:linear-gradient(135deg,#0f243f 0%,#091222 100%);border:1px solid var(--accent);border-radius:8px;text-align:center;box-shadow:0 0 30px rgba(56,189,248,.08) inset}
   .dtsi-headline .lbl{font-size:10.5px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;font-weight:700}
   .dtsi-headline .big{font-size:62px;font-weight:900;color:var(--accent);line-height:1;letter-spacing:-2px}
   .dtsi-headline .big .pct{font-size:24px;font-weight:700;margin-left:2px}
   .dtsi-headline .delta{font-size:12px;color:var(--good);margin-top:4px}
   .dtsi-headline .delta.neg{color:var(--bad)}
-  .dtsi-headline .baseline{font-size:11px;color:var(--muted);margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+  .dtsi-headline .baseline{font-size:11px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
   .dtsi-headline .baseline b{color:#cbd5e1}
   .dtsi-headline .formula{font-size:9px;color:var(--muted);margin-top:6px;font-family:Menlo,Consolas,monospace;line-height:1.4}
+  .dtsi-headline .formula span{display:inline-block;white-space:nowrap}
   .dtsi-headline .formula b{color:var(--accent)}
+  .dtsi-spread{padding:8px 0 0;border-top:1px solid var(--line);font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+  .dtsi-spread b{font-size:13px;color:var(--txt);font-variant-numeric:tabular-nums}
+  .dtsi-spread a{display:inline-block;margin-top:3px}
 
   /* 因果箭头 */
   .causal-row{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 18px;background:#080d17;color:var(--muted);font-size:11px;border-bottom:1px solid var(--line)}
@@ -503,10 +520,10 @@
   .dd-legend-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
   .dd-legend-item b{color:var(--txt);font-feature-settings:"tnum"}
   /* ============ HUD BADGE (En-ROADS 招牌指标) ============ */
-  .hud-badge{margin-left:auto;background:linear-gradient(135deg,rgba(56,189,248,.10),rgba(167,139,250,.06));border:1px solid rgba(56,189,248,.25);border-radius:10px;padding:6px 14px;display:none;flex-direction:column;align-items:flex-end;line-height:1;text-align:right;min-width:110px;box-shadow:0 0 24px rgba(56,189,248,.06) inset}
+  .hud-badge{grid-column:3;grid-row:2;justify-self:end;background:linear-gradient(135deg,rgba(56,189,248,.10),rgba(167,139,250,.06));border:1px solid rgba(56,189,248,.25);border-radius:10px;padding:4px 8px;display:none;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 0 24px rgba(56,189,248,.06) inset}
   .hud-badge.show{display:flex}
   .hud-badge-label{font-size:9.5px;color:var(--accent);letter-spacing:1.5px;font-weight:700;text-transform:uppercase}
-  .hud-badge-num{font-size:30px;font-weight:700;color:#fbbf24;font-feature-settings:"tnum";margin:2px 0;text-shadow:0 0 16px rgba(251,191,36,.25);transition:color .25s}
+  .hud-badge-num{font-size:20px;font-weight:700;color:#fbbf24;font-feature-settings:"tnum";margin:2px 0;text-shadow:0 0 16px rgba(251,191,36,.25);transition:color .25s}
   .hud-badge.grade-good .hud-badge-num{color:#34d399;text-shadow:0 0 16px rgba(52,211,153,.25)}
   .hud-badge.grade-bad .hud-badge-num{color:#fb7185;text-shadow:0 0 16px rgba(251,113,133,.25)}
   .hud-badge-meta{font-size:10.5px;color:var(--muted);font-weight:500}
@@ -588,6 +605,7 @@
   .qcard .qhead{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
   .qcard .qhead .qnum{font-size:11px;background:var(--accent);color:#000;padding:2px 8px;border-radius:4px;font-weight:700}
   .qcard .qhead .qtxt{font-size:14px;font-weight:600;color:var(--txt);line-height:1.6;flex:1}
+  .needs-priority{display:block;width:100%;min-height:56px;margin:4px 0 8px;padding:8px;background:var(--card);color:var(--txt);border:1px solid var(--line)}
   .qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
   .qopt{padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:6px;cursor:pointer;font-size:13px;color:var(--txt);transition:all .15s;display:flex;align-items:center;gap:8px}
   .qopt:hover{border-color:var(--accent);color:var(--accent)}
@@ -658,16 +676,57 @@
   }
 
   @media (max-width: 900px){
-    .top-strip{grid-template-columns:1fr;height:auto}
+    .topbar{padding:5px 10px;grid-template-columns:minmax(0,1fr) auto}
+    .topbar nav{grid-column:1/-1;grid-row:2}
+    .hud-badge{grid-column:2;grid-row:1}
+    .hud-badge-meta{display:none}
+    .toolbar-actions{grid-column:1/-1;grid-row:3}
+    .top-strip{grid-template-columns:minmax(0,1fr)}
+    .dtsi-headline{grid-row:1}
+    .dtsi-headline .big{font-size:48px}
     .top-panel{height:240px}
     .stake-grid{grid-template-columns:1fr}
     .secondary-charts{grid-template-columns:1fr}
+    .home-layer-grid{grid-template-columns:1fr}
     .feature-grid{grid-template-columns:1fr;padding:24px}
-    .hero-stats{grid-template-columns:repeat(2,1fr)}
+    .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
     .method-grid{grid-template-columns:repeat(3,1fr)}
     .role-grid{grid-template-columns:1fr 1fr}
     .credits{grid-template-columns:1fr}
     .hero h1.headline{font-size:32px}
+  }
+  @media (max-width:480px){
+    .hero{padding-inline:16px;overflow-wrap:anywhere}
+  }
+
+  /* Sandbox studio */
+  .studio-panel{margin:0 14px 14px;scroll-margin-top:calc(var(--topbar-h) + 10px)}
+  .studio-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+  .studio-dialog{color-scheme:dark;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:12px;width:min(720px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:20px;overflow:auto;overscroll-behavior:contain}
+  .studio-dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
+  .studio-drawer{inset:0 0 0 auto;margin:0;width:min(420px,100%);height:100dvh;max-height:none;border-radius:0;border-color:var(--accent);animation:studio-slide-in .2s ease-out}
+  @keyframes studio-slide-in{from{transform:translateX(100%)}to{transform:translateX(0)}}
+  .studio-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .studio-head h2{margin:0;color:var(--accent);font-size:19px}
+  .studio-dialog label,.studio-panel label{display:grid;gap:3px;margin-bottom:8px;min-width:0}
+  .studio-panel fieldset{min-width:0;margin:0;border:1px solid var(--line);border-radius:6px}
+  .studio-panel legend{color:var(--accent2)}
+  .studio-dialog :is(input,select,textarea),.studio-panel input{width:100%;min-width:0;padding:8px;border:1px solid var(--line);border-radius:6px;color:var(--txt);background:var(--card2);font:inherit;color-scheme:dark}
+  .studio-dialog textarea{resize:vertical}
+  .studio-resource{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .studio-results{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+  .studio-results table{width:100%;border-collapse:collapse;margin:10px 0;text-align:left}
+  .studio-results :is(th,td){padding:6px;border-bottom:1px solid var(--line)}
+  .studio-results thead th{color:var(--accent2)}
+  .studio-results tbody th{font-weight:500}
+  .studio-harmed{color:#fca5a5;font-weight:700}
+  .studio-dialog .btn:disabled{opacity:.5;cursor:not-allowed}
+  .lev .studio-ledger{color:var(--accent2);white-space:normal;padding:2px 4px;font-size:10px;flex:none}
+  .lev .v{overflow-wrap:anywhere;min-width:0}
+  @media (max-width:600px){
+    .studio-drawer{width:100%}
+    .studio-dialog{padding:14px}
+    .studio-results :is(th,td){padding:5px 3px}
   }
 </style>
 </head>
@@ -708,6 +767,9 @@
     <button class="iconbtn" id="btn_share" title="复制可分享链接" aria-label="复制当前情景的可分享 URL 到剪贴板">🔗</button>
     <span class="sep" style="width:1px;height:20px;background:var(--line);margin:0 4px" role="separator" aria-orientation="vertical"></span>
     <button class="btn sm" id="btn_compare" title="切换 baseline 灰线" aria-label="切换基线对比视图" aria-pressed="true">📊 基线对比</button>
+    <button class="btn sm gold" type="button" data-a4-brief>A4 一页纸简报</button>
+    <button class="btn sm gold" type="button" id="studio-battle-toggle" aria-controls="studio-battle" aria-expanded="false">⚔️ 双情景对战</button>
+    <button class="btn sm gold" type="button" data-studio-consensus aria-haspopup="dialog">🤝 共识汇总</button>
     <button class="btn sm danger" id="btn_reset_top" aria-label="重置全部 35 滑杆到默认值">↺ 重置</button>
   </div>
   <!-- En-ROADS 风格：始终在右上角显示的"招牌指标"徽章 -->
@@ -745,6 +807,36 @@
     </div>
   </div>
 
+  <section class="home-layers" id="home-layers" aria-labelledby="home-layers-title">
+    <h2 id="home-layers-title">园区、政府与企业三层导览</h2>
+    <div class="home-layer-grid">
+      <article class="home-layer">
+        <h3>宏观园区共治</h3>
+        <ul>
+          <li><button type="button" data-go="sandbox">政策沙盘</button></li>
+          <li><a href="/park-standard/">园区标准自评</a></li>
+          <li><a href="book-workbench.html">书中五步法</a></li>
+        </ul>
+      </article>
+      <article class="home-layer">
+        <h3>中观政府与城市问责</h3>
+        <ul>
+          <li><a href="/government-parks/?source=home-layers">三层脱敏治理与 20 家企业试点</a></li>
+          <li><a href="/contact/?intent=review&amp;source=homepage">方案评审预约</a></li>
+        </ul>
+      </article>
+      <article class="home-layer">
+        <h3>微观企业经营交付</h3>
+        <ul>
+          <li><a href="/management-os/?source=home-layers">十大经营底稿</a></li>
+          <li><a href="/legalflow/">律序合同</a></li>
+          <li><a href="/finance/">财务审查</a></li>
+          <li><a href="/growth-os/">Growth OS</a></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
   <div class="feature-grid">
     <div class="feature">
       <div class="icon">🎚️</div>
@@ -781,6 +873,29 @@
 
 <!-- ========== SANDBOX ========== -->
 <section id="sandbox" class="section">
+  <section id="studio-battle" class="panel studio-panel" aria-labelledby="studio-battle-heading" hidden>
+    <h2 id="studio-battle-heading" tabindex="-1">⚔️ 双情景对战</h2>
+    <div class="studio-actions">
+      <button class="btn sm" id="studio-save-A" type="button">保存当前为 A</button>
+      <button class="btn sm" id="studio-save-B" type="button">保存当前为 B</button>
+      <button class="btn sm gold" id="studio-load-pair" type="button">载入园区 C · M36 vs 数字飞轮</button>
+    </div>
+    <p class="hint" id="studio-battle-status" role="status"></p>
+    <p class="hint">静态差额，非因果预测。保存方案后填写资源需求，上限取自<a href="book-workbench.html" target="_blank" rel="noopener">五步法工作台</a>本地档案。</p>
+    <form class="studio-resource" id="studio-resource-form">
+      <fieldset id="studio-resources-A" disabled><legend>方案 A 资源需求</legend>
+        <label>预算（万元）<input name="A-budget" type="number" min="0" step="any"></label>
+        <label>周期（月）<input name="A-months" type="number" min="0" step="any"></label>
+        <label>人力（人月）<input name="A-staff" type="number" min="0" step="any"></label>
+      </fieldset>
+      <fieldset id="studio-resources-B" disabled><legend>方案 B 资源需求</legend>
+        <label>预算（万元）<input name="B-budget" type="number" min="0" step="any"></label>
+        <label>周期（月）<input name="B-months" type="number" min="0" step="any"></label>
+        <label>人力（人月）<input name="B-staff" type="number" min="0" step="any"></label>
+      </fieldset>
+    </form>
+    <div id="studio-battle-results" class="studio-results"></div>
+  </section>
 
   <!-- En-ROADS 风格情景库 (一键加载预设情景) -->
   <div class="scen-lib" role="toolbar" aria-label="预设情景库">
@@ -792,7 +907,6 @@
     <button class="scen-btn" data-scen="flywheel" title="数字飞轮 2028：政府+运营+服务联动">⚡ 数字飞轮<span class="scen-btn-meta">DTSI ≈ 65</span></button>
     <button class="scen-btn" data-scen="net-zero" title="净零治理 2030：所有主体均衡升至 75">🌟 净零治理<span class="scen-btn-meta">DTSI ≈ 75</span></button>
     <button class="scen-btn" data-scen="aggressive" title="激进改革：全面 90 分">🔥 激进改革<span class="scen-btn-meta">DTSI ≈ 90</span></button>
-    <span style="margin-left:auto;font-size:10.5px;color:var(--muted)">💡 加载后可继续微调</span>
   </div>
 
   <!-- 因果说明 -->
@@ -825,7 +939,12 @@
       </div>
       <div class="baseline">
         <div>基线 baseline DTSI = <b id="baseline_v">50.0%</b></div>
-        <div class="formula">DTSI = <b>0.257</b>·政府 + <b>0.187</b>·资产 + <b>0.143</b>·运营<br>+ <b>0.120</b>·企业 + <b>0.110</b>·科研 + <b>0.093</b>·员工 + <b>0.090</b>·居民</div>
+        <div class="formula"><span>DTSI = <b>0.257</b>·政府</span> <span>+ <b>0.187</b>·资产</span> <span>+ <b>0.143</b>·运营</span> <span>+ <b>0.120</b>·企业</span> <span>+ <b>0.110</b>·科研</span> <span>+ <b>0.093</b>·员工</span> <span>+ <b>0.090</b>·居民</span></div>
+      </div>
+      <div class="dtsi-spread">
+        <div><b>七方极差</b> <b id="spread_gap">—</b> 分</div>
+        <div id="spread_extremes"></div>
+        <a href="/park-standard/">书稿情景核算 · 团标分级见标准页</a>
       </div>
     </div>
   </div>
@@ -835,6 +954,14 @@
     <div class="dd-label">📐 当前 DTSI <b id="dd_total">--</b> = <span class="dd-formula-tag">7 主体加权贡献</span></div>
     <div class="dd-bar" id="dd_bar" aria-hidden="true"></div>
     <div class="dd-legend" id="dd_legend"></div>
+  </div>
+
+  <div class="tool-row" role="group" aria-label="统一本地档案">
+    <button type="button" class="btn sm" id="workspace_save">保存情景到项目档案</button>
+    <button type="button" class="btn sm" id="workspace_load">读取档案情景</button>
+    <button type="button" class="btn sm" id="workspace_export">导出项目档案</button>
+    <label class="btn sm" for="workspace_import">导入项目档案</label>
+    <input type="file" class="sr-only" id="workspace_import" accept="application/json,.json">
   </div>
 
   <!-- 工具行 -->
@@ -1073,8 +1200,9 @@
     <!-- 操作区 -->
     <div class="panel">
       <h2>⚡ 一键操作</h2>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <div role="toolbar" aria-label="治理洞察操作" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
         <button class="btn primary" id="ih_refresh" aria-label="重新跑诊断">🔄 重新诊断</button>
+        <button class="btn gold" type="button" data-a4-brief>A4 一页纸简报</button>
         <button class="btn" data-go="sandbox" aria-label="跳到沙盘调整滑杆">🎯 去沙盘调整</button>
         <button class="btn" id="ih_apply_min" aria-label="一键将所有 < 50 的指标自动提升到 60">✨ 一键改善（&lt;50 → 60）</button>
         <a class="btn" id="ih_request" href="mailto:jitao.dai@163.com?subject=%E8%B5%84%E6%96%99%E7%B4%A2%E5%8F%96%EF%BD%9CPark-ROADS%20%E6%B2%99%E7%9B%98%E9%A2%84%E8%AE%BE%E6%83%85%E6%99%AF%E8%AF%8A%E6%96%AD%E6%8A%A5%E5%91%8A&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%81%0D%0A%0D%0A%E6%88%91%E6%83%B3%E7%B4%A2%E5%8F%96%E3%80%8APark-ROADS%20%E6%B2%99%E7%9B%98%E9%A2%84%E8%AE%BE%E6%83%85%E6%99%AF%E8%AF%8A%E6%96%AD%E6%8A%A5%E5%91%8A%E3%80%8B%E3%80%82%E8%AF%B7%E5%91%8A%E7%9F%A5%E5%8F%96%E5%BE%97%E8%BF%99%E4%BB%BD%E8%B5%84%E6%96%99%E7%9A%84%E6%96%B9%E5%BC%8F%EF%BC%8C%E8%B0%A2%E8%B0%A2%E3%80%82">致信索取预设情景报告</a>
@@ -1085,64 +1213,12 @@
   </div>
 </section>
 
-<!-- ========== 企业赋能 (中小企业 AI 管理系统) ========== -->
-<section id="empower" class="section">
-  <div class="container">
-    <h1 class="page-title">💼 企业赋能 <span class="badge gold">中小企业 AI 管理系统</span></h1>
-    <p class="page-sub">继涛博士为中小企业提供的 AI 管理系统：输入公司名称与计划书，生成 10 大工作台 × 4 维分析，导出 Sequoia 10 页融资 BP。公网版基于已知事实填栏，缺数不编。</p>
-
-    <!-- 输入区 -->
-    <div class="panel" style="margin-bottom:14px">
-      <h2>📝 企业信息录入</h2>
-      <div class="hint">输入公司名称（必填），可选粘贴商业计划书或上传文本文件。数据保存在浏览器本地。</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px">
-        <div>
-          <label style="display:block;color:var(--muted);font-size:11px;margin-bottom:4px">公司名称 *</label>
-          <input type="text" id="emp_company" placeholder="例如：OpenFlow 科技" style="width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);padding:8px 10px;border-radius:5px;font-size:13px" />
-        </div>
-        <div>
-          <label style="display:block;color:var(--muted);font-size:11px;margin-bottom:4px">商业计划书文件（可选）</label>
-          <input type="file" id="emp_file" accept=".txt,.md,.csv" style="width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);padding:6px 10px;border-radius:5px;font-size:13px" />
-        </div>
-      </div>
-      <div style="margin-top:10px">
-        <label style="display:block;color:var(--muted);font-size:11px;margin-bottom:4px">或粘贴计划书文本（可选）</label>
-        <textarea id="emp_bp_text" placeholder="粘贴商业计划书内容..." style="width:100%;height:100px;background:var(--card2);border:1px solid var(--line);color:var(--txt);padding:8px 10px;border-radius:5px;font-size:12px;resize:vertical"></textarea>
-      </div>
-      <div style="margin-top:10px;display:flex;gap:8px">
-        <button class="btn primary" id="emp_analyze" aria-label="分析企业现状">🔍 分析企业现状</button>
-        <button class="btn" id="emp_clear" aria-label="清空所有数据">🗑 清空数据</button>
-        <span id="emp_status" style="color:var(--muted);font-size:12px;margin-left:auto;align-self:center"></span>
-      </div>
-    </div>
-
-    <!-- 10 工作台 -->
-    <div class="panel" style="margin-bottom:14px">
-      <h2>📊 企业现状：10 大工作台分析</h2>
-      <div class="hint">每个工作台 4 列：工具、方法、行动实践、我的应用。「我的应用」栏可编辑并自动保存。</div>
-      <div id="emp_workbenches" style="margin-top:10px">
-        <!-- 工作台将在这里动态生成 -->
-      </div>
-    </div>
-
-    <!-- 导出区 -->
-    <div class="panel">
-      <h2>📄 导出 Sequoia 10 页融资 BP</h2>
-      <div class="hint">基于工作台数据导出标准 10 页融资路演文档：宗旨、痛点、方案、时机、市场、竞争、产品与商业模式、团队、财务、愿景。</div>
-      <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
-        <a class="btn" id="emp_request" href="mailto:jitao.dai@163.com?subject=%E8%B5%84%E6%96%99%E7%B4%A2%E5%8F%96%EF%BD%9CSequoia%20%E5%8D%81%E9%A1%B5%E8%9E%8D%E8%B5%84%20BP%20%E6%A8%A1%E6%9D%BF&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%81%0D%0A%0D%0A%E6%88%91%E6%83%B3%E7%B4%A2%E5%8F%96%E3%80%8ASequoia%20%E5%8D%81%E9%A1%B5%E8%9E%8D%E8%B5%84%20BP%20%E6%A8%A1%E6%9D%BF%E3%80%8B%E3%80%82%E8%AF%B7%E5%91%8A%E7%9F%A5%E5%8F%96%E5%BE%97%E8%BF%99%E4%BB%BD%E8%B5%84%E6%96%99%E7%9A%84%E6%96%B9%E5%BC%8F%EF%BC%8C%E8%B0%A2%E8%B0%A2%E3%80%82">致信索取融资 BP 模板</a>
-        <button class="btn primary" id="emp_export" aria-label="导出融资 BP" hidden>导出我的融资 BP</button>
-        <span style="color:var(--muted);font-size:11px">填写「我的应用」后可导出企业融资 BP，缺失数据显示为「待取数」。</span>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ========== WORKSHOP ========== -->
 <section id="workshop" class="section">
   <div class="container">
     <h1 class="page-title">🎭 工作坊指南 <span class="badge gold">4 小时 · 7 角色</span></h1>
     <p class="page-sub">参考 Climate Interactive 的 "Climate Action Simulation" 设计的多角色 4 小时工作坊。</p>
+    <p><button class="btn gold" type="button" data-studio-consensus aria-haspopup="dialog">🤝 共识汇总</button></p>
     <div class="panel" style="margin-bottom:14px">
       <h2>① 工作坊 4 小时议程</h2>
       <div class="agenda"><div class="time">0:00–0:30</div><div class="body"><b>引入（30 分钟）</b><br>主持人介绍园区背景、DTSI 概念、7 主体地图。给每位参与者发"角色卡"。讲解沙盘界面与滑杆含义。</div></div>
@@ -1452,16 +1528,60 @@
       </div>
     </div>
     <div class="modal-actions">
+      <button class="btn sm gold" type="button" id="studio-detail-evidence" data-studio-evidence aria-haspopup="dialog">📋 证据台账</button>
       <button class="btn sm" id="modal_lock_btn">🔒 锁定</button>
       <button class="btn sm primary" id="modal_apply">应用</button>
     </div>
   </div>
 </div>
 
+<dialog id="studio-drawer" class="studio-dialog studio-drawer" aria-labelledby="studio-drawer-title">
+  <div class="studio-head">
+    <h2 id="studio-drawer-title">📋 证据台账</h2>
+    <button class="iconbtn" type="button" data-studio-close aria-label="关闭证据台账">×</button>
+  </div>
+  <h3 id="studio-indicator"></h3>
+  <p class="hint">与五步法工作台共用本地档案。协商目标和情景滑杆分别保存。</p>
+  <form id="studio-evidence-form">
+    <label>原始值与单位<input name="raw" maxlength="20000" autofocus></label>
+    <label>来源<input name="source" maxlength="20000"></label>
+    <label>观测日期<input name="observedAt" type="date"></label>
+    <label>责任人<input name="owner" maxlength="20000"></label>
+    <label>换算说明<textarea name="method" rows="3" maxlength="20000"></textarea></label>
+    <label>证据质量<select name="quality"><option>待核验</option><option>已核验</option></select></label>
+    <label>协商目标值（%）<input name="target" type="number" min="0" max="100" step="any"></label>
+    <button class="btn primary" type="submit">保存证据与目标</button>
+    <p id="studio-evidence-status" class="hint" role="status"></p>
+  </form>
+</dialog>
+
+<dialog id="studio-consensus" class="studio-dialog" aria-labelledby="studio-consensus-title">
+  <div class="studio-head">
+    <h2 id="studio-consensus-title">🤝 7 人会议室 · 共识汇总</h2>
+    <button class="iconbtn" type="button" data-studio-close aria-label="关闭共识汇总">×</button>
+  </div>
+  <form id="studio-consensus-form">
+    <label for="studio-proposals">粘贴 2–7 条沙盘分享链接，每行一条</label>
+    <textarea id="studio-proposals" rows="4" spellcheck="false" autofocus></textarea>
+    <div class="studio-actions">
+      <button class="btn primary" type="submit">计算共识均值</button>
+      <button class="btn gold" id="studio-demo" type="button">载入 7 角色示范提案</button>
+    </div>
+  </form>
+  <p class="hint">35 项指标逐项等权平均，供会议继续协商。</p>
+  <p id="studio-consensus-status" class="hint" role="status"></p>
+  <div id="studio-consensus-results" class="studio-results"></div>
+  <div class="studio-actions"><button class="btn primary" id="studio-apply-mean" type="button" disabled>一键回灌沙盘</button></div>
+</dialog>
+
 <div class="toast" id="toast">复制成功</div>
 
 <script src="book-data.js"></script>
+<script src="openflow-core.js"></script>
 <script src="book-core.js"></script>
+<script src="portal-brief.js"></script>
+<script src="workspace-bus.js"></script>
+<script src="sandbox-studio.js"></script>
 <script>
 /* =========================================================================
    STAKEHOLDERS / INDICATORS / WEIGHTS — 论文表 6.1–6.7
@@ -1544,7 +1664,14 @@ const ROLES = [
 /* =========================================================================
    ROUTING
    ========================================================================= */
+const topbar = document.querySelector('.topbar');
+function syncTopbarHeight(){
+  document.documentElement.style.setProperty('--topbar-h', topbar.getBoundingClientRect().height + 'px');
+}
+new ResizeObserver(syncTopbarHeight).observe(topbar);
+
 function go(id){
+  if(id === 'empower'){ location.assign('/empower/'); return; }
   document.querySelectorAll('.section').forEach(s => s.classList.remove('show'));
   const sec = document.querySelector('#'+id);
   if(sec) sec.classList.add('show');
@@ -1554,9 +1681,9 @@ function go(id){
   // HUD badge (En-ROADS 风格 DTSI 招牌) — 仅在沙盘标签显示
   const hud = document.getElementById('hud_badge');
   if(hud) hud.classList.toggle('show', id==='sandbox');
-  window.scrollTo({top:0,behavior:'smooth'});
-    if(id === 'empower'){ location.assign('/empower/'); return; }
-  if(location.hash !== '#'+id) window.history.replaceState(null,'','#'+id+(location.search||''));
+  syncTopbarHeight();
+  window.scrollTo({top:0,behavior:'instant'});
+  if(location.hash.slice(1).split('?')[0] !== id) window.history.replaceState(null,'','#'+id);
   setTimeout(()=>{ for(const k in charts) if(charts[k]) charts[k].resize(); },50);
   // AI 诊断页：每次进入自动重跑
   if(id === 'insight' && typeof renderInsights === 'function') setTimeout(renderInsights, 60);
@@ -1570,7 +1697,22 @@ document.querySelectorAll('[data-go]').forEach(el => {
     if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(el.dataset.go); }
   });
 });
-window.addEventListener('hashchange', () => { const id = (location.hash||'#home').replace('#',''); if(document.getElementById(id)) go(id); });
+function routeFromHash(initial = false){
+  const fragment = location.hash || '#home';
+  const id = fragment.slice(1).split('?')[0];
+  if(id === 'sandbox' && loadFromURL(fragment)){
+    if(initial) history = [JSON.parse(JSON.stringify(state))];
+    else snapshot(null);
+    syncSliders();
+    if(!initial) rerun();
+  }
+  if(id === 'empower' || document.getElementById(id)?.classList.contains('section')) go(id);
+  else if(initial) {
+    if (location.hash && document.getElementById(fragment.slice(1))) syncTopbarHeight();
+    else go('home');
+  }
+}
+window.addEventListener('hashchange', () => routeFromHash());
 
 /* =========================================================================
    STATE / HISTORY (Undo/Redo)
@@ -1675,6 +1817,7 @@ function buildSandbox(){
       lev.innerHTML = `
         <div class="ln" data-info="${idc.desc.replace(/书稿第七章[，。]?/g,'').replace(/"/g,'&quot;')}">
           <span class="nm" title="点击查看详情·悬停看简介" tabindex="0" role="button" aria-label="${idc.name} — 点击查看详情卡">${idc.name}</span>
+          <button class="btn studio-ledger" type="button" data-studio-evidence="${idc.id}" aria-haspopup="dialog" aria-label="${idc.name} · 证据台账">📋 证据台账</button>
           <span class="wt" aria-label="主体内 AHP 权重 ${(idc.w*100).toFixed(1)}%">${(idc.w*100).toFixed(1)}%</span>
         </div>
         <div class="slot">
@@ -1728,7 +1871,13 @@ function syncSliders(){
   for(const st of STAKES) for(const idc of st.indicators){
     const inp = document.querySelector(`input[data-id="${idc.id}"]`);
     const vEl = document.getElementById('v_'+idc.id);
-    if(inp){ inp.value = state[idc.id]; }
+    if(inp){
+      const value = state[idc.id];
+      inp.step = Number.isInteger(value) ? '1' : 'any';
+      inp.value = value;
+      inp.setAttribute('aria-valuenow', String(value));
+      inp.setAttribute('aria-label', idc.name + ' 滑杆：当前 ' + value + ' 分（上限 100%）');
+    }
     if(vEl){ vEl.textContent = state[idc.id]; }
     const lockEl = document.querySelector(`.lock[data-id="${idc.id}"]`);
     if(lockEl){
@@ -1889,6 +2038,7 @@ function openModal(idc, st){
   mask.classList.add('show');
   mask.setAttribute('aria-hidden', 'false');
   document.getElementById('modal_title').textContent = idc.name;
+  document.getElementById('studio-detail-evidence').dataset.studioEvidence = idc.id;
   const tag = document.getElementById('modal_stake');
   tag.textContent = st.name + ' · 主体权重 ' + (st.stakeWeight*100).toFixed(1) + '%';
   tag.style.background = getCSS(st.color);
@@ -1978,6 +2128,7 @@ document.getElementById('modal_mask').addEventListener('keydown', e => {
   else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
 });
 document.addEventListener('keydown', e => {
+  if(document.querySelector('.studio-dialog[open]')) return;
   if(e.key==='Escape') closeModal();
   if((e.metaKey||e.ctrlKey) && e.key==='z'){ e.preventDefault(); undo(); }
   if((e.metaKey||e.ctrlKey) && (e.key==='y' || (e.shiftKey && e.key==='z'))){ e.preventDefault(); redo(); }
@@ -1992,6 +2143,11 @@ function rerun(){
   document.getElementById('ih_request').hidden = !published;
   const stakeScores = {}, baseScores = {};
   for(const st of STAKES){ stakeScores[st.id] = computeStakeScore(state, st); baseScores[st.id] = 50; }
+  const { gap, high, low } = PortalBrief.bookSpread(state);
+  document.getElementById('spread_gap').textContent = gap;
+  document.getElementById('spread_extremes').textContent = gap === '0'
+    ? '七方并列最高与最低'
+    : `最高 ${high.name} · 最低 ${low.name}`;
   // 更新主体卡
   for(const st of STAKES){
     const s = stakeScores[st.id];
@@ -2110,7 +2266,7 @@ function clearActive(){ document.querySelectorAll('[data-park].active,[data-sc].
 function applyState(newS, opts){
   // 锁定的指标不变
   for(const st of STAKES) for(const idc of st.indicators){
-    if(state[idc.id+'_lock']) continue;
+    if(opts?.respectLocks !== false && state[idc.id+'_lock']) continue;
     state[idc.id] = newS[idc.id];
   }
   syncSliders(); rerun(); snapshot(null);
@@ -2386,6 +2542,18 @@ function ihExportReport(){
   showToast('📋 诊断报告已下载');
 }
 // 绑定按钮
+for(const button of document.querySelectorAll('[data-a4-brief]')){
+  button.addEventListener('click', () => {
+    const html = PortalBrief.buildA4BriefHTML(state, baseline);
+    const preview = window.open('', '_blank');
+    if(!preview){ showToast('请允许弹出窗口以查看 A4 简报'); return; }
+    preview.opener = null;
+    preview.document.open();
+    preview.document.write(html);
+    preview.document.close();
+    preview.document.getElementById('print-brief').addEventListener('click', () => preview.print());
+  });
+}
 document.addEventListener('DOMContentLoaded', () => {
   const bRefresh = document.getElementById('ih_refresh');
   const bMin = document.getElementById('ih_apply_min');
@@ -2396,10 +2564,68 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* 处理 URL 携带的情景 */
-function loadFromURL(){
-  const m=location.hash.match(/\?s=([^&]+)/); if(!m)return false;
-  try{const arr=decodeURIComponent(m[1]).split(',').map(Number); if(arr.length!==35||!arr.every(BookCore.pct)){showToast('情景链接无效，保留默认演示值');return false;}let i=0;for(const st of STAKES)for(const idc of st.indicators)state[idc.id]=arr[i++];return true;}catch(e){showToast('情景链接无法解析');return false;}
+function loadFromURL(fragment){
+  const query = fragment.split('?')[1];
+  const encoded = new URLSearchParams(query).get('s');
+  if(encoded === null) return false;
+  const parts = encoded.split(',');
+  const values = parts.map(Number);
+  if(parts.length !== BookCore.metricIds.length || parts.some(part => !part.trim()) || !values.every(BookCore.pct)){
+    showToast('情景链接无效，保留当前情景');
+    return false;
+  }
+  BookCore.metricIds.forEach((id, i) => { state[id] = values[i]; });
+  return true;
 }
+
+function readSandboxValues(){
+  return Object.fromEntries(BookCore.metricIds.map(id => [id, state[id]]));
+}
+function loadWorkspaceScenario(values){
+  if(!BookCore.metricIds.every(id => BookCore.pct(values[id]))) throw Error('档案中的 35 项情景值尚未填齐');
+  clearActive();
+  document.querySelectorAll('[data-scen].active').forEach(button => button.classList.remove('active'));
+  applyState(values, {respectLocks:false});
+  window.history.replaceState(null,'','#sandbox');
+  go('sandbox');
+}
+function workspaceAction(id, action){
+  document.getElementById(id).addEventListener('click', () => {
+    try { action(); }
+    catch(e) { showToast(e.message); }
+  });
+}
+workspaceAction('workspace_save', () => {
+  OpenFlowBus.setSandboxValues(readSandboxValues());
+  showToast('已保存 35 项情景值到本地项目档案');
+});
+workspaceAction('workspace_load', () => {
+  loadWorkspaceScenario(OpenFlowBus.read().sandboxValues);
+  showToast('已读取档案中的 35 项情景值');
+});
+workspaceAction('workspace_export', () => {
+  const workspace = {...OpenFlowBus.read(), sandboxValues:readSandboxValues()};
+  const url = URL.createObjectURL(new Blob([JSON.stringify(workspace,null,2)], {type:'application/json'}));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Park-ROADS-项目档案.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+document.getElementById('workspace_import').addEventListener('change', async e => {
+  const input = e.currentTarget, file = input.files[0];
+  if(!file) return;
+  try {
+    if(file.size > 5e6) throw Error('文件超过 5 MB');
+    const workspace = OpenFlowBus.validate(JSON.parse(await file.text()));
+    if(!confirm('导入将替换当前浏览器中的统一本地档案。继续导入？')) return;
+    OpenFlowBus.write(workspace);
+    const complete = BookCore.metricIds.every(id => BookCore.pct(workspace.sandboxValues[id]));
+    if(complete) loadWorkspaceScenario(workspace.sandboxValues);
+    showToast(complete ? '已导入项目档案及 35 项情景值' : '已导入项目档案；情景值尚未填齐');
+  } catch(err) { showToast('导入失败：'+err.message); }
+  finally { input.value = ''; }
+});
 
 /* =========================================================================
    SURVEYS · 平台问卷节选 全 10 套调查问卷
@@ -2699,13 +2925,13 @@ const METHOD_TABLE = [
 const SURVEY_LIST = [
   { id:'scoring',  type:'scoring',  icon:'📊', title:'平台工具 · 35 指标百分比评分', desc:'对每个指标打 0–100%（最直接），系统立即算出你的 DTSI；可一键回灌沙盘', count:'35 个指标', priority:1 },
   { id:'ahp',      type:'ahp',      icon:'⚖️', title:'平台工具 · AHP 主体两两对比', desc:'按 Saaty 1–9 标度对 7 主体做两两比较 → 算出你自己版本的 7 主体权重', count:'21 个对比', priority:2 },
-  { id:'gov',      type:'needs',    icon:'🏛', title:'平台工具 · 地方政府需求问卷',     desc:'政府视角：经济、人才、生态、政务效能',     count:'10 题（平台节选，未核验完整原问卷）' },
-  { id:'asset',    type:'needs',    icon:'💰', title:'平台工具 · 资产持有方需求问卷',   desc:'资产方视角：增值、ROI、品牌、ESG',         count:'10 题（平台节选，未核验完整原问卷）' },
-  { id:'ops',      type:'needs',    icon:'⚙️', title:'平台工具 · 园区运营方需求问卷',   desc:'运营方视角：服务、效率、安防、协同',       count:'10 题（平台节选，未核验完整原问卷）' },
-  { id:'biz',      type:'needs',    icon:'🏢', title:'平台工具 · 入驻企业需求问卷',     desc:'企业视角：转型程度、竞争力、客户体验',     count:'10 题（平台节选，未核验完整原问卷）' },
-  { id:'res',      type:'needs',    icon:'🔬', title:'平台工具 · 科研院所需求问卷',     desc:'科研视角：成果转化、合作网络、人才培养',   count:'10 题（平台节选，未核验完整原问卷）' },
-  { id:'tal',      type:'needs',    icon:'🎓', title:'平台工具 · 入驻企业员工需求问卷', desc:'员工视角：技能提升、工作满意度、职业发展', count:'10 题（平台节选，未核验完整原问卷）' },
-  { id:'com',      type:'needs',    icon:'🌳', title:'平台工具 · 周边居民需求问卷',     desc:'居民视角：数字接入、生活质量、社区参与',   count:'10 题（平台节选，未核验完整原问卷）' },
+  { id:'gov',      type:'needs',    icon:'🏛', title:'平台工具 · 地方政府需求问卷',     desc:'政府视角：经济、人才、生态、政务效能',     count:'35 题（平台节选，未核验完整原问卷）' },
+  { id:'asset',    type:'needs',    icon:'💰', title:'平台工具 · 资产持有方需求问卷',   desc:'资产方视角：增值、ROI、品牌、ESG',         count:'33 题（平台节选，未核验完整原问卷）' },
+  { id:'ops',      type:'needs',    icon:'⚙️', title:'平台工具 · 园区运营方需求问卷',   desc:'运营方视角：服务、效率、安防、协同',       count:'40 题（平台节选，未核验完整原问卷）' },
+  { id:'biz',      type:'needs',    icon:'🏢', title:'平台工具 · 入驻企业需求问卷',     desc:'企业视角：转型程度、竞争力、客户体验',     count:'29 题（平台节选，未核验完整原问卷）' },
+  { id:'res',      type:'needs',    icon:'🔬', title:'平台工具 · 科研院所需求问卷',     desc:'科研视角：成果转化、合作网络、人才培养',   count:'32 题（平台节选，未核验完整原问卷）' },
+  { id:'tal',      type:'needs',    icon:'🎓', title:'平台工具 · 入驻企业员工需求问卷', desc:'员工视角：技能提升、工作满意度、职业发展', count:'30 题（平台节选，未核验完整原问卷）' },
+  { id:'com',      type:'needs',    icon:'🌳', title:'平台工具 · 周边居民需求问卷',     desc:'居民视角：数字接入、生活质量、社区参与',   count:'34 题（平台节选，未核验完整原问卷）' },
   { id:'method',   type:'method',   icon:'📚', title:'平台工具 · 七方需求与考察方法表', desc:'每个指标的具体考察方法（平台考察方法节选）',     count:'24 行（精选）', priority:3 },
 ];
 
@@ -2795,7 +3021,7 @@ function renderNeeds(s){
         </div>
       </div>`).join('')}
     <div class="nav-btn-row">
-      <span style="color:var(--muted);font-size:12px">填完后点 "查看结果" 看你的得分与对照</span>
+      <span style="color:var(--muted);font-size:12px">查看作答摘要并记录高优先诉求</span>
       <button class="btn primary" id="needs_submit">查看结果</button>
     </div>`;
   body.querySelectorAll('.qopt').forEach(o => {
@@ -2833,6 +3059,35 @@ function showNeedsResult(s){
   document.getElementById('survey_result').style.display='block';
   document.getElementById('applyToSandbox').hidden=true;
   document.getElementById('resultBody').innerHTML=`<div class="result-card"><h3>${data.name}需求记录</h3><p>已答 ${Object.keys(ans).length}/${data.questions.length}。这些选项表达需求与偏好，不是绩效或满意度量表，不计算 DTSI，也不回填五项指标。</p>${data.questions.map((q,i)=>`<p>Q${i+1}. ${q.q}<br>${ans[i]===undefined?'待补充':q.opts[ans[i]]}</p>`).join('')}<a href="#thesis">前往书稿方法查看行动工作台</a></div>`;
+  const complete = data.questions.every((q,i) => Number.isInteger(ans[i]) && q.opts[ans[i]] !== undefined);
+  if(complete){
+    const card = document.querySelector('#resultBody .result-card');
+    const label = document.createElement('label');
+    label.textContent = '高优先诉求（可选，可填写题号与说明）';
+    const priority = document.createElement('textarea');
+    priority.className = 'needs-priority';
+    priority.maxLength = 2000;
+    label.append(priority);
+    const save = document.createElement('button');
+    save.type = 'button';
+    save.className = 'btn primary';
+    save.textContent = '记入项目需求摘要（仅作诉求，不生成绩效分）';
+    save.onclick = () => {
+      try {
+        const answers = data.questions.map((q,i) => ({
+          question: q.q, option: q.opts[ans[i]], optionIndex: ans[i],
+        }));
+        OpenFlowBus.saveNeeds(s.id, {
+          source: '平台需求问卷节选', date: new Date().toISOString(),
+          answers, highPriority: priority.value.trim(),
+        });
+        showToast('已记入本地项目需求摘要');
+      } catch(e) { showToast('保存失败：'+e.message); }
+    };
+    card.append(label, save);
+    try { priority.value = OpenFlowBus.read().needsSummary[s.id].survey?.highPriority || ''; }
+    catch { /* Saving reports storage or format errors. */ }
+  }
   resultForApply=null;
 }
 
@@ -2883,35 +3138,16 @@ function updateLiveDTSI(){
   const ans = loadAns('scoring');
   const checked = BookCore.score(ans);
   if(checked.total === null){ const el=document.getElementById('liveDTSI'); if(el) el.textContent='待补 '+checked.missing.length+' 项'; const ls=document.getElementById('liveStakeScores'); if(ls) ls.textContent='缺答不默认 50%。'; return; }
-  let dtsi = 0;
-  const stakeScores = {};
-  for(const st of STAKES){
-    let stakeScore = 0;
-    for(const idc of st.indicators){
-      const v = (ans[idc.id] !== undefined) ? ans[idc.id] : 50;
-      stakeScore += v * idc.w;
-    }
-    stakeScores[st.id] = stakeScore;
-    dtsi += stakeScore * st.stakeWeight;
-  }
+  const {total:dtsi,groups:stakeScores} = checked;
   const lvEl = document.getElementById('liveDTSI'); if(lvEl) lvEl.textContent = dtsi.toFixed(1) + '%';
   const lsEl = document.getElementById('liveStakeScores');
   if(lsEl) lsEl.innerHTML = STAKES.map(st => `<div style="background:var(--card);padding:6px 10px;border-radius:5px;border-left:3px solid ${st.color}"><b style="color:${st.color}">${st.short}</b> ${stakeScores[st.id].toFixed(1)}</div>`).join('');
 }
 function showScoringResult(){
   const ans = loadAns('scoring');
-  if(BookCore.score(ans).total === null){ showToast('请明确填写全部35项；缺答不默认50%'); return; }
+  const {total:dtsi,groups:stakeScores} = BookCore.score(ans);
+  if(dtsi === null){ showToast('请明确填写全部35项；缺答不默认50%'); return; }
   document.getElementById('applyToSandbox').hidden=false;
-  const checked = BookCore.score(ans);
-  if(checked.total === null){ const el=document.getElementById('liveDTSI'); if(el) el.textContent='待补 '+checked.missing.length+' 项'; const ls=document.getElementById('liveStakeScores'); if(ls) ls.textContent='缺答不默认 50%。'; return; }
-  let dtsi = 0;
-  const stakeScores = {};
-  for(const st of STAKES){
-    let s = 0;
-    for(const idc of st.indicators){ s += ((ans[idc.id]!==undefined)?ans[idc.id]:50) * idc.w; }
-    stakeScores[st.id] = s;
-    dtsi += s * st.stakeWeight;
-  }
   document.getElementById('survey_runner').style.display = 'none';
   document.getElementById('survey_result').style.display = 'block';
   document.getElementById('resultBody').innerHTML = `
@@ -3074,296 +3310,23 @@ document.getElementById('applyToSandbox').addEventListener('click', () => {
 renderSurveyList();
 
 /* =========================================================================
-   企业赋能 (中小企业 AI 管理系统)
-   ========================================================================= */
-const WORKBENCHES = [
-  { id: 'wb01', name: '01 战略设计', fields: ['定标', '对标', '标准', '超标'] },
-  { id: 'wb02', name: '02 价值创造', fields: ['工具', '方法', '行动实践', '我的应用'] },
-  { id: 'wb03', name: '03 产品战略', fields: ['工具', '方法', '行动实践', '我的应用'] },
-  { id: 'wb04', name: '04 组织发展', fields: ['工具', '方法', '行动实践', '我的应用'] },
-  { id: 'wb05', name: '05 预算管理', fields: ['工具', '方法', '行动实践', '我的应用'] },
-  { id: 'wb06', name: '06 营销管理', fields: ['工具', '方法', '行动实践', '我的应用'] },
-  { id: 'wb07', name: '07 用户经营', fields: ['工具', '方法', '行动实践', '我的应用'] },
-  { id: 'wb08', name: '08 绩效管理', fields: ['工具', '方法', '行动实践', '我的应用'] },
-  { id: 'wb09', name: '09 财务管理', fields: ['工具', '方法', '行动实践', '我的应用'] },
-  { id: 'wb10', name: '10 资本管理', fields: ['工具', '方法', '行动实践', '我的应用'] }
-];
-
-// 教学常量占位（不编造具体案例）
-const WORKBENCH_TEMPLATES = {
-  wb01: { tool: '战略定位画布', method: '竞品对标分析', action: '季度战略评审会', app: '' },
-  wb02: { tool: '价值主张画布', method: '客户访谈法', action: '价值假设验证', app: '' },
-  wb03: { tool: '产品路线图', method: '用户故事地图', action: '产品迭代计划', app: '' },
-  wb04: { tool: '组织能力雷达', method: '岗位胜任力模型', action: '人才盘点会议', app: '' },
-  wb05: { tool: '三年滚动预算', method: '零基预算法', action: '月度经营分析会', app: '' },
-  wb06: { tool: '营销漏斗模型', method: 'AARRR 增长模型', action: '营销活动复盘', app: '' },
-  wb07: { tool: '用户旅程地图', method: 'NPS 净推荐值', action: '用户运营看板', app: '' },
-  wb08: { tool: 'OKR 目标管理', method: '平衡计分卡', action: '季度绩效面谈', app: '' },
-  wb09: { tool: '三大财务报表', method: '现金流预测', action: '财务健康检查', app: '' },
-  wb10: { tool: '融资时间表', method: '估值模型', action: '投资人路演', app: '' }
-};
-
-const SEQUOIA_PAGES = [
-  { id: 'purpose', title: '1. 宗旨', prompt: '用一句话说明公司的使命' },
-  { id: 'problem', title: '2. 痛点', prompt: '你要解决的痛点是什么？为什么现状会失败？' },
-  { id: 'solution', title: '3. 方案', prompt: '你的解决方案是什么？' },
-  { id: 'timing', title: '4. 时机', prompt: '为什么是现在？' },
-  { id: 'market', title: '5. 市场', prompt: '市场规模（TAM/SAM/SOM）' },
-  { id: 'competition', title: '6. 竞争', prompt: '主要竞品有哪些？' },
-  { id: 'business', title: '7. 产品与商业模式', prompt: '产品形态和收费模式' },
-  { id: 'team', title: '8. 团队', prompt: '核心团队成员背景' },
-  { id: 'finance', title: '9. 财务', prompt: '收入、成本、融资情况' },
-  { id: 'vision', title: '10. 愿景', prompt: '3-5年后的目标状态' }
-];
-
-let currentCompany = '';
-let empData = {};
-
-function getEmpStorageKey() {
-  return 'emp_data_' + currentCompany.replace(/[^a-zA-Z0-9\u4e00-\u9fa5]/g, '_');
-}
-
-function saveEmpData() {
-  if (!currentCompany) return;
-  localStorage.setItem(getEmpStorageKey(), JSON.stringify(empData));
-}
-
-function loadEmpData() {
-  if (!currentCompany) return;
-  const stored = localStorage.getItem(getEmpStorageKey());
-  if (stored) {
-    try {
-      empData = JSON.parse(stored);
-    } catch (e) {
-      empData = {};
-    }
-  } else {
-    empData = {};
-  }
-}
-
-function hasCompanyReport(){
-  return Boolean(currentCompany) && WORKBENCHES.some(wb => empData[wb.id]?.app?.trim());
-}
-function updateCompanyReportAction(){
-  const filled = hasCompanyReport();
-  document.getElementById('emp_export').hidden = !filled;
-  document.getElementById('emp_request').hidden = filled;
-}
-function renderWorkbenches() {
-  updateCompanyReportAction();
-  const container = document.getElementById('emp_workbenches');
-  if (!currentCompany) {
-    container.innerHTML = '<p style="color:var(--muted);text-align:center;padding:40px 0">请先输入公司名称并点击「分析企业现状」</p>';
-    return;
-  }
-
-  let html = '';
-  WORKBENCHES.forEach(wb => {
-    const tmpl = WORKBENCH_TEMPLATES[wb.id];
-    const data = empData[wb.id] || { tool: tmpl.tool, method: tmpl.method, action: tmpl.action, app: '' };
-
-    html += `
-      <div class="emp-workbench" style="background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:12px">
-        <h3 style="margin:0 0 10px 0;color:var(--accent);font-size:14px">${wb.name}</h3>
-        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
-          <div>
-            <div style="color:var(--muted);font-size:10px;margin-bottom:4px">工具</div>
-            <div style="background:var(--card);border:1px solid var(--line);padding:6px 8px;border-radius:4px;font-size:12px;min-height:60px">${data.tool || '待取数'}</div>
-          </div>
-          <div>
-            <div style="color:var(--muted);font-size:10px;margin-bottom:4px">方法</div>
-            <div style="background:var(--card);border:1px solid var(--line);padding:6px 8px;border-radius:4px;font-size:12px;min-height:60px">${data.method || '待取数'}</div>
-          </div>
-          <div>
-            <div style="color:var(--muted);font-size:10px;margin-bottom:4px">行动实践</div>
-            <div style="background:var(--card);border:1px solid var(--line);padding:6px 8px;border-radius:4px;font-size:12px;min-height:60px">${data.action || '待取数'}</div>
-          </div>
-          <div>
-            <div style="color:var(--muted);font-size:10px;margin-bottom:4px">我的应用 <span style="color:var(--accent2)">(可编辑)</span></div>
-            <textarea class="emp-app-field" data-wb="${wb.id}" style="width:100%;height:60px;background:var(--bg);border:1px solid var(--accent);color:var(--txt);padding:6px 8px;border-radius:4px;font-size:12px;resize:vertical">${data.app || ''}</textarea>
-          </div>
-        </div>
-      </div>
-    `;
-  });
-
-  container.innerHTML = html;
-
-  // 绑定「我的应用」自动保存
-  document.querySelectorAll('.emp-app-field').forEach(field => {
-    field.addEventListener('input', e => {
-      const wbId = e.target.dataset.wb;
-      if (!empData[wbId]) empData[wbId] = { ...WORKBENCH_TEMPLATES[wbId] };
-      empData[wbId].app = e.target.value;
-      updateCompanyReportAction();
-      saveEmpData();
-    });
-  });
-}
-
-function analyzeCompany() {
-  const company = document.getElementById('emp_company').value.trim();
-  if (!company) {
-    alert('请输入公司名称');
-    return;
-  }
-
-  currentCompany = company;
-  loadEmpData();
-
-  // 读取文件或文本
-  const bpText = document.getElementById('emp_bp_text').value.trim();
-  const fileInput = document.getElementById('emp_file');
-
-  if (fileInput.files.length > 0) {
-    const file = fileInput.files[0];
-    const reader = new FileReader();
-    reader.onload = e => {
-      const text = e.target.result;
-      extractFromBP(text);
-    };
-    reader.readAsText(file);
-  } else if (bpText) {
-    extractFromBP(bpText);
-  } else {
-    // 无输入，使用模板
-    WORKBENCHES.forEach(wb => {
-      if (!empData[wb.id]) {
-        empData[wb.id] = { ...WORKBENCH_TEMPLATES[wb.id] };
-      }
-    });
-    renderWorkbenches();
-  }
-
-  document.getElementById('emp_status').textContent = `已加载：${currentCompany}`;
-}
-
-function extractFromBP(text) {
-  // 简单的关键词提取（不调用 LLM）
-  // 只提取明显的句子，不编造数据
-
-  WORKBENCHES.forEach(wb => {
-    if (!empData[wb.id]) {
-      empData[wb.id] = { ...WORKBENCH_TEMPLATES[wb.id] };
-    }
-  });
-
-  // 尝试提取一些基础信息到「我的应用」
-  const lines = text.split(/[\n\r]+/).filter(l => l.trim().length > 10);
-
-  // 如果有明确的战略/愿景相关句子，放到战略设计
-  const strategyKeywords = ['战略', '定位', '愿景', '使命'];
-  const strategyLine = lines.find(l => strategyKeywords.some(k => l.includes(k)));
-  if (strategyLine && !empData.wb01.app) {
-    empData.wb01.app = strategyLine.substring(0, 100);
-  }
-
-  // 如果有产品相关句子，放到产品战略
-  const productKeywords = ['产品', '服务', '功能', '技术'];
-  const productLine = lines.find(l => productKeywords.some(k => l.includes(k)));
-  if (productLine && !empData.wb03.app) {
-    empData.wb03.app = productLine.substring(0, 100);
-  }
-
-  saveEmpData();
-  renderWorkbenches();
-  showToast('✅ 已从计划书提取信息，其余字段请手动补充');
-}
-
-function clearEmpData() {
-  if (!confirm('确定清空所有企业数据？')) return;
-
-  currentCompany = '';
-  empData = {};
-  document.getElementById('emp_company').value = '';
-  document.getElementById('emp_bp_text').value = '';
-  document.getElementById('emp_file').value = '';
-  document.getElementById('emp_status').textContent = '';
-
-  if (currentCompany) {
-    localStorage.removeItem(getEmpStorageKey());
-  }
-
-  renderWorkbenches();
-  showToast('✅ 已清空数据');
-}
-
-function exportSequoiaBP() {
-  if (!hasCompanyReport()) return;
-
-  let content = `# ${currentCompany} 融资路演 BP\n\n`;
-  content += `继涛博士中小企业 AI 管理系统生成\n`;
-  content += `生成时间：${new Date().toLocaleString('zh-CN')}\n\n`;
-  content += `---\n\n`;
-
-  SEQUOIA_PAGES.forEach((page, idx) => {
-    content += `## ${page.title}\n\n`;
-    content += `**提示：** ${page.prompt}\n\n`;
-
-    // 尝试从工作台数据填充
-    let extracted = '待取数';
-
-    if (page.id === 'purpose' && empData.wb01 && empData.wb01.app) {
-      extracted = empData.wb01.app;
-    } else if (page.id === 'solution' && empData.wb03 && empData.wb03.app) {
-      extracted = empData.wb03.app;
-    } else if (page.id === 'business' && empData.wb03 && empData.wb03.app) {
-      extracted = empData.wb03.app;
-    } else if (page.id === 'finance' && empData.wb09 && empData.wb09.app) {
-      extracted = empData.wb09.app;
-    } else if (page.id === 'vision' && empData.wb01 && empData.wb01.app) {
-      extracted = empData.wb01.app;
-    }
-
-    content += `${extracted}\n\n`;
-    content += `---\n\n`;
-  });
-
-  content += `\n\n## 附：10 大工作台分析\n\n`;
-  WORKBENCHES.forEach(wb => {
-    const data = empData[wb.id] || {};
-    content += `### ${wb.name}\n\n`;
-    content += `- **工具：** ${data.tool || '待取数'}\n`;
-    content += `- **方法：** ${data.method || '待取数'}\n`;
-    content += `- **行动实践：** ${data.action || '待取数'}\n`;
-    content += `- **我的应用：** ${data.app || '待取数'}\n\n`;
-  });
-
-  content += `\n---\n\n`;
-  content += `*本文档由继涛博士中小企业 AI 管理系统生成*\n`;
-  content += `*公网版基于计划书/已知事实填栏，缺数不编*\n`;
-
-  // 下载为文本文件
-  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `${currentCompany}_Sequoia_BP_${new Date().toISOString().split('T')[0]}.txt`;
-  a.click();
-  URL.revokeObjectURL(url);
-
-  showToast('✅ BP 已导出');
-}
-
-// 绑定事件
-document.getElementById('emp_analyze').addEventListener('click', analyzeCompany);
-document.getElementById('emp_clear').addEventListener('click', clearEmpData);
-document.getElementById('emp_export').addEventListener('click', exportSequoiaBP);
-
-// 初始化
-renderWorkbenches();
-
-/* =========================================================================
    INIT
    ========================================================================= */
 buildSandbox();
+OpenFlowStudio.mount({
+  document,
+  readValues: readSandboxValues,
+  presets: {
+    A: {label: SCENARIOS['park-c-m36'].label, values: scenarioState(SCENARIOS['park-c-m36'])},
+    B: {label: SCENARIOS.flywheel.label, values: scenarioState(SCENARIOS.flywheel)},
+  },
+  applyMean: loadWorkspaceScenario,
+  notify: showToast,
+  shareBase: location.href,
+});
 buildWeightTables();
 buildRoleCards();
-const loaded = loadFromURL();
-if(loaded) syncSliders();
-const initial = (location.hash||'#home').replace('#','').split('?')[0];
-go(document.getElementById(initial) ? initial : 'home');
+routeFromHash(true);
 document.getElementById('btn_compare').classList.add('active');
 rerun();
 updateUndoRedo();

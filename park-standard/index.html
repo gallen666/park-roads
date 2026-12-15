@@ -285,6 +285,7 @@ footer {border-top:1px solid var(--line);background:#090f18}
 </div></header>
 <nav class="switcher" aria-label="园区标准栏目"><div class="shell"><a href="#overview">标准概览</a><a href="#guide">条款导读</a><a href="#indicators">指标取证</a><a href="#assessment">园区自评</a><a href="#stages">实施路径</a><a href="#review">复核归档</a></div></nav>
 <main class="shell" id="main">
+<p class="standard-source">本页采用团标 <b>T/YSZJJ 004—2026</b> 实施口径。书稿研究口径以 45% / 60% 为分析参照，见<a href="/#sandbox">情景沙盘</a>与<a href="/book-workbench.html">书中五步法</a>。</p>
 <section id="overview" class="page" aria-labelledby="overview-title">
 <div class="lead-grid"><div class="lead-copy"><p class="eyebrow">河南省数字经济产业协会团体标准</p><h1 id="overview-title">产业园区数字化<br><span class="glow">转型实施指南</span></h1>
 <p class="dek">园区管理者可以从一项指标查到取证办法，从一次自评找到七方主体的短板，再把改进任务交给对应负责人。</p>
@@ -309,6 +310,7 @@ footer {border-top:1px solid var(--line);background:#090f18}
 <section class="panel detail-card archive"><h2>评估报告与留存材料</h2><div class="archive-grid"><div><h3>报告的六项内容</h3><p>DTSI 综合指数、七方一级指数、35 项三级指标得分、成熟度、Gap 与处置建议。自评工作台导出的完整报告会一并列出所填证据出处。</p></div><div><h3>归档时保留什么</h3><p>标准建议原始数据与评估记录留存不少于 3 年。可将同一评估期的原始凭证、评分细则、签核记录、两份报告和整改回执统一归档。本页只在当前浏览器计算，原件由园区保管。</p></div></div></section></section>
 <noscript>请启用浏览器 JavaScript 使用条款导读、指标查询和自评工具。</noscript></main>
 <footer><div class="shell foot"><span>OpenFlowOne · 园区标准</span><a href="https://openflowone.hk/rights/" data-site-path="/rights/">内容使用与权利说明</a></div></footer>
+<script src="../openflow-core.js"></script>
 <script>/* T/YSZJJ 004—2026, Annex A tables A.1–A.4. Stage examples are editorial. */
 (() => {
   'use strict';
@@ -364,21 +366,8 @@ footer {border-top:1px solid var(--line);background:#090f18}
     ] },
   ];
 
-  const levels = [
-    { min: 0, code: 'L1', name: '起步级' },
-    { min: 40, code: 'L2', name: '转型级' },
-    { min: 50, code: 'L3', name: '跃升级' },
-    { min: 60, code: 'L4', name: '卓越级' },
-    { min: 70, code: 'L5', name: '引领级' },
-  ];
-  const gapBands = [
-    { min: 0, name: '极高', action: '维持现有协同安排，整理可供其他园区参考的做法。' },
-    { min: 10, name: '高', action: '选定薄弱项持续监测，并验证局部改进效果。' },
-    { min: 15, name: '中', action: '由各主体分别提出行动，下一季度核查进展。' },
-    { min: 20, name: '较低', action: '调整预算或服务资源配置，优先支持落后主体。' },
-    { min: 25, name: '低', action: '启动跨主体的系统性转型，统筹关联任务。' },
-    { min: 35, name: '严重', action: '重新审视顶层设计，重设目标、责任和推进机制。' },
-  ];
+  const { levels, gapBands, evaluate, isValidScore, needsReview, compareScores } =
+    window.OpenFlowCore.PROFILES.standard;
 
   const areas = ['战略规划', '基础设施', '服务能力', '运营管理', '绿色低碳'];
   function makeStage(name, example, texts) {
@@ -415,102 +404,10 @@ footer {border-top:1px solid var(--line);background:#090f18}
     ]),
   ];
 
-  const power10 = places => 10n ** BigInt(places);
-
-  // Use integer decimal arithmetic so a percentage on a boundary is classified
-  // before display rounding. Each published weight has three decimal places.
-  function readScore(value) {
-    if (typeof value !== 'number' && typeof value !== 'string') return null;
-    const raw = String(value).trim();
-    if (raw.length > 350 || !raw.length) return null;
-    const match = /^\+?(\d+|\d*\.\d+|\d+\.)(?:e([+-]?\d+))?$/i.exec(raw);
-    if (!match) return null;
-    const exponent = Number(match[2] || 0);
-    if (Math.abs(exponent) > 324) return null;
-    const [whole, fraction = ''] = match[1].split('.');
-    let units = BigInt(whole + fraction);
-    let places = fraction.length - exponent;
-    if (places < 0) {
-      units *= power10(-places);
-      places = 0;
-    }
-    if (units > 100n * power10(places)) return null;
-    return { units, places };
-  }
-  function rescale(decimal, places) {
-    return decimal.units * power10(places - decimal.places);
-  }
-  function bandFor(value, unit, bands) {
-    return [...bands].reverse().find(band => value >= BigInt(band.min) * unit);
-  }
-  function exactText(value, places) {
-    const text = value.toString().padStart(places + 1, '0');
-    if (!places) return text;
-    const decimal = text.slice(-places).replace(/0+$/, '');
-    return text.slice(0, -places) + (decimal ? '.' + decimal : '');
-  }
-  function asWeight(weight) {
-    return BigInt(Math.round(weight * 1000));
-  }
-  function evaluate(scores = {}) {
-    const missing = [], invalid = [];
-    const normalized = new Map();
-    let places = 0;
-    for (const group of groups) {
-      for (const { id } of group.indicators) {
-        const raw = scores?.[id];
-        if (raw == null || (typeof raw === 'string' && !raw.trim())) {
-          missing.push(id);
-          continue;
-        }
-        const parsed = readScore(raw);
-        if (!parsed) {
-          invalid.push(id);
-          continue;
-        }
-        normalized.set(id, parsed);
-        places = Math.max(places, parsed.places);
-      }
-    }
-
-    const totals = [];
-    const subjects = groups.map(group => {
-      const complete = group.indicators.every(item => normalized.has(item.id));
-      if (!complete) return { id: group.id, name: group.name, score: null };
-      const total = group.indicators.reduce((sum, { id, weight }) =>
-        sum + rescale(normalized.get(id), places) * asWeight(weight), 0n);
-      totals.push(total);
-      return { id: group.id, name: group.name, score: Number(exactText(total, places + 3)) };
-    });
-    const result = {
-      complete: totals.length === groups.length, filled: normalized.size, missing, invalid, subjects,
-      dtsi: null, dtsiExact: null, level: null, gap: null, gapBand: null,
-    };
-    if (!result.complete) return result;
-    const composite = totals.reduce((sum, total, i) => sum + total * asWeight(groups[i].weight), 0n);
-    const max = totals.reduce((a, b) => a > b ? a : b);
-    const min = totals.reduce((a, b) => a < b ? a : b);
-    const gap = max - min;
-    result.dtsiExact = exactText(composite, places + 6);
-    result.dtsi = Number(result.dtsiExact);
-    result.level = bandFor(composite, power10(places + 6), levels);
-    result.gap = Number(exactText(gap, places + 3));
-    result.gapBand = bandFor(gap, power10(places + 3), gapBands);
-    return result;
-  }
-  function compareScores(self, thirdParty) {
-    const a = readScore(self), b = readScore(thirdParty);
-    if (!a || !b) return null;
-    const places = Math.max(a.places, b.places);
-    const difference = rescale(a, places) - rescale(b, places);
-    const absolute = difference >= 0n ? difference : -difference;
-    return { difference: exactText(absolute, places), needsReview: absolute > 5n * power10(places) };
-  }
-  function needsReview(self, thirdParty) {
-    return compareScores(self, thirdParty)?.needsReview ?? null;
-  }
-
-  globalThis.ParkStandard = { groups, stages, levels, gapBands, evaluate, isValidScore: value => readScore(value) !== null, needsReview, compareScores };
+  globalThis.ParkStandard = {
+    groups, stages, levels, gapBands, evaluate: scores => evaluate(groups, scores),
+    isValidScore, needsReview, compareScores,
+  };
 })();
 </script><script>/* Original OpenFlowOne fieldwork suggestions. Standards reference: Annex A, table A.2.
    Source labels, observations, targets and numbers in sample are entirely fictional. */
