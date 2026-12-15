@@ -17,7 +17,6 @@ function save() {
  }
 }
 const numeric=(value)=>value.trim()===''?null:Number(value);
-function save(){try{localStorage.setItem(KEY,JSON.stringify(project));$('saveStatus').textContent='已保存在当前浏览器 · '+new Date().toLocaleTimeString('zh-CN');}catch(e){$('saveStatus').textContent='本机保存失败，请导出档案保存：'+e.message;}}
 function input(label,attrs,value,type='text'){return `<label>${label}<input type="${type}" ${attrs} value="${esc(value)}"></label>`;}
 function text(label,attrs,value){return `<label>${label}<textarea ${attrs}>${esc(value)}</textarea></label>`;}
 function quality(attrs,value){return `<label>证据状态<select ${attrs}>${['待核验','已核验','估计','演示'].map(v=>`<option${v===value?' selected':''}>${v}</option>`).join('')}</select></label>`;}

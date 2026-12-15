@@ -689,11 +689,44 @@
     .secondary-charts{grid-template-columns:1fr}
     .home-layer-grid{grid-template-columns:1fr}
     .feature-grid{grid-template-columns:1fr;padding:24px}
-    .hero-stats{grid-template-columns:repeat(2,1fr)}
+    .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
     .method-grid{grid-template-columns:repeat(3,1fr)}
     .role-grid{grid-template-columns:1fr 1fr}
     .credits{grid-template-columns:1fr}
     .hero h1.headline{font-size:32px}
+  }
+  @media (max-width:480px){
+    .hero{padding-inline:16px;overflow-wrap:anywhere}
+  }
+
+  /* Sandbox studio */
+  .studio-panel{margin:0 14px 14px;scroll-margin-top:calc(var(--topbar-h) + 10px)}
+  .studio-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+  .studio-dialog{color-scheme:dark;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:12px;width:min(720px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:20px;overflow:auto;overscroll-behavior:contain}
+  .studio-dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
+  .studio-drawer{inset:0 0 0 auto;margin:0;width:min(420px,100%);height:100dvh;max-height:none;border-radius:0;border-color:var(--accent);animation:studio-slide-in .2s ease-out}
+  @keyframes studio-slide-in{from{transform:translateX(100%)}to{transform:translateX(0)}}
+  .studio-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .studio-head h2{margin:0;color:var(--accent);font-size:19px}
+  .studio-dialog label,.studio-panel label{display:grid;gap:3px;margin-bottom:8px;min-width:0}
+  .studio-panel fieldset{min-width:0;margin:0;border:1px solid var(--line);border-radius:6px}
+  .studio-panel legend{color:var(--accent2)}
+  .studio-dialog :is(input,select,textarea),.studio-panel input{width:100%;min-width:0;padding:8px;border:1px solid var(--line);border-radius:6px;color:var(--txt);background:var(--card2);font:inherit;color-scheme:dark}
+  .studio-dialog textarea{resize:vertical}
+  .studio-resource{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .studio-results{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+  .studio-results table{width:100%;border-collapse:collapse;margin:10px 0;text-align:left}
+  .studio-results :is(th,td){padding:6px;border-bottom:1px solid var(--line)}
+  .studio-results thead th{color:var(--accent2)}
+  .studio-results tbody th{font-weight:500}
+  .studio-harmed{color:#fca5a5;font-weight:700}
+  .studio-dialog .btn:disabled{opacity:.5;cursor:not-allowed}
+  .lev .studio-ledger{color:var(--accent2);white-space:normal;padding:2px 4px;font-size:10px;flex:none}
+  .lev .v{overflow-wrap:anywhere;min-width:0}
+  @media (max-width:600px){
+    .studio-drawer{width:100%}
+    .studio-dialog{padding:14px}
+    .studio-results :is(th,td){padding:5px 3px}
   }
 </style>
 </head>
@@ -735,6 +768,8 @@
     <span class="sep" style="width:1px;height:20px;background:var(--line);margin:0 4px" role="separator" aria-orientation="vertical"></span>
     <button class="btn sm" id="btn_compare" title="切换 baseline 灰线" aria-label="切换基线对比视图" aria-pressed="true">📊 基线对比</button>
     <button class="btn sm gold" type="button" data-a4-brief>A4 一页纸简报</button>
+    <button class="btn sm gold" type="button" id="studio-battle-toggle" aria-controls="studio-battle" aria-expanded="false">⚔️ 双情景对战</button>
+    <button class="btn sm gold" type="button" data-studio-consensus aria-haspopup="dialog">🤝 共识汇总</button>
     <button class="btn sm danger" id="btn_reset_top" aria-label="重置全部 35 滑杆到默认值">↺ 重置</button>
   </div>
   <!-- En-ROADS 风格：始终在右上角显示的"招牌指标"徽章 -->
@@ -838,6 +873,29 @@
 
 <!-- ========== SANDBOX ========== -->
 <section id="sandbox" class="section">
+  <section id="studio-battle" class="panel studio-panel" aria-labelledby="studio-battle-heading" hidden>
+    <h2 id="studio-battle-heading" tabindex="-1">⚔️ 双情景对战</h2>
+    <div class="studio-actions">
+      <button class="btn sm" id="studio-save-A" type="button">保存当前为 A</button>
+      <button class="btn sm" id="studio-save-B" type="button">保存当前为 B</button>
+      <button class="btn sm gold" id="studio-load-pair" type="button">载入园区 C · M36 vs 数字飞轮</button>
+    </div>
+    <p class="hint" id="studio-battle-status" role="status"></p>
+    <p class="hint">静态差额，非因果预测。保存方案后填写资源需求，上限取自<a href="book-workbench.html" target="_blank" rel="noopener">五步法工作台</a>本地档案。</p>
+    <form class="studio-resource" id="studio-resource-form">
+      <fieldset id="studio-resources-A" disabled><legend>方案 A 资源需求</legend>
+        <label>预算（万元）<input name="A-budget" type="number" min="0" step="any"></label>
+        <label>周期（月）<input name="A-months" type="number" min="0" step="any"></label>
+        <label>人力（人月）<input name="A-staff" type="number" min="0" step="any"></label>
+      </fieldset>
+      <fieldset id="studio-resources-B" disabled><legend>方案 B 资源需求</legend>
+        <label>预算（万元）<input name="B-budget" type="number" min="0" step="any"></label>
+        <label>周期（月）<input name="B-months" type="number" min="0" step="any"></label>
+        <label>人力（人月）<input name="B-staff" type="number" min="0" step="any"></label>
+      </fieldset>
+    </form>
+    <div id="studio-battle-results" class="studio-results"></div>
+  </section>
 
   <!-- En-ROADS 风格情景库 (一键加载预设情景) -->
   <div class="scen-lib" role="toolbar" aria-label="预设情景库">
@@ -1160,6 +1218,7 @@
   <div class="container">
     <h1 class="page-title">🎭 工作坊指南 <span class="badge gold">4 小时 · 7 角色</span></h1>
     <p class="page-sub">参考 Climate Interactive 的 "Climate Action Simulation" 设计的多角色 4 小时工作坊。</p>
+    <p><button class="btn gold" type="button" data-studio-consensus aria-haspopup="dialog">🤝 共识汇总</button></p>
     <div class="panel" style="margin-bottom:14px">
       <h2>① 工作坊 4 小时议程</h2>
       <div class="agenda"><div class="time">0:00–0:30</div><div class="body"><b>引入（30 分钟）</b><br>主持人介绍园区背景、DTSI 概念、7 主体地图。给每位参与者发"角色卡"。讲解沙盘界面与滑杆含义。</div></div>
@@ -1469,11 +1528,51 @@
       </div>
     </div>
     <div class="modal-actions">
+      <button class="btn sm gold" type="button" id="studio-detail-evidence" data-studio-evidence aria-haspopup="dialog">📋 证据台账</button>
       <button class="btn sm" id="modal_lock_btn">🔒 锁定</button>
       <button class="btn sm primary" id="modal_apply">应用</button>
     </div>
   </div>
 </div>
+
+<dialog id="studio-drawer" class="studio-dialog studio-drawer" aria-labelledby="studio-drawer-title">
+  <div class="studio-head">
+    <h2 id="studio-drawer-title">📋 证据台账</h2>
+    <button class="iconbtn" type="button" data-studio-close aria-label="关闭证据台账">×</button>
+  </div>
+  <h3 id="studio-indicator"></h3>
+  <p class="hint">与五步法工作台共用本地档案。协商目标和情景滑杆分别保存。</p>
+  <form id="studio-evidence-form">
+    <label>原始值与单位<input name="raw" maxlength="20000" autofocus></label>
+    <label>来源<input name="source" maxlength="20000"></label>
+    <label>观测日期<input name="observedAt" type="date"></label>
+    <label>责任人<input name="owner" maxlength="20000"></label>
+    <label>换算说明<textarea name="method" rows="3" maxlength="20000"></textarea></label>
+    <label>证据质量<select name="quality"><option>待核验</option><option>已核验</option></select></label>
+    <label>协商目标值（%）<input name="target" type="number" min="0" max="100" step="any"></label>
+    <button class="btn primary" type="submit">保存证据与目标</button>
+    <p id="studio-evidence-status" class="hint" role="status"></p>
+  </form>
+</dialog>
+
+<dialog id="studio-consensus" class="studio-dialog" aria-labelledby="studio-consensus-title">
+  <div class="studio-head">
+    <h2 id="studio-consensus-title">🤝 7 人会议室 · 共识汇总</h2>
+    <button class="iconbtn" type="button" data-studio-close aria-label="关闭共识汇总">×</button>
+  </div>
+  <form id="studio-consensus-form">
+    <label for="studio-proposals">粘贴 2–7 条沙盘分享链接，每行一条</label>
+    <textarea id="studio-proposals" rows="4" spellcheck="false" autofocus></textarea>
+    <div class="studio-actions">
+      <button class="btn primary" type="submit">计算共识均值</button>
+      <button class="btn gold" id="studio-demo" type="button">载入 7 角色示范提案</button>
+    </div>
+  </form>
+  <p class="hint">35 项指标逐项等权平均，供会议继续协商。</p>
+  <p id="studio-consensus-status" class="hint" role="status"></p>
+  <div id="studio-consensus-results" class="studio-results"></div>
+  <div class="studio-actions"><button class="btn primary" id="studio-apply-mean" type="button" disabled>一键回灌沙盘</button></div>
+</dialog>
 
 <div class="toast" id="toast">复制成功</div>
 
@@ -1482,6 +1581,7 @@
 <script src="book-core.js"></script>
 <script src="portal-brief.js"></script>
 <script src="workspace-bus.js"></script>
+<script src="sandbox-studio.js"></script>
 <script>
 /* =========================================================================
    STAKEHOLDERS / INDICATORS / WEIGHTS — 论文表 6.1–6.7
@@ -1717,6 +1817,7 @@ function buildSandbox(){
       lev.innerHTML = `
         <div class="ln" data-info="${idc.desc.replace(/书稿第七章[，。]?/g,'').replace(/"/g,'&quot;')}">
           <span class="nm" title="点击查看详情·悬停看简介" tabindex="0" role="button" aria-label="${idc.name} — 点击查看详情卡">${idc.name}</span>
+          <button class="btn studio-ledger" type="button" data-studio-evidence="${idc.id}" aria-haspopup="dialog" aria-label="${idc.name} · 证据台账">📋 证据台账</button>
           <span class="wt" aria-label="主体内 AHP 权重 ${(idc.w*100).toFixed(1)}%">${(idc.w*100).toFixed(1)}%</span>
         </div>
         <div class="slot">
@@ -1770,7 +1871,13 @@ function syncSliders(){
   for(const st of STAKES) for(const idc of st.indicators){
     const inp = document.querySelector(`input[data-id="${idc.id}"]`);
     const vEl = document.getElementById('v_'+idc.id);
-    if(inp){ inp.value = state[idc.id]; }
+    if(inp){
+      const value = state[idc.id];
+      inp.step = Number.isInteger(value) ? '1' : 'any';
+      inp.value = value;
+      inp.setAttribute('aria-valuenow', String(value));
+      inp.setAttribute('aria-label', idc.name + ' 滑杆：当前 ' + value + ' 分（上限 100%）');
+    }
     if(vEl){ vEl.textContent = state[idc.id]; }
     const lockEl = document.querySelector(`.lock[data-id="${idc.id}"]`);
     if(lockEl){
@@ -1931,6 +2038,7 @@ function openModal(idc, st){
   mask.classList.add('show');
   mask.setAttribute('aria-hidden', 'false');
   document.getElementById('modal_title').textContent = idc.name;
+  document.getElementById('studio-detail-evidence').dataset.studioEvidence = idc.id;
   const tag = document.getElementById('modal_stake');
   tag.textContent = st.name + ' · 主体权重 ' + (st.stakeWeight*100).toFixed(1) + '%';
   tag.style.background = getCSS(st.color);
@@ -2020,6 +2128,7 @@ document.getElementById('modal_mask').addEventListener('keydown', e => {
   else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
 });
 document.addEventListener('keydown', e => {
+  if(document.querySelector('.studio-dialog[open]')) return;
   if(e.key==='Escape') closeModal();
   if((e.metaKey||e.ctrlKey) && e.key==='z'){ e.preventDefault(); undo(); }
   if((e.metaKey||e.ctrlKey) && (e.key==='y' || (e.shiftKey && e.key==='z'))){ e.preventDefault(); redo(); }
@@ -3204,6 +3313,17 @@ renderSurveyList();
    INIT
    ========================================================================= */
 buildSandbox();
+OpenFlowStudio.mount({
+  document,
+  readValues: readSandboxValues,
+  presets: {
+    A: {label: SCENARIOS['park-c-m36'].label, values: scenarioState(SCENARIOS['park-c-m36'])},
+    B: {label: SCENARIOS.flywheel.label, values: scenarioState(SCENARIOS.flywheel)},
+  },
+  applyMean: loadWorkspaceScenario,
+  notify: showToast,
+  shareBase: location.href,
+});
 buildWeightTables();
 buildRoleCards();
 routeFromHash(true);
