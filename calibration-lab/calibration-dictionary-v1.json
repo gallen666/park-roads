@@ -1,0 +1,1750 @@
+{
+  "schemaVersion": "calibration-dictionary-v1",
+  "bookWeightVersion": "book-20261018",
+  "contentSha256": "f7c7f3428629ba009ef1b8612927fa5421c0d20efead1eeb20d9084290e66d87",
+  "sources": {
+    "structure": "10月12日排版稿，附录 D.1–D.4（PDF 第272页）",
+    "indicatorWeights": "book-data.js（2026-10-18 作者确认修订）",
+    "researchDesign": "OpenFlowOne 三项待确认设计方案 D1（2026-10-18），结合 Phase 3-A 任务单的 D01–D05 裁决",
+    "hashCanonicalization": "SHA-256 over UTF-8 canonical JSON of all top-level fields except contentSha256. Recursively sort object keys by UTF-16 code units, preserve array order, use ECMAScript JSON.stringify scalar encoding, and omit whitespace and final newline."
+  },
+  "xflowFullModel": {
+    "mappingStatus": "awaiting_itemized_source",
+    "calibrationEnabled": false,
+    "sourceNote": "附录 D 列明总数、子模块与参数来源分组。可核对的排版稿未提供逐项表；槽位编号只用于跟踪待补条目。",
+    "months": 36,
+    "modules": [
+      "gov",
+      "asset",
+      "ops",
+      "biz",
+      "res",
+      "tal",
+      "com",
+      "cross_stakeholder"
+    ],
+    "states": [
+      {"slotId":"S-001","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-002","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-003","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-004","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-005","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-006","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-007","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-008","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-009","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-010","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-011","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-012","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-013","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-014","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-015","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-016","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-017","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-018","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-019","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-020","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-021","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-022","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-023","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-024","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-025","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-026","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-027","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-028","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-029","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-030","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-031","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-032","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-033","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-034","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-035","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-036","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-037","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-038","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-039","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-040","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-041","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-042","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-043","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-044","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-045","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-046","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"},
+      {"slotId":"S-047","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"initialValue":null,"range":null,"status":"pending_source_mapping"}
+    ],
+    "flows": [
+      {"slotId":"F-001","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-002","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-003","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-004","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-005","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-006","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-007","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-008","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-009","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-010","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-011","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-012","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-013","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-014","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-015","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-016","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-017","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-018","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-019","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-020","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-021","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-022","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-023","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-024","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-025","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-026","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-027","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-028","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-029","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-030","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-031","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-032","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-033","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-034","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-035","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-036","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-037","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-038","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-039","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-040","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-041","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-042","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-043","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-044","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-045","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-046","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-047","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-048","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-049","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-050","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-051","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-052","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-053","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-054","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-055","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-056","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-057","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-058","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-059","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-060","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-061","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-062","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"F-063","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"}
+    ],
+    "auxiliaries": [
+      {"slotId":"A-001","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-002","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-003","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-004","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-005","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-006","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-007","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-008","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-009","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-010","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-011","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-012","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-013","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-014","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-015","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-016","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-017","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-018","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-019","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-020","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-021","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-022","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-023","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-024","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-025","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-026","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-027","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-028","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-029","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-030","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-031","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-032","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-033","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-034","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-035","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-036","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-037","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-038","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-039","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-040","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-041","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-042","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-043","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-044","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-045","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-046","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-047","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-048","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-049","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-050","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-051","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-052","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-053","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-054","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-055","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-056","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-057","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-058","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-059","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-060","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-061","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-062","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-063","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-064","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-065","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-066","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-067","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-068","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-069","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-070","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-071","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-072","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-073","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-074","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-075","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-076","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-077","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-078","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-079","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-080","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-081","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-082","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-083","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-084","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-085","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-086","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-087","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-088","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-089","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-090","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-091","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-092","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-093","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-094","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-095","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-096","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-097","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-098","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-099","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-100","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-101","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-102","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-103","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-104","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-105","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-106","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-107","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-108","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-109","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-110","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-111","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"},
+      {"slotId":"A-112","name":null,"symbol":null,"module":null,"unit":null,"definition":null,"equation":null,"dependencies":null,"status":"pending_source_mapping"}
+    ],
+    "parameters": [
+      {"slotId":"P-001","group":"literature","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-002","group":"literature","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-003","group":"literature","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-004","group":"literature","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-005","group":"literature","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-006","group":"literature","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-007","group":"literature","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-008","group":"literature","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-009","group":"literature","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-010","group":"literature","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-011","group":"literature","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-012","group":"literature","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-013","group":"case_calibration","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-014","group":"case_calibration","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-015","group":"case_calibration","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-016","group":"case_calibration","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-017","group":"case_calibration","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-018","group":"case_calibration","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-019","group":"case_calibration","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-020","group":"case_calibration","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-021","group":"case_calibration","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-022","group":"case_calibration","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-023","group":"case_calibration","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-024","group":"case_calibration","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-025","group":"case_calibration","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-026","group":"case_calibration","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-027","group":"case_calibration","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-028","group":"case_calibration","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-029","group":"case_calibration","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-030","group":"case_calibration","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-031","group":"expert_judgment","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-032","group":"expert_judgment","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-033","group":"expert_judgment","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-034","group":"expert_judgment","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-035","group":"expert_judgment","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-036","group":"expert_judgment","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-037","group":"expert_judgment","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-038","group":"expert_judgment","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-039","group":"expert_judgment","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-040","group":"expert_judgment","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-041","group":"sensitivity_assumption","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-042","group":"sensitivity_assumption","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-043","group":"sensitivity_assumption","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-044","group":"sensitivity_assumption","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"},
+      {"slotId":"P-045","group":"sensitivity_assumption","name":null,"symbol":null,"unit":null,"source":null,"value":null,"uncertainty95":null,"status":"pending_calibration"}
+    ]
+  },
+  "xflowPrototype": {
+    "isFullModel": false,
+    "roles": [
+      "gov",
+      "asset",
+      "ops",
+      "biz",
+      "res",
+      "tal",
+      "com"
+    ],
+    "months": 36,
+    "timeSteps": [
+      0.25,
+      0.125
+    ],
+    "method": "explicit_euler",
+    "initialCondition": "M0 由调用方提供七方实际观测值（0–100），先保存再积分；滞后早于 M0 时沿用 M0。",
+    "assumptions": "目标、目标驱动系数、反馈强度与时滞均由调用方输入；样机使用聚合状态作为反馈代理。强度单位为百分点/月，目标驱动系数单位为每月，时滞为 0.25 月的整数倍。",
+    "feedbackDriver": "正向边使用滞后来源状态除以100。负向边使用滞后来源状态超出承载主体状态的正差除以100。反馈方向是研究假设，反向因果及外部冲击待核验。",
+    "stabilityComparison": "在两个步长的全部共同时间点、全部主体上取最大绝对差；无预设合格阈值。",
+    "edges": [
+      {
+        "id": "policy_operations",
+        "from": "gov",
+        "to": "ops",
+        "sign": 1,
+        "mechanism": "政策支持促进运营采用"
+      },
+      {
+        "id": "policy_adoption",
+        "from": "gov",
+        "to": "biz",
+        "sign": 1,
+        "mechanism": "政策支持促进企业采用"
+      },
+      {
+        "id": "adoption_performance",
+        "from": "biz",
+        "to": "asset",
+        "sign": 1,
+        "mechanism": "企业采用带动经济绩效"
+      },
+      {
+        "id": "skills_innovation",
+        "from": "tal",
+        "to": "res",
+        "sign": 1,
+        "mechanism": "员工技能促进创新"
+      },
+      {
+        "id": "innovation_demand",
+        "from": "res",
+        "to": "biz",
+        "sign": 1,
+        "mechanism": "创新带动企业需求"
+      },
+      {
+        "id": "demand_skills",
+        "from": "biz",
+        "to": "tal",
+        "sign": 1,
+        "mechanism": "企业需求带动技能投入"
+      },
+      {
+        "id": "participation_response",
+        "from": "com",
+        "to": "gov",
+        "sign": 1,
+        "mechanism": "居民体验和参与推动治理响应"
+      },
+      {
+        "id": "recruitment_congestion",
+        "from": "asset",
+        "capacity": "ops",
+        "to": "ops",
+        "sign": -1,
+        "mechanism": "招商超出运营承载时，拥挤拖累服务体验"
+      },
+      {
+        "id": "compliance_burden",
+        "from": "gov",
+        "capacity": "biz",
+        "to": "biz",
+        "sign": -1,
+        "mechanism": "合规要求超出企业承载时，成本压力抑制企业活力"
+      }
+    ]
+  },
+  "rules": {
+    "R1": "分子/分母×100，分母须大于零，适用于确认存在100%上限的比率。",
+    "R2": "输入同单位原值，或由分子/分母×100得到比率。按已签认固定锚点线性换算，逆向时反转。",
+    "R3": "非负计数或强度的分子先除以可比规模，再按固定锚点换算。",
+    "R4": "绩效量表均值按固定最低分、最高分换算。量表方向、构念和信效度由签认者核验。",
+    "R5": "按已签认子权重组合完整且同量纲的0–100子项。",
+    "R6": "带符号增量或净收益除以正的可比基期或成本后乘100，再按固定锚点换算。",
+    "boundaryPolicy": "保留原值及超界方向，换算结果原样返回。边界样例的锚点、子权重与观测值均为合成测试数据。"
+  },
+  "indicators": [
+    {
+      "roleId": "gov",
+      "roleName": "地方政府",
+      "roleWeight": 0.257,
+      "id": "gov_env",
+      "name": "数字经济发展环境指数",
+      "weight": 0.444,
+      "ruleType": "R5",
+      "direction": "positive",
+      "observation": "政策兑现率、数字公共服务办理时效及企业评价。",
+      "observationNotes": "多维组合；先核定子项及子权重，不能以政策数量代替成效。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 100,
+            "status": "signed_off"
+          },
+          "subWeights": {
+            "status": "signed_off",
+            "weights": {
+              "a": 0.3,
+              "b": 0.7
+            }
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"components": {"a": 0, "b": 0}}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"components": {"a": 100, "b": 100}}, "expected": {"rawValue": 100, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"components": {"a": 101, "b": 40}}, "expected": {"error": true}},
+          {"label": "缺子项权重", "specOverride": {"subWeights": null}, "input": {"components": {"a": 0, "b": 0}}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "gov",
+      "roleName": "地方政府",
+      "roleWeight": 0.257,
+      "id": "gov_inf",
+      "name": "数字基础设施建设指数",
+      "weight": 0.249,
+      "ruleType": "R1",
+      "direction": "positive",
+      "observation": "园区符合约定带宽/稳定性标准的可用点位数、应覆盖点位数。",
+      "observationNotes": "覆盖比率，技术合格标准先确认；投入金额另列。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 100,
+            "status": "signed_off"
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"numerator": 0, "denominator": 10}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"numerator": 10, "denominator": 10}, "expected": {"rawValue": 100, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"numerator": 11, "denominator": 10}, "expected": {"rawValue": 110, "boundary": "above"}},
+          {"label": "零分母", "input": {"numerator": 0, "denominator": 0}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "gov",
+      "roleName": "地方政府",
+      "roleWeight": 0.257,
+      "id": "gov_tal",
+      "name": "人才吸引和培养指数",
+      "weight": 0.152,
+      "ruleType": "R5",
+      "direction": "positive",
+      "observation": "引入/培养后留任的数字人才、约定目标与观察窗口。",
+      "observationNotes": "引进与培养分别统计，避免重复；目标达成度需固定基准。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 100,
+            "status": "signed_off"
+          },
+          "subWeights": {
+            "status": "signed_off",
+            "weights": {
+              "a": 0.3,
+              "b": 0.7
+            }
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"components": {"a": 0, "b": 0}}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"components": {"a": 100, "b": 100}}, "expected": {"rawValue": 100, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"components": {"a": 101, "b": 40}}, "expected": {"error": true}},
+          {"label": "缺子项权重", "specOverride": {"subWeights": null}, "input": {"components": {"a": 0, "b": 0}}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "gov",
+      "roleName": "地方政府",
+      "roleWeight": 0.257,
+      "id": "gov_eco",
+      "name": "数字经济生态体系指数",
+      "weight": 0.101,
+      "ruleType": "R5",
+      "direction": "positive",
+      "observation": "有效协作主体数、已落地合作项目、服务联动记录。",
+      "observationNotes": "多维组合；项目有效性、重复主体及组合权重待定。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 100,
+            "status": "signed_off"
+          },
+          "subWeights": {
+            "status": "signed_off",
+            "weights": {
+              "a": 0.3,
+              "b": 0.7
+            }
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"components": {"a": 0, "b": 0}}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"components": {"a": 100, "b": 100}}, "expected": {"rawValue": 100, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"components": {"a": 101, "b": 40}}, "expected": {"error": true}},
+          {"label": "缺子项权重", "specOverride": {"subWeights": null}, "input": {"components": {"a": 0, "b": 0}}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "gov",
+      "roleName": "地方政府",
+      "roleWeight": 0.257,
+      "id": "gov_inn",
+      "name": "创新与技术企业比例",
+      "weight": 0.054,
+      "ruleType": "R1",
+      "direction": "positive",
+      "observation": "符合公开口径的创新/技术企业数、同期入驻企业总数。",
+      "observationNotes": "分子资格与分母范围固定，迁入迁出同口径。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 100,
+            "status": "signed_off"
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"numerator": 0, "denominator": 10}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"numerator": 10, "denominator": 10}, "expected": {"rawValue": 100, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"numerator": 11, "denominator": 10}, "expected": {"rawValue": 110, "boundary": "above"}},
+          {"label": "零分母", "input": {"numerator": 0, "denominator": 0}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "asset",
+      "roleName": "资产持有方",
+      "roleWeight": 0.187,
+      "id": "a_appr",
+      "name": "资产增值率",
+      "weight": 0.561,
+      "ruleType": "R6",
+      "direction": "positive",
+      "observation": "同口径期初期末独立估值、改扩建/资本追加额。",
+      "observationNotes": "剔除资本追加并区分市场变化；增值率可为负，不直接截为0。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": -20,
+            "U": 120,
+            "status": "signed_off"
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"numerator": 0, "denominator": 5}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"numerator": 6, "denominator": 5}, "expected": {"rawValue": 120, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"numerator": -2, "denominator": 5}, "expected": {"rawValue": -40, "boundary": "below"}},
+          {"label": "零分母", "input": {"numerator": 1, "denominator": 0}, "expected": {"error": true}},
+          {"label": "负增长下界", "input": {"numerator": -1, "denominator": 5}, "expected": {"rawValue": -20, "boundary": "within"}}
+        ]
+      }
+    },
+    {
+      "roleId": "asset",
+      "roleName": "资产持有方",
+      "roleWeight": 0.187,
+      "id": "a_brnd",
+      "name": "品牌影响力指标",
+      "weight": 0.122,
+      "ruleType": "R4",
+      "direction": "positive",
+      "observation": "定期认知调查、认知与偏好、必要时独立品牌评估。",
+      "observationNotes": "潜变量量表，先做信效度；不得直接套用未经验证的租金溢价。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 4,
+            "status": "signed_off"
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"kind": "performance", "mean": 0}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"kind": "performance", "mean": 4}, "expected": {"rawValue": 4, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"kind": "performance", "mean": 5}, "expected": {"rawValue": 5, "boundary": "above"}},
+          {"label": "需求偏好", "input": {"kind": "preference", "mean": 2}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "asset",
+      "roleName": "资产持有方",
+      "roleWeight": 0.187,
+      "id": "a_roi",
+      "name": "投资回报率 ROI",
+      "weight": 0.117,
+      "ruleType": "R6",
+      "direction": "positive",
+      "observation": "数字化项目净收益与同周期全部成本。",
+      "observationNotes": "ROI可负且可超100%，须单独设映射锚点；零成本分母不得计算。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": -20,
+            "U": 120,
+            "status": "signed_off"
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"numerator": 0, "denominator": 5}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"numerator": 6, "denominator": 5}, "expected": {"rawValue": 120, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"numerator": -2, "denominator": 5}, "expected": {"rawValue": -40, "boundary": "below"}},
+          {"label": "零分母", "input": {"numerator": 1, "denominator": 0}, "expected": {"error": true}},
+          {"label": "负增长下界", "input": {"numerator": -1, "denominator": 5}, "expected": {"rawValue": -20, "boundary": "within"}}
+        ]
+      }
+    },
+    {
+      "roleId": "asset",
+      "roleName": "资产持有方",
+      "roleWeight": 0.187,
+      "id": "a_cost",
+      "name": "维护和运营成本比",
+      "weight": 0.108,
+      "ruleType": "R2",
+      "direction": "negative",
+      "observation": "可比面积/服务量下维护运营费用、收入或约定产出。",
+      "observationNotes": "成本比通常逆向，但须设置服务质量底线，防止减配提分。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 20,
+            "status": "signed_off"
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"numerator": 0, "denominator": 5}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"numerator": 1, "denominator": 5}, "expected": {"rawValue": 20, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"value": 25}, "expected": {"rawValue": 25, "boundary": "above"}},
+          {"label": "零分母", "input": {"numerator": 1, "denominator": 0}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "asset",
+      "roleName": "资产持有方",
+      "roleWeight": 0.187,
+      "id": "a_lease",
+      "name": "租赁率和租金水平",
+      "weight": 0.092,
+      "ruleType": "R5",
+      "direction": "positive",
+      "observation": "可出租面积、出租面积、同口径有效租金和市场参照。",
+      "observationNotes": "出租率与租金分开；二者组合及周期待定，防止租金单向激励。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 100,
+            "status": "signed_off"
+          },
+          "subWeights": {
+            "status": "signed_off",
+            "weights": {
+              "a": 0.3,
+              "b": 0.7
+            }
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"components": {"a": 0, "b": 0}}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"components": {"a": 100, "b": 100}}, "expected": {"rawValue": 100, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"components": {"a": 101, "b": 40}}, "expected": {"error": true}},
+          {"label": "缺子项权重", "specOverride": {"subWeights": null}, "input": {"components": {"a": 0, "b": 0}}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "ops",
+      "roleName": "园区运营方",
+      "roleWeight": 0.143,
+      "id": "o_sat",
+      "name": "数字化服务满意度",
+      "weight": 0.42,
+      "ruleType": "R4",
+      "direction": "positive",
+      "observation": "固定问卷、有效受访者数、抽样与非响应记录。",
+      "observationNotes": "满意度量表只对应本指标，不复制给其他四项。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 4,
+            "status": "signed_off"
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"kind": "performance", "mean": 0}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"kind": "performance", "mean": 4}, "expected": {"rawValue": 4, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"kind": "performance", "mean": 5}, "expected": {"rawValue": 5, "boundary": "above"}},
+          {"label": "需求偏好", "input": {"kind": "preference", "mean": 2}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "ops",
+      "roleName": "园区运营方",
+      "roleWeight": 0.143,
+      "id": "o_eff",
+      "name": "数字化运营效率提升率",
+      "weight": 0.267,
+      "ruleType": "R6",
+      "direction": "positive",
+      "observation": "工单办理时长、单位服务成本、基期与当期服务量。",
+      "observationNotes": "改善率需可比基期；基期为0无定义，须标缺失或另设口径。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": -20,
+            "U": 120,
+            "status": "signed_off"
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"numerator": 0, "denominator": 5}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"numerator": 6, "denominator": 5}, "expected": {"rawValue": 120, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"numerator": -2, "denominator": 5}, "expected": {"rawValue": -40, "boundary": "below"}},
+          {"label": "零分母", "input": {"numerator": 1, "denominator": 0}, "expected": {"error": true}},
+          {"label": "负增长下界", "input": {"numerator": -1, "denominator": 5}, "expected": {"rawValue": -20, "boundary": "within"}}
+        ]
+      }
+    },
+    {
+      "roleId": "ops",
+      "roleName": "园区运营方",
+      "roleWeight": 0.143,
+      "id": "o_inn",
+      "name": "数字化服务创新指数",
+      "weight": 0.16,
+      "ruleType": "R5",
+      "direction": "positive",
+      "observation": "新增有效服务、采用率、可核验产出。",
+      "observationNotes": "数量与质量分开；不得把上线次数等同成效。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 100,
+            "status": "signed_off"
+          },
+          "subWeights": {
+            "status": "signed_off",
+            "weights": {
+              "a": 0.3,
+              "b": 0.7
+            }
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"components": {"a": 0, "b": 0}}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"components": {"a": 100, "b": 100}}, "expected": {"rawValue": 100, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"components": {"a": 101, "b": 40}}, "expected": {"error": true}},
+          {"label": "缺子项权重", "specOverride": {"subWeights": null}, "input": {"components": {"a": 0, "b": 0}}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "ops",
+      "roleName": "园区运营方",
+      "roleWeight": 0.143,
+      "id": "o_net",
+      "name": "合作伙伴网络密度",
+      "weight": 0.09,
+      "ruleType": "R1",
+      "direction": "positive",
+      "observation": "有效合作关系数、可形成关系的同口径主体数。",
+      "observationNotes": "明确有向/无向图、网络边界和有效合作期；分母不混用。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 100,
+            "status": "signed_off"
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"numerator": 0, "denominator": 10}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"numerator": 10, "denominator": 10}, "expected": {"rawValue": 100, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"numerator": 11, "denominator": 10}, "expected": {"rawValue": 110, "boundary": "above"}},
+          {"label": "零分母", "input": {"numerator": 0, "denominator": 0}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "ops",
+      "roleName": "园区运营方",
+      "roleWeight": 0.143,
+      "id": "o_cov",
+      "name": "数字化应用覆盖率",
+      "weight": 0.063,
+      "ruleType": "R1",
+      "direction": "positive",
+      "observation": "已采用且满足活跃规则的应用/业务点位、应覆盖数。",
+      "observationNotes": "覆盖率；可用性/安全质量门槛另列，避免重复计权。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 100,
+            "status": "signed_off"
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"numerator": 0, "denominator": 10}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"numerator": 10, "denominator": 10}, "expected": {"rawValue": 100, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"numerator": 11, "denominator": 10}, "expected": {"rawValue": 110, "boundary": "above"}},
+          {"label": "零分母", "input": {"numerator": 0, "denominator": 0}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "biz",
+      "roleName": "入驻企业",
+      "roleWeight": 0.12,
+      "id": "b_dx",
+      "name": "数字化转型程度",
+      "weight": 0.377,
+      "ruleType": "R5",
+      "direction": "positive",
+      "observation": "企业层面的组织、流程、技术采用证据与抽样。",
+      "observationNotes": "多维成熟度量表；园区汇总按企业数或规模加权须先选定。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 100,
+            "status": "signed_off"
+          },
+          "subWeights": {
+            "status": "signed_off",
+            "weights": {
+              "a": 0.3,
+              "b": 0.7
+            }
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"components": {"a": 0, "b": 0}}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"components": {"a": 100, "b": 100}}, "expected": {"rawValue": 100, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"components": {"a": 101, "b": 40}}, "expected": {"error": true}},
+          {"label": "缺子项权重", "specOverride": {"subWeights": null}, "input": {"components": {"a": 0, "b": 0}}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "biz",
+      "roleName": "入驻企业",
+      "roleWeight": 0.12,
+      "id": "b_mk",
+      "name": "市场竞争力指数",
+      "weight": 0.221,
+      "ruleType": "R5",
+      "direction": "positive",
+      "observation": "可比营收/份额/生产率/客户留存与行业基准。",
+      "observationNotes": "经济周期及行业因素单列，不能把总增长都归因数字化。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 100,
+            "status": "signed_off"
+          },
+          "subWeights": {
+            "status": "signed_off",
+            "weights": {
+              "a": 0.3,
+              "b": 0.7
+            }
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"components": {"a": 0, "b": 0}}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"components": {"a": 100, "b": 100}}, "expected": {"rawValue": 100, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"components": {"a": 101, "b": 40}}, "expected": {"error": true}},
+          {"label": "缺子项权重", "specOverride": {"subWeights": null}, "input": {"components": {"a": 0, "b": 0}}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "biz",
+      "roleName": "入驻企业",
+      "roleWeight": 0.12,
+      "id": "b_inn",
+      "name": "数字化技术创新产出率",
+      "weight": 0.153,
+      "ruleType": "R3",
+      "direction": "positive",
+      "observation": "数字化新产品/专利转化/创新收入、研发或企业规模。",
+      "observationNotes": "确认何为产出率、分母及专利重复计数规则。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 5,
+            "status": "signed_off"
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"numerator": 0, "denominator": 2}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"numerator": 10, "denominator": 2}, "expected": {"rawValue": 5, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"numerator": 12, "denominator": 2}, "expected": {"rawValue": 6, "boundary": "above"}},
+          {"label": "零分母", "input": {"numerator": 1, "denominator": 0}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "biz",
+      "roleName": "入驻企业",
+      "roleWeight": 0.12,
+      "id": "b_cust",
+      "name": "客户体验满意度",
+      "weight": 0.15,
+      "ruleType": "R4",
+      "direction": "positive",
+      "observation": "固定客户体验问卷、样本结构及有效回答。",
+      "observationNotes": "量表转换与服务满意度分别建构，避免重复题项。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 4,
+            "status": "signed_off"
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"kind": "performance", "mean": 0}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"kind": "performance", "mean": 4}, "expected": {"rawValue": 4, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"kind": "performance", "mean": 5}, "expected": {"rawValue": 5, "boundary": "above"}},
+          {"label": "需求偏好", "input": {"kind": "preference", "mean": 2}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "biz",
+      "roleName": "入驻企业",
+      "roleWeight": 0.12,
+      "id": "b_skl",
+      "name": "员工数字化技能提升率",
+      "weight": 0.099,
+      "ruleType": "R6",
+      "direction": "positive",
+      "observation": "同一能力测试基期与当期、参训/全体员工范围。",
+      "observationNotes": "用可比能力测试提升，不用培训时长替代技能；基期0单列。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": -20,
+            "U": 120,
+            "status": "signed_off"
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"numerator": 0, "denominator": 5}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"numerator": 6, "denominator": 5}, "expected": {"rawValue": 120, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"numerator": -2, "denominator": 5}, "expected": {"rawValue": -40, "boundary": "below"}},
+          {"label": "零分母", "input": {"numerator": 1, "denominator": 0}, "expected": {"error": true}},
+          {"label": "负增长下界", "input": {"numerator": -1, "denominator": 5}, "expected": {"rawValue": -20, "boundary": "within"}}
+        ]
+      }
+    },
+    {
+      "roleId": "res",
+      "roleName": "科研院所",
+      "roleWeight": 0.11,
+      "id": "r_xfer",
+      "name": "科研成果转化率",
+      "weight": 0.484,
+      "ruleType": "R1",
+      "direction": "positive",
+      "observation": "观察期内已转化成果数、可转化成果基数。",
+      "observationNotes": "转化定义、成熟度和滞后窗口先定；存量成果不得重复算。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 100,
+            "status": "signed_off"
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"numerator": 0, "denominator": 10}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"numerator": 10, "denominator": 10}, "expected": {"rawValue": 100, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"numerator": 11, "denominator": 10}, "expected": {"rawValue": 110, "boundary": "above"}},
+          {"label": "零分母", "input": {"numerator": 0, "denominator": 0}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "res",
+      "roleName": "科研院所",
+      "roleWeight": 0.11,
+      "id": "r_iur",
+      "name": "产学研合作项目数量",
+      "weight": 0.221,
+      "ruleType": "R3",
+      "direction": "positive",
+      "observation": "已实质履约的产学研合作项目、合同及成果。",
+      "observationNotes": "绝对数量按固定锚点或规模强度映射；剔除重复与仅签约项目。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 5,
+            "status": "signed_off"
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"numerator": 0, "denominator": 2}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"numerator": 10, "denominator": 2}, "expected": {"rawValue": 5, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"numerator": 12, "denominator": 2}, "expected": {"rawValue": 6, "boundary": "above"}},
+          {"label": "零分母", "input": {"numerator": 1, "denominator": 0}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "res",
+      "roleName": "科研院所",
+      "roleWeight": 0.11,
+      "id": "r_aca",
+      "name": "学术影响力指数",
+      "weight": 0.156,
+      "ruleType": "R3",
+      "direction": "positive",
+      "observation": "领域归一化引用、成果质量与观察窗口。",
+      "observationNotes": "跨学科可比的质量指标；期刊影响因子不直接替代个体成果质量。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 5,
+            "status": "signed_off"
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"numerator": 0, "denominator": 2}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"numerator": 10, "denominator": 2}, "expected": {"rawValue": 5, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"numerator": 12, "denominator": 2}, "expected": {"rawValue": 6, "boundary": "above"}},
+          {"label": "零分母", "input": {"numerator": 1, "denominator": 0}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "res",
+      "roleName": "科研院所",
+      "roleWeight": 0.11,
+      "id": "r_inn",
+      "name": "数字化技术创新率",
+      "weight": 0.094,
+      "ruleType": "R1",
+      "direction": "positive",
+      "observation": "数字技术创新成果、研发基数与期间。",
+      "observationNotes": "“率”的分子分母先定；与成果转化及学术影响避免重复。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 100,
+            "status": "signed_off"
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"numerator": 0, "denominator": 10}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"numerator": 10, "denominator": 10}, "expected": {"rawValue": 100, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"numerator": 11, "denominator": 10}, "expected": {"rawValue": 110, "boundary": "above"}},
+          {"label": "零分母", "input": {"numerator": 0, "denominator": 0}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "res",
+      "roleName": "科研院所",
+      "roleWeight": 0.11,
+      "id": "r_tal",
+      "name": "人才培养贡献率",
+      "weight": 0.045,
+      "ruleType": "R1",
+      "direction": "positive",
+      "observation": "联合培养、就业/留任/能力变化与基数。",
+      "observationNotes": "机构贡献可追踪；避免多机构重复归功。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 100,
+            "status": "signed_off"
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"numerator": 0, "denominator": 10}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"numerator": 10, "denominator": 10}, "expected": {"rawValue": 100, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"numerator": 11, "denominator": 10}, "expected": {"rawValue": 110, "boundary": "above"}},
+          {"label": "零分母", "input": {"numerator": 0, "denominator": 0}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "tal",
+      "roleName": "入驻企业员工",
+      "roleWeight": 0.093,
+      "id": "t_skl",
+      "name": "技能提升与适应性",
+      "weight": 0.521,
+      "ruleType": "R5",
+      "direction": "positive",
+      "observation": "员工能力测试、岗位适应调查和结构变化。",
+      "observationNotes": "技能客观测试与适应性感知分开后组合，子权重待确认。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 100,
+            "status": "signed_off"
+          },
+          "subWeights": {
+            "status": "signed_off",
+            "weights": {
+              "a": 0.3,
+              "b": 0.7
+            }
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"components": {"a": 0, "b": 0}}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"components": {"a": 100, "b": 100}}, "expected": {"rawValue": 100, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"components": {"a": 101, "b": 40}}, "expected": {"error": true}},
+          {"label": "缺子项权重", "specOverride": {"subWeights": null}, "input": {"components": {"a": 0, "b": 0}}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "tal",
+      "roleName": "入驻企业员工",
+      "roleWeight": 0.093,
+      "id": "t_use",
+      "name": "数字化工具使用熟练度",
+      "weight": 0.238,
+      "ruleType": "R5",
+      "direction": "positive",
+      "observation": "标准任务的正确率、完成时间及工具可达性。",
+      "observationNotes": "标准化实操测试，不以登录频次替代熟练度。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 100,
+            "status": "signed_off"
+          },
+          "subWeights": {
+            "status": "signed_off",
+            "weights": {
+              "a": 0.3,
+              "b": 0.7
+            }
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"components": {"a": 0, "b": 0}}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"components": {"a": 100, "b": 100}}, "expected": {"rawValue": 100, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"components": {"a": 101, "b": 40}}, "expected": {"error": true}},
+          {"label": "缺子项权重", "specOverride": {"subWeights": null}, "input": {"components": {"a": 0, "b": 0}}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "tal",
+      "roleName": "入驻企业员工",
+      "roleWeight": 0.093,
+      "id": "t_sat",
+      "name": "工作满意度与效率提升",
+      "weight": 0.114,
+      "ruleType": "R5",
+      "direction": "positive",
+      "observation": "匿名工作满意度、可比任务生产率。",
+      "observationNotes": "两个维度分别测量后组合；工作强度与权益单列防止误激励。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 100,
+            "status": "signed_off"
+          },
+          "subWeights": {
+            "status": "signed_off",
+            "weights": {
+              "a": 0.3,
+              "b": 0.7
+            }
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"components": {"a": 0, "b": 0}}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"components": {"a": 100, "b": 100}}, "expected": {"rawValue": 100, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"components": {"a": 101, "b": 40}}, "expected": {"error": true}},
+          {"label": "缺子项权重", "specOverride": {"subWeights": null}, "input": {"components": {"a": 0, "b": 0}}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "tal",
+      "roleName": "入驻企业员工",
+      "roleWeight": 0.093,
+      "id": "t_inn",
+      "name": "数字化创新参与度指数",
+      "weight": 0.079,
+      "ruleType": "R1",
+      "direction": "positive",
+      "observation": "有实质贡献的员工人数/参与活动、全体合格员工数。",
+      "observationNotes": "机会均等及有效参与定义固定，人数与次数不混加。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 100,
+            "status": "signed_off"
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"numerator": 0, "denominator": 10}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"numerator": 10, "denominator": 10}, "expected": {"rawValue": 100, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"numerator": 11, "denominator": 10}, "expected": {"rawValue": 110, "boundary": "above"}},
+          {"label": "零分母", "input": {"numerator": 0, "denominator": 0}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "tal",
+      "roleName": "入驻企业员工",
+      "roleWeight": 0.093,
+      "id": "t_dev",
+      "name": "职业发展机会感知指数",
+      "weight": 0.048,
+      "ruleType": "R4",
+      "direction": "positive",
+      "observation": "匿名职业机会感知量表与实际晋升/转岗记录。",
+      "observationNotes": "感知与事实分别呈现，量表需核验，不能把高期待当已兑现。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 4,
+            "status": "signed_off"
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"kind": "performance", "mean": 0}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"kind": "performance", "mean": 4}, "expected": {"rawValue": 4, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"kind": "performance", "mean": 5}, "expected": {"rawValue": 5, "boundary": "above"}},
+          {"label": "需求偏好", "input": {"kind": "preference", "mean": 2}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "com",
+      "roleName": "周边居民",
+      "roleWeight": 0.09,
+      "id": "c_acc",
+      "name": "数字化服务接入度指数",
+      "weight": 0.503,
+      "ruleType": "R1",
+      "direction": "positive",
+      "observation": "符合可达/可负担/无障碍标准的服务接入人数、目标居民数。",
+      "observationNotes": "接入资格与边界先定；不能仅以平台注册替代可用性。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 100,
+            "status": "signed_off"
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"numerator": 0, "denominator": 10}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"numerator": 10, "denominator": 10}, "expected": {"rawValue": 100, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"numerator": 11, "denominator": 10}, "expected": {"rawValue": 110, "boundary": "above"}},
+          {"label": "零分母", "input": {"numerator": 0, "denominator": 0}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "com",
+      "roleName": "周边居民",
+      "roleWeight": 0.09,
+      "id": "c_qol",
+      "name": "生活质量提升指数",
+      "weight": 0.254,
+      "ruleType": "R5",
+      "direction": "positive",
+      "observation": "居民健康、便利、环境与生活质量可比问卷/统计。",
+      "observationNotes": "多维结果，基期及子权重先定；公开环境指标不能代替个人感知。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 100,
+            "status": "signed_off"
+          },
+          "subWeights": {
+            "status": "signed_off",
+            "weights": {
+              "a": 0.3,
+              "b": 0.7
+            }
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"components": {"a": 0, "b": 0}}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"components": {"a": 100, "b": 100}}, "expected": {"rawValue": 100, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"components": {"a": 101, "b": 40}}, "expected": {"error": true}},
+          {"label": "缺子项权重", "specOverride": {"subWeights": null}, "input": {"components": {"a": 0, "b": 0}}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "com",
+      "roleName": "周边居民",
+      "roleWeight": 0.09,
+      "id": "c_eng",
+      "name": "社区互动与参与度指数",
+      "weight": 0.137,
+      "ruleType": "R1",
+      "direction": "positive",
+      "observation": "有效参与人数、目标人口、代表性与参与质量。",
+      "observationNotes": "不以互动点击量替代治理参与，保留弱势群体覆盖记录。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 100,
+            "status": "signed_off"
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"numerator": 0, "denominator": 10}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"numerator": 10, "denominator": 10}, "expected": {"rawValue": 100, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"numerator": 11, "denominator": 10}, "expected": {"rawValue": 110, "boundary": "above"}},
+          {"label": "零分母", "input": {"numerator": 0, "denominator": 0}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "com",
+      "roleName": "周边居民",
+      "roleWeight": 0.09,
+      "id": "c_inc",
+      "name": "社会包容度指数",
+      "weight": 0.064,
+      "ruleType": "R5",
+      "direction": "positive",
+      "observation": "群体间接入/服务差距、无障碍和弱势群体覆盖。",
+      "observationNotes": "差距通常逆向，覆盖正向；群体定义与隐私保护先定。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 100,
+            "status": "signed_off"
+          },
+          "subWeights": {
+            "status": "signed_off",
+            "weights": {
+              "a": 0.3,
+              "b": 0.7
+            }
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"components": {"a": 0, "b": 0}}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"components": {"a": 100, "b": 100}}, "expected": {"rawValue": 100, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"components": {"a": 101, "b": 40}}, "expected": {"error": true}},
+          {"label": "缺子项权重", "specOverride": {"subWeights": null}, "input": {"components": {"a": 0, "b": 0}}, "expected": {"error": true}}
+        ]
+      }
+    },
+    {
+      "roleId": "com",
+      "roleName": "周边居民",
+      "roleWeight": 0.09,
+      "id": "c_saf",
+      "name": "公共安全度指数",
+      "weight": 0.042,
+      "ruleType": "R5",
+      "direction": "positive",
+      "observation": "可比人口下安全事件、损失、响应及居民安全感。",
+      "observationNotes": "事件率逆向、响应与感知分列；“零报案”不自动100%，须核验漏报。",
+      "anchors": {
+        "L": null,
+        "U": null,
+        "status": "pending_calibration"
+      },
+      "subWeights": null,
+      "boundaryExamples": {
+        "synthetic": true,
+        "testSpec": {
+          "anchors": {
+            "L": 0,
+            "U": 100,
+            "status": "signed_off"
+          },
+          "subWeights": {
+            "status": "signed_off",
+            "weights": {
+              "a": 0.3,
+              "b": 0.7
+            }
+          }
+        },
+        "cases": [
+          {"label": "零值或下界", "input": {"components": {"a": 0, "b": 0}}, "expected": {"rawValue": 0, "boundary": "within"}},
+          {"label": "上界", "input": {"components": {"a": 100, "b": 100}}, "expected": {"rawValue": 100, "boundary": "within"}},
+          {"label": "缺失", "input": {}, "expected": {"error": true}},
+          {"label": "异常值", "input": {"components": {"a": 101, "b": 40}}, "expected": {"error": true}},
+          {"label": "缺子项权重", "specOverride": {"subWeights": null}, "input": {"components": {"a": 0, "b": 0}}, "expected": {"error": true}}
+        ]
+      }
+    }
+  ],
+  "planA": {
+    "referenceBounds": [
+      45,
+      60
+    ],
+    "referenceUse": "仅作书稿分析参照；等级边界须由独立样本支持，经留出样本检验。",
+    "activeLevels": null,
+    "perturbations": [
+      -2,
+      -1,
+      1,
+      2
+    ],
+    "bottomLines": {
+      "missingFilledWith50": "缺失不补50。",
+      "preferenceUsedAsPerformance": "不将需求偏好折成绩效。",
+      "certificationRequested": "未具备证据与独立复核前不作认证。"
+    },
+    "minimumSafeguards": {
+      "dataComplete": "数据完整",
+      "evidenceVerified": "证据达到明确要求并经核验",
+      "residentRightsProtected": "居民权益具备无重大缺陷的证据",
+      "employeeRightsProtected": "员工权益具备无重大缺陷的证据",
+      "privacyAndSafetyProtected": "隐私与安全具备无重大缺陷的证据",
+      "independentlyReviewed": "已完成独立复核",
+      "conflictsDisclosed": "已披露利益冲突"
+    }
+  }
+}
