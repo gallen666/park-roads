@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>开放校准实验室 · Park-ROADS</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #091321;
+      --surface: #111f31;
+      --text: #edf2fa;
+      --muted: #b5c4d6;
+      --line: #344760;
+      --gold: #f0cf86;
+      font-family: system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--text); line-height: 1.6; }
+    .notice {
+      position: sticky; top: 0; z-index: 1; margin: 0; padding: .55rem 1rem;
+      background: var(--gold); color: #172236; text-align: center; font-weight: 750;
+    }
+    main { width: min(68rem, calc(100% - 2rem)); margin: 2.2rem auto 4rem; }
+    h1, h2 { line-height: 1.25; }
+    h1 { font-size: clamp(2rem, 5vw, 3.1rem); margin: .8rem 0 1rem; }
+    h2 { margin: 0 0 .6rem; font-size: 1.4rem; }
+    a, .hash { color: var(--gold); }
+    a { text-underline-offset: .2em; }
+    .hash { overflow-wrap: anywhere; }
+    .section-note { color: var(--muted); margin: .45rem 0 1rem; }
+    .card { margin-top: 1.3rem; padding: clamp(1rem, 3vw, 1.7rem); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    .counts { display: grid; gap: .65rem; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); margin-bottom: 0; }
+    .counts div { padding: .55rem .8rem; border: 1px solid var(--line); border-radius: 6px; }
+    dt { color: var(--muted); }
+    dd { margin: .1rem 0 0; color: var(--gold); font-size: 1.35rem; }
+    label, summary { font-weight: 650; }
+    textarea, select, input[type="number"], pre {
+      width: 100%; min-width: 0; margin: .35rem 0 .75rem; background: var(--background); color: var(--text);
+      border: 1px solid var(--line); border-radius: 6px; padding: .7rem;
+    }
+    textarea, pre, code { font: .88rem/1.5 ui-monospace, monospace; }
+    textarea { resize: vertical; }
+    select, input, button { font: inherit; }
+    pre { max-height: 24rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+    button {
+      padding: .55rem .9rem; border: 1px solid var(--gold); border-radius: 6px;
+      background: var(--gold); color: #172236; font-weight: 700; cursor: pointer;
+    }
+    :focus-visible { outline: 2px solid #a2d1ff; outline-offset: 3px; }
+    fieldset { min-width: 0; margin: .6rem 0 1rem; padding: .6rem .9rem; border: 1px solid var(--line); }
+    fieldset label { display: block; font-weight: 400; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); gap: 1rem; }
+    .result { margin: .55rem 0; color: var(--gold); }
+    summary { cursor: pointer; margin: .75rem 0 .45rem; }
+  </style>
+  <script src="calibration-engine.js" defer></script>
+  <script src="calibration-lab.js" defer></script>
+</head>
+<body>
+  <p class="notice">研究草稿 · 非预测 · 非评级</p>
+  <main>
+    <a href="../book-design.html">← 模型与评价说明</a>
+    <h1>开放校准实验室</h1>
+    <p class="section-note">查阅书稿结构、试算七方反馈、核对指标换算及方案 A 的证据条件。</p>
+    <p><a href="calibration-dictionary-v1.json" download>下载共享字典 JSON</a></p>
+    <p id="dictionary-status" role="status">正在核验字典 SHA-256…</p>
+    <noscript><p>启用 JavaScript 可进行字典校验和本页试算。</p></noscript>
+
+    <section class="card" aria-labelledby="structure-heading">
+      <h2 id="structure-heading">X-Flow 完整模型结构</h2>
+      <p class="section-note">附录 D 列明总数与分组。逐项变量定义和参数来源待补齐，目前按槽登记。</p>
+      <dl class="counts" id="structure-counts"></dl>
+      <p id="parameter-groups" class="section-note"></p>
+    </section>
+
+    <section class="card" aria-labelledby="prototype-heading">
+      <h2 id="prototype-heading">七方研究样机</h2>
+      <p class="section-note">填写七方实测 M0（0–100）和显式情景假设。两次欧拉积分均覆盖 36 个月，比较 0.25 与 0.125 月步长的轨迹差。</p>
+      <form id="prototype">
+        <fieldset disabled>
+          <legend>样机输入</legend>
+          <div class="grid">
+            <label for="m0">实测 M0（JSON）
+              <textarea id="m0" rows="10" required spellcheck="false"></textarea>
+            </label>
+            <label for="prototype-config">人工目标与反馈假设（JSON）
+              <textarea id="prototype-config" rows="10" required spellcheck="false"></textarea>
+            </label>
+          </div>
+          <button type="submit">运行双步长试算</button>
+        </fieldset>
+      </form>
+      <details><summary>查看反馈路径</summary><ul id="feedback-edges"></ul></details>
+      <p class="result" id="prototype-result" role="status"></p>
+      <details id="trajectory" hidden><summary>查看两次过程轨迹</summary><pre tabindex="0"></pre></details>
+    </section>
+
+    <section class="card" aria-labelledby="indicator-heading">
+      <h2 id="indicator-heading">35 项指标换算</h2>
+      <p class="section-note">字典中的锚点与子权重均待校准。已签认的配置可在当前试算中录入，结果保留原值和超界方向。</p>
+      <form id="indicator">
+        <fieldset disabled>
+          <legend>换算输入</legend>
+          <label for="indicator-id">指标</label>
+          <select id="indicator-id"></select>
+          <p id="indicator-definition"></p>
+          <p id="rule-definition" class="section-note"></p>
+          <div class="grid">
+            <label for="indicator-spec">锚点与子权重（JSON）
+              <textarea id="indicator-spec" rows="8" required spellcheck="false"></textarea>
+            </label>
+            <label for="indicator-input">观测（JSON）
+              <textarea id="indicator-input" rows="8" required spellcheck="false"></textarea>
+            </label>
+          </div>
+          <button type="submit">试算换算</button>
+        </fieldset>
+      </form>
+      <p class="result" id="indicator-result" role="status"></p>
+      <pre id="conversion" hidden tabindex="0"></pre>
+      <details><summary>查看合成边界样例</summary><pre id="boundary-examples" tabindex="0"></pre></details>
+    </section>
+
+    <section class="card" aria-labelledby="plan-heading">
+      <h2 id="plan-heading">方案 A · 证据条件与参考界</h2>
+      <p class="section-note" id="plan-reference"></p>
+      <ul id="bottom-lines"></ul>
+      <form id="plan">
+        <fieldset disabled>
+          <legend>输入待检验条件</legend>
+          <label for="plan-value">用于参考界检验的未舍入值（0–100）</label>
+          <input id="plan-value" type="number" min="0" max="100" step="any" required>
+          <div id="safeguards"></div>
+          <label><input type="checkbox" id="confirm-bottom-lines"> 我已核对并遵守上列三条底线。</label>
+          <p><button type="submit">检查条件与边界扰动</button></p>
+        </fieldset>
+      </form>
+      <p class="result" id="plan-result" role="status"></p>
+      <pre id="plan-checks" hidden tabindex="0"></pre>
+    </section>
+  </main>
+</body>
+</html>
