@@ -29,7 +29,8 @@
   function searchOp(reset=false) {
     if(reset)limit=6;
     const feed=window.OpenFlowFeed||{};
-    const all=merge(base.opportunities,feed.opportunities||[]);
+    const international=window.OpenFlowInternational;
+    const all=merge(base.opportunities,[...(international?.opportunities||[]),...(feed.opportunities||[])]);
     opts($('op-region'),all.map(row=>row.market));
     const words=$('op-query').value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
     const rows=all.filter(row=>{
@@ -38,7 +39,7 @@
     });
     const slot=$('op-list');slot.replaceChildren();
     const date=feed.updated?String(feed.updated).slice(0,10):'';
-    $('op-count').textContent='当前筛选 '+rows.length+' 条。跨市场机会逐条核对来源'+(date?'，英国采购数据最近刷新于 '+date:'')+'。有效期及补遗以原文为准。';
+    $('op-count').textContent='当前筛选 '+rows.length+' 条。跨市场机会逐条核对来源'+(date?'，英国采购数据最近刷新于 '+date:'')+(international?'，国际数据最近刷新于 '+international.updated.slice(0,10):'，国际数据暂用精选记录')+'。有效期及补遗以原文为准。';
     for(const row of rows.slice(0,limit)){
       const article=node('article',null,'op'),copy=node('div'),actions=node('p',null,'policy');
       copy.append(node('span',[row.country||row.market,channels[row.channel]||'采购公告',row.sector].filter(Boolean).join(' · '),'meta'),node('h3',row.title),node('p',row.buyer),node('p',row.description));

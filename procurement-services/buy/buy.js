@@ -154,7 +154,7 @@
   const request = () => ({...valueMap($('request')),publicCandidates:[...picked.values()]});
   function refreshSources() {
     const r = request();
-    const {candidates,directories} = sourcingOptions(r,marketData);
+    const {candidates,directories} = sourcingOptions(r,{...marketData,suppliers:[...(marketData.suppliers||[]),...(window.OpenFlowInternational?.suppliers||[])]});
     const cards=$('supplier-cards'), directoryBox=$('source-directories');
     cards.replaceChildren(); directoryBox.replaceChildren();
     const status=$('source-status');
@@ -165,7 +165,7 @@
       const card=make('article',''); card.className='supplier-card';
       card.append(make('p',item.country+' · '+item.market),make('h3',item.name),make('strong',item.product),make('p',item.description));
       const source=make('a','查看产品或合作原文'); source.href=item.url; source.target='_blank';source.rel='noopener noreferrer';
-      const date=make('small','资料核对 '+item.verified);
+      const date=make('small','资料核对 '+item.verified+(item.deadline?' · 合作信息有效至 '+item.deadline:''));
       const actions=make('div','');actions.className='controls';
       const select=make('button',picked.has(item.id)?'移出寻源委托':'加入寻源委托');
       select.type='button';select.className='secondary';select.setAttribute('aria-pressed',String(picked.has(item.id)));
@@ -332,5 +332,6 @@
     try { await navigator.clipboard.writeText(draftInput.value); $('draft-status').textContent='正文已复制。'; }
     catch { draftInput.focus(); draftInput.select(); $('draft-status').textContent='已选中正文，请使用设备的复制功能。'; }
   });
+  document.addEventListener('trade:markets-updated',refreshSources);
   addOffer(); addOffer(); refreshSources();
 })();

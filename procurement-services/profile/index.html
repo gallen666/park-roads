@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#103b3a">
+  <title>企业供需档案 · 每日贸易匹配｜OpenFlowOne</title>
+  <meta name="description" content="一次登记园区企业供应的产品和需要采购的货物，委托 OpenFlowOne 每日筛选海外买家需求与货源。">
+  <link rel="canonical" href="https://openflowone.hk/procurement-services/profile/">
+  <link rel="stylesheet" href="../trade.css">
+  <link rel="stylesheet" href="./profile.css">
+  <script defer src="./profile.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳至企业供需档案</a>
+<header><div class="wrap mast"><a class="brand" href="/"><i aria-hidden="true">O</i>OpenFlowOne</a><nav aria-label="全球贸易服务"><a href="../">全球贸易首页</a><a href="../buy/">买全球</a><a href="../sell/">卖全球</a></nav></div></header>
+<main id="main">
+  <section class="profile-intro"><div class="profile-wrap"><p class="kicker">园区企业全球贸易服务</p>
+    <h1>企业供需档案</h1><p>填一次你能供应的产品、需要采购的货物和目标市场。OpenFlowOne 每天筛选公开买家需求与供货信息，经办人核对后，通过你留下的业务邮箱跟进。</p>
+  </div></section>
+  <div class="profile-wrap">
+    <form id="profile-form">
+      <fieldset class="contact-fields"><legend>企业与联系人</legend>
+        <div class="profile-grid"><label>企业名称<input name="company" required autocomplete="organization" maxlength="100"></label>
+        <label>业务联系邮箱<input name="email" type="email" required autocomplete="email" maxlength="254"></label><label>企业主体所在国家或地区 <small>选填</small><input name="homeCountry" maxlength="100" placeholder="用于核对合作方地域要求，例如 中国"></label></div>
+      </fieldset>
+      <p class="guidance" id="product-help">至少填写一个方向。每行写一种具体产品，可同时填写中英文名称。</p>
+      <div class="profile-grid directions">
+        <fieldset><legend>我能卖什么</legend>
+          <label>供应的产品或服务<textarea name="sells" rows="3" maxlength="400" aria-describedby="product-help" placeholder="例如 真空包装机 / vacuum packaging machine"></textarea></label>
+          <label>目标买家市场 <small>选填</small><input name="sellMarkets" maxlength="240" placeholder="例如 斯洛文尼亚、荷兰"></label>
+          <label>供货条件 <small>选填，经办人核对</small><textarea name="sellTerms" rows="2" maxlength="480" placeholder="产能、交期、认证或售后能力"></textarea></label>
+        </fieldset>
+        <fieldset><legend>我需要买什么</legend>
+          <label>想采购的产品或材料<textarea name="buys" rows="3" maxlength="400" aria-describedby="product-help" placeholder="例如 再生塑料颗粒 / recycled plastic granules"></textarea></label>
+          <label>意向货源市场 <small>选填</small><input name="buyMarkets" maxlength="240" placeholder="例如 德国、波兰"></label>
+          <label>采购条件 <small>选填，经办人核对</small><textarea name="buyTerms" rows="2" maxlength="480" placeholder="规格、数量、期望交期或验收要求"></textarea></label>
+        </fieldset>
+      </div>
+      <fieldset class="confirm"><legend>确认提交</legend>
+        <label class="consent"><input name="consent" type="checkbox" required><span>我同意 OpenFlowOne 保存这份档案，持续进行贸易匹配，并由经营团队按业务邮箱联系我。我已阅读<a href="/privacy/#trade-matching" target="_blank" rel="noopener">资料使用说明</a>。</span></label>
+        <p>你可以凭档案编号请求更正或停止匹配。请只填写适合业务对接的资料。</p>
+        <button class="submit-profile" type="submit">建立档案，开始每日匹配</button>
+      </fieldset>
+    </form>
+    <section id="profile-receipt" hidden aria-labelledby="receipt-title" tabindex="-1"><p class="kicker">企业供需档案</p><h2 id="receipt-title">档案已建立</h2><p>请保存档案编号 <strong id="receipt-number"></strong>。经营团队将在每日筛选后核对值得跟进的机会。需要调整产品、市场或停止匹配时，可提供编号<a href="/contact/">联系 OpenFlowOne</a>。</p><a href="../">返回全球贸易首页</a></section>
+    <p id="profile-status" role="status" aria-live="polite"></p>
+    <noscript><p>请启用 JavaScript 提交档案，也可<a href="/contact/">联系 OpenFlowOne</a>。</p></noscript>
+  </div>
+</main>
+<footer><div class="wrap"><a class="brand" href="/">OpenFlowOne</a><a href="../">全球贸易服务</a><a href="/privacy/#trade-matching">资料使用说明</a></div></footer>
+</body></html>
