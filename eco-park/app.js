@@ -575,4 +575,9 @@
     });
   }
   activate();
+  // Enable archive navigation after bindings and incoming scope restoration are complete.
+  const scopeForm=$('context-form');
+  for (const control of scopeForm.elements) control.disabled=false;
+  scopeForm.removeAttribute('aria-busy');
+  for (const link of document.querySelectorAll('[data-scope-link]')) link.removeAttribute('inert');
 })();

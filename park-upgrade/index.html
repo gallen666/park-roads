@@ -9,15 +9,15 @@
 <script src="../park-evidence.js" defer></script><script src="../eco-park/engine.js" defer></script><script src="../park-standard/indicators.js" defer></script><script src="./core.js" defer></script><script src="./app.js" defer></script>
 </head>
 <body><a href="#main" class="skip">跳到评估工作台</a>
-<header class="mast"><div class="wrap mast-in"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">O</span>OpenFlowOne</a><nav aria-label="网站导航"><a href="/">官网首页</a><a href="./guide.html">工具使用说明</a><a data-transfer href="/park-standard/#assessment">七方 35 项自评</a><a data-transfer href="/eco-park/#setup">51 项绿色专项</a></nav></div></header>
+<header class="mast"><div class="wrap mast-in"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">O</span>OpenFlowOne</a><nav aria-label="网站导航"><a href="/">官网首页</a><a href="./guide.html">工具使用说明</a><a data-transfer inert href="/park-standard/#assessment">七方 35 项自评</a><a data-transfer inert href="/eco-park/#setup">51 项绿色专项</a></nav></div></header>
 <main id="main" class="wrap">
 <section class="intro">
 <div><p class="kicker"><span></span>园区评估工作台</p><h1>产业园区数字化转型<br><em>升级评估工具</em></h1><p class="lead">选择一项实际业务，记录转型前后的业务指标，核验数字化能力，并跟踪整改成效。</p><div class="actions"><a class="btn primary" id="up-start" href="#project">开始评估 <span aria-hidden="true">↓</span></a><a class="btn" href="./guide.html">阅读使用说明 <span aria-hidden="true">↗</span></a></div></div>
 <div class="overview" aria-label="当前场景概览"><div class="overview-head"><span class="pulse"></span>当前场景概览</div><div class="overview-grid"><div><span>场景能力覆盖率</span><strong id="up-head-rate">—</strong><small id="up-head-count">尚未选择场景</small></div><div><span>整改任务</span><strong id="up-head-tasks">—</strong><small id="up-head-closed">尚未选择场景</small></div></div><div class="overview-foot" id="up-head-metric">创建场景后查看实绩比较。</div></div>
 </section>
 <section id="project" class="panel project">
-<div class="sec-heading"><div><h2>园区与业务场景</h2><p>在同一浏览器按园区名称和评估期间保存，并与园区自评共用证据索引。</p></div><span id="up-save" role="status">当前浏览器</span></div>
-<form id="up-scope-form" class="row scope"><label>园区名称<input id="up-park" maxlength="120" required placeholder="输入园区全称"></label><label>评估期间<input id="up-period" maxlength="120" required placeholder="例如 2026 年第四季度"></label><button type="submit" id="up-load" class="btn">打开园区档案</button></form>
+<div class="sec-heading"><div><h2>园区与业务场景</h2><p>在同一浏览器按园区名称和评估期间保存，并与园区自评共用证据索引。</p></div><span id="up-save" role="status">正在载入园区档案…</span></div>
+<form id="up-scope-form" aria-busy="true" class="row scope"><label>园区名称<input id="up-park" disabled maxlength="120" required placeholder="输入园区全称"></label><label>评估期间<input id="up-period" disabled maxlength="120" required placeholder="例如 2026 年第四季度"></label><button type="submit" id="up-load" disabled class="btn">打开园区档案</button></form>
 <p id="up-scope-label" class="hint">先打开园区档案，再创建或切换业务场景。</p>
 <div id="up-manager" hidden><div class="row scenes"><label>已保存的场景<select id="up-scenes"></select></label><form id="up-create-form"><label>新业务场景名称<input id="up-name" maxlength="180" required placeholder="例如 企业诉求办理"></label><button type="submit" class="btn" id="up-add">创建场景</button></form></div></div>
 </section>
@@ -28,5 +28,5 @@
 <section class="panel work-panel" id="up-body" aria-label="当前工作区"></section>
 </section>
 <noscript><p>请启用浏览器 JavaScript 以打开自评工作台。</p></noscript>
-</main><footer class="wrap footer"><span>OpenFlowOne · 园区数字化转型</span><a href="./guide.html">使用说明</a><a data-transfer href="/park-standard/#assessment">七方 35 项自评</a><a data-transfer href="/eco-park/#setup">生态绩效专项</a></footer>
+</main><footer class="wrap footer"><span>OpenFlowOne · 园区数字化转型</span><a href="./guide.html">使用说明</a><a data-transfer inert href="/park-standard/#assessment">七方 35 项自评</a><a data-transfer inert href="/eco-park/#setup">生态绩效专项</a></footer>
 </body></html>

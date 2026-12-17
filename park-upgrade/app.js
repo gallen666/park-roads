@@ -464,4 +464,10 @@
   if(!start) start=previous;
   if(!start) {try {start=JSON.parse(localStorage.getItem(lastKey));}catch{}}
   if(trim(start?.park) && trim(start?.period)) openScope(start,typeof start.id==='string'?start.id:'',start.tab);
+  else $('up-save').textContent='当前浏览器';
+  // Enable archive navigation after bindings and incoming scope restoration are complete.
+  const scopeForm=$('up-scope-form');
+  for (const control of scopeForm.elements) control.disabled=false;
+  scopeForm.removeAttribute('aria-busy');
+  for (const link of document.querySelectorAll('[data-transfer]')) link.removeAttribute('inert');
 })();
