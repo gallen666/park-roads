@@ -1,3 +1,4 @@
+import {createProfile,adminMatching,maintainAndMatch} from './profiles.mjs';
 const origins = new Set(['https://openflowone.hk','https://www.openflowone.hk']);
 const statuses = ['new','active','closed'];
 const encoder = new TextEncoder();
@@ -32,12 +33,13 @@ export function normalize(body) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return null;
   return data;
 }
-async function submit(req,env,origin) {
+async function submit(req,env,origin,profile=false) {
   if (!origins.has(origin)) return json({error:'来源不符。'},403);
   if (req.method==='OPTIONS') return json(null,204,origin);
   if (req.method!=='POST') return json({error:'仅接受提交。'},405,origin);
   const limited=await env.INTAKE_LIMIT.limit({key:req.headers.get('CF-Connecting-IP') || 'unknown'});
   if (!limited.success) return json({error:'该网络提交较频繁，请稍后再试。'},429,origin);
+  if(profile)return createProfile(req,env,json,readBody,origin);
   const body=await readBody(req), data=normalize(body);
   if (!data) return json({error:'请核对企业、联系邮箱、产品和需求摘要，并确认授权。'},400,origin);
   const fingerprint=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(JSON.stringify(data)))),b=>b.toString(16).padStart(2,'0')).join('');
@@ -65,16 +67,17 @@ async function admin(req,env,url) {
     const row=await env.DB.prepare("UPDATE trade_requests SET status=?,revision=revision+1,updated=strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE reference=? AND revision=? RETURNING reference,status,revision").bind(body.status,match[1],body.revision).first();
     return row?json(row):json({error:'记录已更新，请刷新。'},409);
   }
-  return json({error:'无此接口。'},404);
+  return adminMatching(req,env,url,json,readBody);
 }
 export default {
   async fetch(req,env) {
     const url=new URL(req.url), origin=req.headers.get('Origin');
     try {
+      if (url.pathname==='/v1/profiles') return await submit(req,env,origin,true);
       if (url.pathname==='/v1/requests') return await submit(req,env,origin);
       if (url.pathname.startsWith('/team/')) return await admin(req,env,url);
       return json({error:'无此接口。'},404);
     } catch {return json({error:'暂时无法受理，请稍后重试。'},503,origin);}
   },
-  async scheduled(event,env) { await env.DB.prepare("DELETE FROM trade_requests WHERE created < strftime('%Y-%m-%dT%H:%M:%SZ','now','-365 days')").run(); }
+  async scheduled(event,env) { await maintainAndMatch(env,event); }
 };

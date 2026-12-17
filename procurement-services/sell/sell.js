@@ -94,7 +94,7 @@
   const $ = id=>document.getElementById(id);
   const form=$('sales-form'), result=$('result'), board=$('opportunities'), selected=new Map();
   let current=null, direct=null, directInfo=null, skipDirect=false;
-  const records=()=>combinedOpportunities(window.OpenFlowMarkets?.opportunities,window.OpenFlowFeed?.opportunities);
+  const records=()=>combinedOpportunities(window.OpenFlowMarkets?.opportunities,[...(window.OpenFlowInternational?.opportunities || []),...(window.OpenFlowFeed?.opportunities || [])]);
   function inputs() { return Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,String(v).trim()])); }
   function item(tag,content,className) {
     const n=document.createElement(tag);
