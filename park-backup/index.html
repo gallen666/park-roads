@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1019">
+  <meta name="description" content="将指定园区和期间的评估档案备份到文件，在另一台电脑恢复评分、证据索引与整改记录并继续填报。">
+  <title>园区评估档案备份与恢复 · OpenFlowOne</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="../park-evidence.js"></script>
+  <script defer src="./validate.js"></script>
+  <script defer src="./archive.js"></script>
+  <script defer src="./ui.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到档案备份与恢复</a>
+  <header class="mast"><div class="wrap head">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">O</span>OpenFlowOne</a>
+    <nav aria-label="工具导航"><a href="/">官网首页</a><a href="/park-upgrade/">数字化评估工作台</a><a href="/park-upgrade/guide.html">工具使用说明</a></nav>
+  </div></header>
+  <main class="wrap" id="main">
+    <div class="intro">
+      <p class="kicker"><i aria-hidden="true"></i>园区评估</p>
+      <h1>档案备份与恢复</h1>
+      <p class="lead">在原电脑下载一个园区、一个期间的档案文件。将文件带到新电脑，在本页恢复，即可接着填报。</p>
+    </div>
+    <noscript><p class="status">请启用浏览器 JavaScript 以读取和恢复档案。</p></noscript>
+    <p id="page-error" class="status" role="alert" hidden></p>
+    <div class="panels">
+      <section class="panel" aria-labelledby="backup-title">
+        <div class="panel-head"><h2 id="backup-title">备份本机档案</h2><p>选定需要交接的园区和评估期间。</p></div>
+        <label for="backup-scope">园区与评估期间</label>
+        <select id="backup-scope" disabled><option value="">正在读取本浏览器的档案…</option></select>
+        <p id="backup-note" class="note" role="status"></p>
+        <dl id="backup-stats" class="stats" aria-label="本机档案内容" hidden></dl>
+        <ul id="backup-warnings" class="warnings" hidden></ul>
+        <button id="backup-export" type="button" class="button primary" disabled>下载备份文件 <span aria-hidden="true">↓</span></button>
+        <p id="backup-state" class="feedback" role="status"></p>
+      </section>
+      <section class="panel" aria-labelledby="restore-title">
+        <div class="panel-head"><h2 id="restore-title">从文件恢复</h2><p>先预览文件内容，确认园区和期间后再恢复。</p></div>
+        <label for="restore-file">选择 JSON 备份文件</label>
+        <input id="restore-file" type="file" accept=".json,application/json" aria-describedby="file-note" disabled>
+        <p id="file-note" class="note">单个文件上限 32 MiB。文件在当前浏览器中读取。</p>
+        <div id="restore-preview" class="preview" hidden>
+          <h3 id="restore-scope"></h3>
+          <p class="note" id="restore-date"></p>
+          <dl id="restore-stats" class="stats" aria-label="备份文件内容"></dl>
+          <ul id="restore-warnings" class="warnings" hidden></ul>
+        </div>
+        <p id="restore-state" class="feedback" data-state="idle" role="status"></p>
+        <div id="restore-conflict" class="conflict" hidden>
+          <p>请先下载本机当前版本，确认安全副本已保存，再决定是否替换。替换范围仅为上述园区和期间。</p>
+          <button type="button" class="button" id="restore-safe-download">下载本机当前档案的安全副本</button>
+          <button type="button" class="button replace" id="restore-replace" disabled>用所选备份替换本机档案</button>
+        </div>
+        <div class="actions">
+          <button type="button" id="restore-confirm" class="button primary" hidden disabled>确认恢复</button>
+          <button type="button" id="restore-clear" class="button quiet" hidden>取消选择</button>
+        </div>
+        <div id="restore-links" class="links" hidden>
+          <h3>继续填写这份档案</h3>
+          <a data-module="standard" href="/park-standard/#assessment">团标自评 <span aria-hidden="true">→</span></a>
+          <a data-module="upgrade" href="/park-upgrade/#project">数字化场景评估 <span aria-hidden="true">→</span></a>
+          <a data-module="eco" href="/eco-park/#setup">生态专项评估 <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </div>
+    <section class="scope-info" aria-labelledby="scope-title">
+      <h2 id="scope-title">档案里有哪些资料</h2>
+      <p>文件包含本期已保存的评分、数字化场景、生态填报、共用证据索引、整改任务及复评。凭证原件由园区另行移交。</p>
+      <p>本标签页暂存的输入和团标待核内容也可随包带走，提交或确认后再计入正式记录。其他标签页若有正在填写的内容，请先在原标签页保存。每次换机前请重新下载最新备份。</p>
+      <p>JSON 备份以明文保存，请妥善保管，仅交给获授权的同事。</p>
+    </section>
+  </main>
+  <footer class="wrap"><span>OpenFlowOne · 园区数字化转型</span><a href="/park-upgrade/guide.html">工具使用说明</a></footer>
+</body></html>
