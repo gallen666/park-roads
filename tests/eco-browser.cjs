@@ -169,8 +169,25 @@ async function generateAndReview(page) {
   await form.locator('[name=actual]').fill(reviewed);
   await form.locator('[name=status]').selectOption('closed');
   const reviewId = await chooseEvidence(form.locator('[name=evidence]'), reviewTitle);
+  const secondTab = await page.context().newPage();
+  try {
+    await secondTab.goto(new URL('/eco-park/', base).href, {waitUntil:'domcontentloaded'});
+    const otherCriterion = criterionCard(secondTab,'C13');
+    await openDetails(otherCriterion);
+    const note = field(otherCriterion,'note');
+    const observedNote = await note.inputValue();
+    await note.fill(observedNote+' 模拟并行复核。');
+    await page.waitForFunction(()=>document.getElementById('announce').textContent.includes('其他窗口保存的评估'));
+    assert.equal(await form.locator('[name=actual]').inputValue(),reviewed);
+    assert.equal(await form.locator('[name=reviewer]').inputValue(),'模拟复核组');
+    assert.equal(await form.locator('[name=date]').inputValue(),'2026-12-15');
+    assert.equal(await form.locator('[name=status]').inputValue(),'closed');
+    assert.equal(await form.locator('[name=evidence]').inputValue(),reviewId);
+  } finally { await secondTab.close(); }
   await form.locator('button[type=submit]').click();
   assert.match(await task.innerText(),/已完成/);
+  assert.equal(await form.locator('[name=actual]').inputValue(),'');
+  assert.equal(await form.locator('[name=evidence]').inputValue(),'');
   assert.equal(await page.locator('#current-rate').innerText(),'65.22%');
   return reviewId;
 }

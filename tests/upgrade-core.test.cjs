@@ -56,6 +56,28 @@ test('两期可比实绩、正负方向和目标依据分别核验', () => {
   assert.equal(core.impact(assessment({comparable:false}),evidence).status,'待确认可比性');
 });
 
+test('合法科学计数法可复算，极小的非零改善和目标差额在工作台与报告中清楚可见', () => {
+  const scene=assessment({baseline:'4e1',current:'4.000001E+1',target:'40.00002',unit:'％',direction:'higher'});
+  const result=core.impact(scene,evidence);
+  assert.equal(result.status,'已改善');
+  assert.ok(result.improvement>0 && result.gap>0 && result.achieved===false);
+  for (const detail of [result.detail,core.report({park:'模拟',period:'当期'},scene,evidence)]) {
+    assert.match(detail,/改善 0\.00001 个百分点/);
+    assert.match(detail,/相对基线改善 0\.000025%/);
+    assert.match(detail,/距目标还差 0\.00001 个百分点/);
+  }
+  const tiny=core.impact(assessment({baseline:'0e100',current:'2e-200',target:'3e-200',direction:'higher'}),evidence);
+  assert.match(tiny.detail,/改善 2E-200 小时/);
+  assert.match(tiny.detail,/距目标还差 1E-200 小时/);
+  assert.equal(core.impact(assessment({baseline:'4E+1',current:'4.0e1',target:40}),evidence).status,'持平');
+  for (const input of ['1e','0x28','1e309','1e-9999','Infinity']) {
+    assert.equal(core.impact(assessment({baseline:input}),evidence).improvement,null);
+  }
+  const overflow=core.impact(assessment({baseline:'1e-308',current:'1e308',direction:'higher'}),evidence);
+  assert.equal(overflow.percent,null);
+  assert.match(overflow.detail,/相对变化率超出可计算范围/);
+});
+
 test('按场景生成任务、冻结立项底稿并保留具名复评，报告只含所引用的凭据', () => {
   const c=core.checkpoints[3], a=assessment(), b=assessment();
   const row={current:'partial',target:'full',selected:true,opportunity:'<派工>',baseline:'12 小时',

@@ -665,6 +665,9 @@ footer {border-top:1px solid var(--line);background:#090f18}
         if (saved && typeof saved === 'object') {
           result.rows[id] = Object.fromEntries(fields.map(([f]) => [f, clean(saved[f])]));
           if (clean(saved.evidenceId)) result.rows[id].evidenceId = clean(saved.evidenceId);
+          if (typeof saved.observationFromEvidence === 'boolean') {
+            result.rows[id].observationFromEvidence = saved.observationFromEvidence;
+          }
         }
       }
       return {data:result,existing:true};
@@ -763,15 +766,22 @@ footer {border-top:1px solid var(--line);background:#090f18}
         const entry=library.get(scopeOf(draft),select.value);
         if (!entry) throw Error('请先在本园区本期证据中选择一项。');
         const row=draft.rows[item.id] || (draft.rows[item.id]={});
+        const previous = row.evidenceId && library.get(scopeOf(draft),row.evidenceId);
+        const derived = row.observationFromEvidence === true ||
+          (row.observationFromEvidence === undefined && previous && clean(previous.observation) === clean(row.observation));
+        const useObservation = !clean(row.observation) || derived;
         change(()=>{
           row.source=entry.source; row.evidenceId=entry.id;
+          row.observationFromEvidence=Boolean(useObservation);
           document.getElementById(item.id+'-source').value=row.source;
-          if (!clean(row.observation)) {
+          if (useObservation) {
             row.observation=entry.observation; document.getElementById(item.id+'-observation').value=row.observation;
           }
         });
         refreshPickers();
-        result.textContent='已引用 '+entry.id+'。';
+        const retained = !useObservation && clean(row.observation)!==clean(entry.observation);
+        result.textContent='已引用 '+entry.id+'。'+(retained ? '已保留本指标手填的原始观测，请与新凭证核对。' : '')+
+          (clean(row.score) ? '请核对自评分和评分依据。' : '');
       } catch (err) { result.textContent=err.message; }
     });
     const register=button('登记本项证据',()=>{
@@ -786,7 +796,7 @@ footer {border-top:1px solid var(--line);background:#090f18}
       } catch (err) { result.textContent=err.message; }
     });
     tools.append(labeled('本园区本期证据',select),apply,register);
-    details.append(tools,result);
+    details.append(tools,el('p',{class:'muted ast-hint','data-linked-observation':''}),result);
     return details;
   }
   function refreshPickers() {
@@ -803,7 +813,11 @@ footer {border-top:1px solid var(--line);background:#090f18}
       node.value=entries.some(entry=>entry.id===current) ? current : (row.evidenceId || '');
       if (node.selectedIndex<0) node.selectedIndex=0;
       const caption=node.closest('details').querySelector('summary');
-      caption.textContent=entries.some(entry=>entry.id===row.evidenceId) ? '共用证据 · 已引用 '+row.evidenceId : '共用证据';
+      const linked=entries.find(entry=>entry.id===row.evidenceId);
+      caption.textContent=linked ? '共用证据 · 已引用 '+linked.id : '共用证据';
+      const readback=node.closest('details').querySelector('[data-linked-observation]');
+      readback.hidden=!linked;
+      readback.textContent=linked ? '所引凭证原始观测　'+(linked.observation || '未登记') : '';
     }
   }
   function renderGroups() {
@@ -829,7 +843,10 @@ footer {border-top:1px solid var(--line);background:#090f18}
         const control = input(item.id+'-'+field,record[field],hint,value => change(() => {
           const target = draft.rows[item.id] || (draft.rows[item.id]={});
           target[field] = value;
-          if (field==='source' && target.evidenceId) { delete target.evidenceId; refreshPickers(); }
+          if (field==='observation') target.observationFromEvidence=false;
+          if (field==='source' && target.evidenceId) {
+            delete target.evidenceId; target.observationFromEvidence=false; refreshPickers();
+          }
         }),attrs);
         grid.append(labeled(label, control));
       }
@@ -956,11 +973,15 @@ footer {border-top:1px solid var(--line);background:#090f18}
       body.append(el('h3',{},group.id+' '+group.name));
       for(const indicator of group.indicators) {
         const row=draft.rows[indicator.id]||{},section=el('section');section.append(el('h4',{},indicator.id+' '+indicator.name));
-        const contents=fields.map(([f,l])=>[l,clean(row[f])]);
+        let linked=null;
         if (library && row.evidenceId) {
-          try { if (library.get(scopeOf(draft),row.evidenceId)) contents.push(['共用证据编号',row.evidenceId]); }
-          catch { /* The saved source citation remains available in the report. */ }
+          try { linked=library.get(scopeOf(draft),row.evidenceId); }
+          catch { /* Keep the locally saved source citation when the shared record is unavailable. */ }
         }
+        const different=linked && clean(linked.observation)!==clean(row.observation);
+        const contents=fields.map(([f,l])=>[f==='observation' && different ? '本指标填报的观测' : l,clean(row[f])]);
+        if (linked) contents.push(['共用证据编号',linked.id]);
+        if (different) contents.push(['所引凭证原始观测',linked.observation || '未登记']);
         addDescription(section,contents);body.append(section);
       }
     }

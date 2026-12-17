@@ -18,12 +18,24 @@
   const levels={low:'低',medium:'中',high:'高'};
   const taskLabels=workflow.taskLabels;
   const str=v=>typeof v==='string' ? v.trim() : '';
-  const fmt=n=>Number(n.toFixed(4)).toLocaleString('zh-CN',{maximumFractionDigits:4,useGrouping:false});
+  const plainFormat=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:4,useGrouping:false});
+  const smallFormat=new Intl.NumberFormat('zh-CN',{maximumSignificantDigits:4,useGrouping:false});
+  const scientificFormat=new Intl.NumberFormat('zh-CN',{notation:'scientific',maximumSignificantDigits:4});
+  function fmt(n) {
+    const magnitude=Math.abs(n);
+    if (magnitude===0) return '0';
+    if (magnitude<1e-7 || magnitude>=1e21) return scientificFormat.format(n);
+    if (magnitude<0.0001) return smallFormat.format(n);
+    return plainFormat.format(n);
+  }
   const list=v=>Array.isArray(v) ? v : [];
   function number(v) {
     if (typeof v==='number') return Number.isFinite(v)?v:null;
-    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(str(v))) return null;
-    const n=Number(v);return Number.isFinite(n)?n:null;
+    const match=/^[+-]?(\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.exec(str(v));
+    if (!match) return null;
+    const n=Number(v);
+    if (!Number.isFinite(n) || (n===0 && /[1-9]/.test(match[1]))) return null;
+    return n;
   }
   function createScene(name) {
     const id='SC-'+globalThis.crypto.randomUUID();
@@ -59,7 +71,7 @@
     const unit=/^(%|％|百分比)$/.test(str(scene.unit))?'个百分点':str(scene.unit);
     const pieces=[change===0?'与基线持平':(change>0?'较基线改善 ':'较基线退步 ')+fmt(Math.abs(change))+' '+unit];
     if (result.percent!==null) pieces.push('相对基线'+(change<0?'退步':'改善')+' '+fmt(Math.abs(result.percent))+'%');
-    else pieces.push('相对变化率无适用的正基线');
+    else pieces.push(base>0?'相对变化率超出可计算范围':'相对变化率无适用的正基线');
     if (target!==null && hasEvidence(scene.targetEvidenceIds)) {
       const gap=(target-current)*sign;
       if (Number.isFinite(gap)) {
