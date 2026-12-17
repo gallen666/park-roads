@@ -264,6 +264,7 @@ footer {border-top:1px solid var(--line);background:#090f18}
 .metric-id{color:var(--accent);font:650 .84rem/1.4 ui-monospace,Menlo,monospace;min-width:2.3em}
 .metric-weight{margin-left:auto;color:var(--accent2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .indicator-card>.button{margin:0 14px 14px}
+.ast-shared{margin-top:.8rem}.ast-shared summary{cursor:pointer;color:var(--accent,#38bdf8);font-weight:600}.ast-shared-tools{display:flex;gap:.55rem;flex-wrap:wrap;align-items:flex-end;margin-top:.65rem}.ast-shared-tools .ast-field{flex:1 1 17rem;min-width:0}.ast-shared-tools select{width:100%}.ast-shared-tools .button{white-space:normal}.ast-shared-result{font-size:.9rem;color:var(--muted);margin:.35rem 0 0;overflow-wrap:anywhere}.ast-shared-result:empty{display:none}
 #indicator-count{margin:.5rem 0 .9rem}
 .subject-chip small{color:var(--muted);font-weight:500}
 .archive{margin-top:18px}.archive h3{font-size:1.03rem;color:var(--blue-2)}
@@ -311,60 +312,12 @@ footer {border-top:1px solid var(--line);background:#090f18}
 <noscript>请启用浏览器 JavaScript 使用条款导读、指标查询和自评工具。</noscript></main>
 <footer><div class="shell foot"><span>OpenFlowOne · 园区标准</span><a href="https://openflowone.hk/rights/" data-site-path="/rights/">内容使用与权利说明</a></div></footer>
 <script src="../openflow-core.js"></script>
+<script src="./indicators.js"></script>
+<script src="../park-evidence.js"></script>
 <script>/* T/YSZJJ 004—2026, Annex A tables A.1–A.4. Stage examples are editorial. */
 (() => {
   'use strict';
-  const groups = [
-    { id: 'X1', name: '地方政府', weight: 0.257, indicators: [
-      { id: 'G1', name: '数字经济发展环境指数', weight: 0.444 },
-      { id: 'G2', name: '数字基础设施建设指数', weight: 0.249 },
-      { id: 'G3', name: '人才吸引和培养指数', weight: 0.152 },
-      { id: 'G4', name: '数字经济生态体系指数', weight: 0.101 },
-      { id: 'G5', name: '创新与技术企业比例', weight: 0.054 },
-    ] },
-    { id: 'X2', name: '资产持有方', weight: 0.187, indicators: [
-      { id: 'G6', name: '资产增值率', weight: 0.561 },
-      { id: 'G7', name: '品牌影响力指标', weight: 0.122 },
-      { id: 'G8', name: '投资回报率', weight: 0.117 },
-      { id: 'G9', name: '维护和运营成本比', weight: 0.108 },
-      { id: 'G10', name: '租赁率和租金水平', weight: 0.092 },
-    ] },
-    { id: 'X3', name: '园区运营方', weight: 0.143, indicators: [
-      { id: 'G11', name: '数字化服务满意度', weight: 0.420 },
-      { id: 'G12', name: '数字化运营效率提升率', weight: 0.267 },
-      { id: 'G13', name: '数字化服务创新指数', weight: 0.160 },
-      { id: 'G14', name: '合作伙伴网络密度', weight: 0.090 },
-      { id: 'G15', name: '数字化应用覆盖率', weight: 0.063 },
-    ] },
-    { id: 'X4', name: '入驻企业', weight: 0.120, indicators: [
-      { id: 'G16', name: '数字化转型程度', weight: 0.377 },
-      { id: 'G17', name: '市场竞争力指数', weight: 0.221 },
-      { id: 'G18', name: '数字化技术创新产出率', weight: 0.153 },
-      { id: 'G19', name: '客户体验满意度', weight: 0.150 },
-      { id: 'G20', name: '员工数字化技能提升率', weight: 0.099 },
-    ] },
-    { id: 'X5', name: '科研院所', weight: 0.110, indicators: [
-      { id: 'G21', name: '科研成果转化率', weight: 0.484 },
-      { id: 'G22', name: '产学研合作项目数量', weight: 0.221 },
-      { id: 'G23', name: '学术影响力指数', weight: 0.156 },
-      { id: 'G24', name: '数字化技术创新率', weight: 0.094 },
-      { id: 'G25', name: '人才培养贡献率', weight: 0.045 },
-    ] },
-    { id: 'X6', name: '入驻企业员工', weight: 0.093, indicators: [
-      { id: 'G26', name: '技能提升与适应性', weight: 0.521 },
-      { id: 'G27', name: '数字化工具使用熟练度', weight: 0.238 },
-      { id: 'G28', name: '工作满意度与效率提升', weight: 0.114 },
-      { id: 'G29', name: '数字化创新参与度指数', weight: 0.079 },
-      { id: 'G30', name: '职业发展机会感知指数', weight: 0.048 },
-    ] },
-    { id: 'X7', name: '周边居民', weight: 0.090, indicators: [
-      { id: 'G31', name: '数字化服务接入度指数', weight: 0.503 },
-      { id: 'G32', name: '生活质量提升指数', weight: 0.254 },
-      { id: 'G33', name: '社区互动与参与度指数', weight: 0.137 },
-      { id: 'G34', name: '社会包容度指数', weight: 0.064 },
-      { id: 'G35', name: '公共安全度指数', weight: 0.042 },
-    ] },
-  ];
+  const groups = window.ParkStandardGroups;
 
   const { levels, gapBands, evaluate, isValidScore, needsReview, compareScores } =
     window.OpenFlowCore.PROFILES.standard;
@@ -664,6 +617,7 @@ footer {border-top:1px solid var(--line);background:#090f18}
   const root = document.getElementById('assessment-app');
   const method = window.ParkStandard;
   const evidence = window.ParkEvidence;
+  const library = window.ParkEvidenceLibrary;
   if (!root || !method || !evidence || root.dataset.ready) return;
   root.dataset.ready = 'true';
   const key = 'openflowone.park-standard.004.2026.draft.v1';
@@ -705,12 +659,15 @@ footer {border-top:1px solid var(--line);background:#090f18}
       const data = JSON.parse(raw);
       if (!data || typeof data.rows !== 'object' || !data.rows || Array.isArray(data.rows) ||
           ['project','period','rubric'].some(name => typeof data[name] !== 'string')) throw Error('format');
-      const result = {project:data.project,period:data.period,rubric:data.rubric,rows:{}};
+      const result = {project:data.project,period:data.period,rubric:data.rubric,rows:{},evidenceVersion:data.evidenceVersion === 1 ? 1 : 0};
       for (const {id} of indicators) {
         const saved = data.rows[id];
-        if (saved && typeof saved === 'object') result.rows[id] = Object.fromEntries(fields.map(([f]) => [f, clean(saved[f])]));
+        if (saved && typeof saved === 'object') {
+          result.rows[id] = Object.fromEntries(fields.map(([f]) => [f, clean(saved[f])]));
+          if (clean(saved.evidenceId)) result.rows[id].evidenceId = clean(saved.evidenceId);
+        }
       }
-      return {data:result};
+      return {data:result,existing:true};
     } catch {
       return {data:empty(),blocked:true};
     }
@@ -726,6 +683,38 @@ footer {border-top:1px solid var(--line);background:#090f18}
   const project = initial.data;
   let writeBlocked = !!initial.blocked, sample = null, preview = false, selected = 0;
   const data = () => preview ? sample : project;
+  const scopeOf = draft => ({park:clean(draft.project),period:clean(draft.period)});
+  const transferKey = 'openflowone.park-evidence.scope-transfer.v1';
+  let incomingNotice = '';
+  try {
+    const raw = sessionStorage.getItem(transferKey);
+    sessionStorage.removeItem(transferKey);
+    const transferred = raw && JSON.parse(raw);
+    const park = clean(transferred?.park), period = clean(transferred?.period);
+    if (park && period && !writeBlocked) {
+      const current = scopeOf(project);
+      const untouched = !current.park && !current.period && !clean(project.rubric) &&
+        !Object.values(project.rows).some(row=>Object.values(row).some(clean));
+      if (untouched) {
+        project.project=park; project.period=period; persist();
+      } else if (current.park!==park || current.period!==period) {
+        incomingNotice='此次从“'+park+' · '+period+'”进入。下方显示本浏览器已有的自评草稿。';
+      }
+    }
+  } catch { /* The user can enter the scope directly. */ }
+  let sharedError = '';
+  // Capture earlier records under their saved scope before a project or period can change.
+  if (library && !initial.blocked && !project.evidenceVersion) {
+    try {
+      const scope = scopeOf(project);
+      if (scope.park && scope.period) {
+        for (const row of Object.values(project.rows)) {
+          if (clean(row.source)) row.evidenceId = library.add(scope,{source:row.source,observation:row.observation}).id;
+        }
+      }
+      project.evidenceVersion = 1; if (initial.existing) persist();
+    } catch (err) { sharedError = err.message; }
+  }
   let formRoot, groupRoot, summary, status, groupSelect, exportButton, switchMode;
   function persist() {
     if (preview) return;
@@ -763,6 +752,60 @@ footer {border-top:1px solid var(--line);background:#090f18}
       ['处置建议', evaluation.gapBand.action]
     ];
   }
+  function evidencePicker(draft, item) {
+    const details=el('details',{class:'ast-shared'});
+    details.append(el('summary',{},'共用证据'));
+    const tools=el('div',{class:'ast-shared-tools'});
+    const select=el('select',{id:item.id+'-shared','data-shared-picker':item.id});
+    const result=el('p',{class:'ast-shared-result','aria-live':'polite'});
+    const apply=button('引用所选',()=>{
+      try {
+        const entry=library.get(scopeOf(draft),select.value);
+        if (!entry) throw Error('请先在本园区本期证据中选择一项。');
+        const row=draft.rows[item.id] || (draft.rows[item.id]={});
+        change(()=>{
+          row.source=entry.source; row.evidenceId=entry.id;
+          document.getElementById(item.id+'-source').value=row.source;
+          if (!clean(row.observation)) {
+            row.observation=entry.observation; document.getElementById(item.id+'-observation').value=row.observation;
+          }
+        });
+        refreshPickers();
+        result.textContent='已引用 '+entry.id+'。';
+      } catch (err) { result.textContent=err.message; }
+    });
+    const register=button('登记本项证据',()=>{
+      try {
+        const row=draft.rows[item.id], scope=scopeOf(draft);
+        const linked=library.get(scope,row?.evidenceId);
+        const entry=linked && linked.source===clean(row?.source) && linked.observation===clean(row?.observation)
+          ? linked : library.add(scope,{source:row?.source,observation:row?.observation});
+        change(()=>{row.evidenceId=entry.id;});
+        refreshPickers();
+        result.textContent='已登记 '+entry.id+'，可在同园区同期间的评估中引用。';
+      } catch (err) { result.textContent=err.message; }
+    });
+    tools.append(labeled('本园区本期证据',select),apply,register);
+    details.append(tools,result);
+    return details;
+  }
+  function refreshPickers() {
+    if (preview || !library || !groupRoot) return;
+    const draft=data(), scope=scopeOf(draft);
+    let entries=[];
+    try { entries=library.list(scope); sharedError=''; }
+    catch(err) { sharedError=err.message; }
+    for (const node of groupRoot.querySelectorAll('[data-shared-picker]')) {
+      const current=node.value, row=draft.rows[node.dataset.sharedPicker] || {};
+      const help=sharedError || (!scope.park || !scope.period ? '先填写园区名称和评估期间' : entries.length ? '请选择共用证据' : '本园区本期还没有共用证据');
+      node.replaceChildren(el('option',{value:''},help));
+      for (const entry of entries) node.append(el('option',{value:entry.id},entry.title+' · '+entry.id));
+      node.value=entries.some(entry=>entry.id===current) ? current : (row.evidenceId || '');
+      if (node.selectedIndex<0) node.selectedIndex=0;
+      const caption=node.closest('details').querySelector('summary');
+      caption.textContent=entries.some(entry=>entry.id===row.evidenceId) ? '共用证据 · 已引用 '+row.evidenceId : '共用证据';
+    }
+  }
   function renderGroups() {
     const group = method.groups[selected], draft = data();
     groupRoot.replaceChildren();
@@ -786,11 +829,15 @@ footer {border-top:1px solid var(--line);background:#090f18}
         const control = input(item.id+'-'+field,record[field],hint,value => change(() => {
           const target = draft.rows[item.id] || (draft.rows[item.id]={});
           target[field] = value;
+          if (field==='source' && target.evidenceId) { delete target.evidenceId; refreshPickers(); }
         }),attrs);
         grid.append(labeled(label, control));
       }
-      card.append(grid); groupRoot.append(card);
+      card.append(grid);
+      if (library && !preview) card.append(evidencePicker(draft,item));
+      groupRoot.append(card);
     }
+    refreshPickers();
   }
   function updateSummary() {
     const {missing,pending,evaluation,ready} = assess();
@@ -838,9 +885,28 @@ footer {border-top:1px solid var(--line);background:#090f18}
     for (const [field,label,hint] of [
       ['project','园区名称','例如：园区全称'],['period','评估期间','例如：2026 年第四季度'],
       ['rubric','评分口径版本','例如：本园区评分细则 v1.0']
-    ]) formRoot.append(labeled(label,input('assessment-'+field,draft[field],hint,value=>change(()=>{draft[field]=value;}))));
+    ]) formRoot.append(labeled(label,input('assessment-'+field,draft[field],hint,value=>change(()=>{
+      draft[field]=value;
+      if (field==='project' || field==='period') refreshPickers();
+    }))));
     if (preview) workspace.append(el('p',{class:'ast-sample-note'},'本样例的阈值、目标、换算办法、凭证编号和数据均为虚构，用于演示复算。实际填报请使用本园区已确认的评分口径。'));
     workspace.append(formRoot);
+    if (library && !preview) {
+      if(incomingNotice)workspace.append(el('p',{class:'ast-sample-note'},incomingNotice));
+      const links=el('div',{class:'actions'});
+      const transferScope=()=>{
+        const scope=scopeOf(draft);
+        try {
+          sessionStorage.removeItem(transferKey);
+          if(scope.park && scope.period) sessionStorage.setItem(transferKey,JSON.stringify(scope));
+        } catch { /* The destination can still be opened and the scope entered there. */ }
+      };
+      for (const [path,title] of [['/park-upgrade/','进入数字化转型升级评估'],['/eco-park/#setup','进入园区生态绩效评估']]) {
+        const link=el('a',{class:'button',href:path},title);
+        link.addEventListener('click',transferScope); links.append(link);
+      }
+      workspace.append(el('p',{class:'muted ast-hint'},'在指标下展开“共用证据”，可登记本项出处或引用其他评估模块已登记的记录。证据索引按园区名称和评估期间保存在本浏览器，原件由园区保管。'),links);
+    }
     groupSelect=el('select',{id:'assessment-subject'});
     method.groups.forEach((g,i)=>groupSelect.append(el('option',{value:i},g.name)));
     groupSelect.value=String(selected); groupSelect.addEventListener('change',()=>{selected=Number(groupSelect.value);renderGroups();});
@@ -890,13 +956,20 @@ footer {border-top:1px solid var(--line);background:#090f18}
       body.append(el('h3',{},group.id+' '+group.name));
       for(const indicator of group.indicators) {
         const row=draft.rows[indicator.id]||{},section=el('section');section.append(el('h4',{},indicator.id+' '+indicator.name));
-        addDescription(section,fields.map(([f,l])=>[l,clean(row[f])]));body.append(section);
+        const contents=fields.map(([f,l])=>[l,clean(row[f])]);
+        if (library && row.evidenceId) {
+          try { if (library.get(scopeOf(draft),row.evidenceId)) contents.push(['共用证据编号',row.evidenceId]); }
+          catch { /* The saved source citation remains available in the report. */ }
+        }
+        addDescription(section,contents);body.append(section);
       }
     }
     const file=new Blob(['<!doctype html>\n',doc.documentElement.outerHTML],{type:'text/html;charset=UTF-8'});
     const url=URL.createObjectURL(file), anchor=el('a',{href:url,download:(clean(draft.project)||'园区')+'_'+title+'.html'});
     document.body.append(anchor); anchor.click(); anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
   }
+  window.addEventListener('storage',refreshPickers);
+  window.addEventListener('pageshow',refreshPickers);
   render();
 })();
 </script><script>(() => {

@@ -22,7 +22,7 @@ test('三层导览位于原首屏与功能卡之间，入口和移动布局齐�
   assert.equal(cards.length, 3);
   const links = cards.map(card => [...card.matchAll(/href="([^"]+)"/g)].map(([, href]) => href));
   assert.deepEqual(links, [
-    ['/park-standard/', 'book-workbench.html'],
+    ['/park-standard/', '/park-upgrade/', '/eco-park/', 'book-workbench.html'],
     ['/government-parks/?source=home-layers', '/contact/?intent=review&amp;source=homepage'],
     ['/management-os/?source=home-layers', '/legalflow/', '/finance/', '/growth-os/'],
   ]);

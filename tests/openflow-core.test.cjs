@@ -18,6 +18,8 @@ function loadParkStandard() {
   assert.ok(dependency, 'ParkStandard loads the local shared core');
   const coreScript = path.join('park-standard', dependency[1]);
   vm.runInContext(read(coreScript), context);
+  assert.ok(html.includes('<script src="./indicators.js"></script>'));
+  vm.runInContext(read('park-standard/indicators.js'), context);
   const source = html.match(/<script>(\/\* T\/YSZJJ 004—2026,[\s\S]*?)<\/script>/);
   assert.ok(source, 'ParkStandard calculator script is present');
   assert.ok(dependency.index < source.index, 'The core loads before the calculator');
