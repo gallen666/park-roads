@@ -2,19 +2,27 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123c42">
+<meta name="theme-color" content="#0a1019">
 <title>卖全球 · 全球买家开发与订单机会 | OpenFlowOne</title>
 <meta name="description" content="为园区企业梳理出口产品、目标市场与买家类型，匹配公开采购、推进商业询盘，生成可交给 OpenFlowOne 的订单开发需求。">
 <link rel="canonical" href="https://openflowone.hk/procurement-services/sell/">
-<link rel="stylesheet" href="./sell.css"><link rel="stylesheet" href="../intake.css">
+<link rel="icon" type="image/svg+xml" href="../brand-icon.svg">
+  <link rel="stylesheet" href="../brand.css">
+  <link rel="stylesheet" href="../forms.css">
+  <link rel="stylesheet" href="./sell.css"><link rel="stylesheet" href="../intake.css">
 <script defer src="../markets/data.js"></script><script defer src="../markets/publishers.js"></script><script defer src="../markets/international.js"></script><script defer src="../markets/feed.js"></script><script defer src="./sell.js"></script><script defer src="../intake.js"></script>
 </head>
-<body>
+<body class="trade-form-page sell-page">
 <a class="skip" href="#profile">跳至产品资料</a>
-<header><div class="wrap topline"><a class="brand" href="/" aria-label="OpenFlowOne 首页"><b>O</b>OpenFlowOne</a><nav aria-label="服务导航"><a href="../">全球贸易服务</a><a href="../buy/">买全球</a><a href="../#markets">市场入口</a></nav></div></header>
+<header class="of-nav">
+    <div class="of-nav-inner">
+      <a class="of-wordmark" href="/" aria-label="OpenFlowOne 首页"><span class="of-mark" aria-hidden="true"></span><span>OpenFlowOne</span></a>
+      <nav class="of-nav-links" aria-label="全球采销导航"><a href="../">项目大厅</a><a href="../sell/" aria-current="page">卖全球</a><a href="../buy/">买全球</a><a href="../#markets">市场来源</a><a href="../profile/" class="of-register">企业档案</a></nav>
+    </div>
+  </header>
 <main>
-<section class="hero"><div class="wrap hero-inner"><div><p class="kicker">园区企业全球贸易服务 · 卖方工作台</p><h1>把产品卖给<br><em>合适的海外买家。</em></h1><p class="lede">从一个产品开始，选择你想进入的市场。可以寻找经销商和 OEM 客户，也可以筛选国际机构与政府采购。手上已有询盘，就带上买方要求一起核对。</p><a class="cta" href="#profile">填写我的产品</a></div>
-<aside aria-label="三种销售渠道"><h2>你想从哪里获得订单？</h2><dl><div><dt>商业买家</dt><dd>经销代理、品牌商、OEM 与产业客户</dd></div><div><dt>国际机构</dt><dd>联合国机构、发展项目等采购需求</dd></div><div><dt>公共采购</dt><dd>政府、公共事业单位和地方采购</dd></div></dl></aside></div></section>
+<section class="wrap trade-intro"><div><p class="kicker"><a href="../">全球采销项目大厅</a> / 卖全球</p><h1>把产品卖给<br><em>合适的海外买家。</em></h1><p class="lede">从一个产品开始，选择你想进入的市场。可以寻找经销商和 OEM 客户，也可以筛选国际机构与政府采购。手上已有询盘，就带上买方要求一起核对。</p><div class="hero-links"><a class="cta" href="#profile">填写我的产品</a><a class="browse" href="../?direction=sell#opportunities">浏览海外需求 <span aria-hidden="true">↗</span></a></div></div>
+<aside class="route" aria-label="三种销售渠道"><h2>你想从哪里获得订单？</h2><dl><div><dt>商业买家</dt><dd>经销代理、品牌商、OEM 与产业客户</dd></div><div><dt>国际机构</dt><dd>联合国机构、发展项目等采购需求</dd></div><div><dt>公共采购</dt><dd>政府、公共事业单位和地方采购</dd></div></dl></aside></section>
 <div class="wrap work">
 <section id="profile" aria-labelledby="profile-title"><p class="kicker">产品与市场</p><h2 id="profile-title">生成我的买家开发单</h2><p class="intro">只填产品即可开始。填上型号、货期和交付地区，后续核对会更具体。</p>
 <form id="sales-form" autocomplete="off">
@@ -48,5 +56,10 @@
 </section>
 <section class="useful" aria-label="其他销售工具"><a href="../#markets"><span>市场入口</span><strong>前往各地公开市场与采购渠道</strong></a><a href="../project/#diagnosis"><span>已有项目和报价</span><strong>测算利润、进货上限和垫资</strong></a></section>
 <p id="status" role="status" aria-live="polite"></p>
-</div></main><footer><div class="wrap"><a href="../">OpenFlowOne 全球贸易服务</a><a href="/privacy/">隐私说明</a></div></footer>
+</div></main><footer class="of-footer">
+    <div class="of-footer-inner">
+      <a class="of-wordmark" href="/" aria-label="OpenFlowOne 首页"><span class="of-mark" aria-hidden="true"></span><span>OpenFlowOne</span></a>
+      <nav class="of-footer-links" aria-label="页脚导航"><a href="../#mandate">委托服务</a><a href="/contact/?intent=enterprise">联系企业服务</a><a href="/privacy/#global-trade">资料使用说明</a></nav>
+    </div>
+  </footer>
 </body></html>
