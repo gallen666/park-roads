@@ -1060,7 +1060,7 @@ footer {border-top:1px solid var(--line);background:#090f18}
           if(scope.park && scope.period) sessionStorage.setItem(transferKey,JSON.stringify(scope));
         } catch { /* The destination can still be opened and the scope entered there. */ }
       };
-      for (const [path,title] of [['/park-upgrade/','进入数字化转型升级评估'],['/eco-park/#setup','进入园区生态绩效评估']]) {
+      for (const [path,title] of [['/park-upgrade/','进入数字化转型升级评估'],['/eco-park/#setup','进入园区生态绩效评估'],['/park-backup/','档案备份与恢复']]) {
         const link=el('a',{class:'button',href:path,'data-archive-transfer':''},title);
         link.addEventListener('click',transferScope); links.append(link);
       }
