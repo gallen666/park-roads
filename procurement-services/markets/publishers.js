@@ -25,7 +25,22 @@
     try {url=new URL(row.url);} catch {return null;}
     return url.protocol==='https:' && url.host===entry.host && !url.username && !url.password && entry.path.test(url.pathname) ? entry : null;
   }
-  const api=Object.freeze({forRecord});
+  // Resolve a published snapshot before reading its bytes. Mutable raw branch URLs
+  // can lag a successful source refresh on a different CDN edge.
+  async function readInternational(readJSON) {
+    const repo='gallen666/park-roads', branch='of-international-trade';
+    const raw='https://raw.githubusercontent.com/'+repo+'/';
+    try {
+      const ref=await readJSON('https://api.github.com/repos/'+repo+'/git/ref/heads/'+branch);
+      const sha=ref?.object?.sha;
+      if (/^[a-f0-9]{40}$/.test(sha)) {
+        const feed=await readJSON(raw+sha+'/feed.json');
+        if (Array.isArray(feed?.records) && Array.isArray(feed.sources)) return feed;
+      }
+    } catch { /* The cached public branch remains usable if the reference API is rate limited. */ }
+    return readJSON(raw+branch+'/feed.json');
+  }
+  const api=Object.freeze({forRecord,readInternational});
   if (typeof module!=='undefined' && module.exports) module.exports=api;
   if (typeof window!=='undefined') window.OpenFlowPublishers=api;
 })();
