@@ -86,6 +86,7 @@ export function prepareFeed(feed,now=Date.now()) {
   for (const item of feed.records) {
     if (!item||!confirmed.has(item.source)||!['demand','supply'].includes(item.side)||!item.id||!item.country||!item.title||!item.url||!item.description||!item.source)continue;
     if(!officialURL(item) || seen.has(item.id))continue;
+    if((item.source==='EEN Business Offer')!==(item.side==='supply'))continue;
     const expiresAt=activeUntil(item,updated,now);
     if(!expiresAt)continue;
     seen.add(item.id);
@@ -117,7 +118,7 @@ export function matchProfile(profile, records) {
     const checks=sell?['核对买方身份、技术规格、数量、准入、截止时间及收款条件。']:['索取型号、样品、书面报价，核实产能、交期、运费、税费及付款条件。'];
     const terms=sell?profile.sellTerms:profile.buyTerms;
     if(terms) checks.push('企业条件待逐项核实：'+terms);
-    matches.push({opportunity:r.id,direction,title:r.title,...(r.reviewedTitleZh?{reviewedTitleZh:r.reviewedTitleZh}:{}),...(r.titleZh?{titleZh:r.titleZh}:{}),country:r.country,source:r.source,url:r.url,description:r.description,deadline:r.deadline||'',score,reasons,checks,checkedAt:r.verifiedAt,expiresAt:r.expiresAt});
+    matches.push({opportunity:r.id,reference:r.reference||r.id,direction,title:r.title,...(r.reviewedTitleZh?{reviewedTitleZh:r.reviewedTitleZh}:{}),...(r.titleZh?{titleZh:r.titleZh}:{}),country:r.country,source:r.source,url:r.url,description:r.description,deadline:r.deadline||'',score,reasons,checks,checkedAt:r.verifiedAt,expiresAt:r.expiresAt});
   }
   return matches.sort((a,b)=>b.score-a.score || a.opportunity.localeCompare(b.opportunity));
 }
