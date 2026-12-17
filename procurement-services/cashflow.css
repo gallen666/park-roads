@@ -1,17 +1,20 @@
 #cashflow-app[hidden] { display: none; }
-.funding-box { margin-top: 1.25rem; padding: 1rem clamp(1rem,3vw,2rem); background: #fff; color: #163651; border: 1px solid #a9c2cf; border-radius: .5rem; }
+.funding-box { margin-top: 1.25rem; padding: 1rem clamp(1rem,3vw,2rem); background: var(--of-panel); color: var(--of-text); border: 1px solid var(--of-line); border-radius: .5rem; }
 .funding-box summary { cursor: pointer; font-weight: 700; }
 .funding-box p, .funding-box caption { font-size: 1rem; line-height: 1.65; }
 .funding-box p { margin-block: .8rem; }
 .funding-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap: .85rem; }
-.funding-fields label { display: grid; gap: .4rem; color: #284555; font-size: .94rem; }
-.funding-fields input { min-width: 0; width: 100%; padding: .65rem; border: 1px solid #94acb8; border-radius: .3rem; color: #142d40; background: white; font: inherit; }
-.funding-fields input:disabled { background: #edf1f4; color: #647687; }
-.funding-form button { border: none; background: #174c72; color: white; padding: .65rem 1rem; font: inherit; font-weight: 650; border-radius: .3rem; cursor: pointer; }
+.funding-fields label { display: grid; gap: .4rem; color: var(--of-text); font-size: .94rem; }
+.funding-fields input { min-width: 0; width: 100%; padding: .65rem; border: 1px solid #506681; border-radius: .3rem; color: var(--of-text); background: var(--of-panel-alt); color-scheme: dark; font: inherit; }
+.funding-fields input:disabled { background: var(--of-panel-alt); color: var(--of-muted); opacity: .75; }
+.funding-form button { border: none; background: var(--of-blue); color: #0b1220; min-height: 44px; padding: .65rem 1rem; font: inherit; font-weight: 650; border-radius: .3rem; cursor: pointer; }
 .funding-result:not(:empty) { margin-top: 1.1rem; }
-.funding-result strong { font-size: 1.25rem; }
+.funding-result strong { font-size: 1.25rem; color: var(--of-gold); font-variant-numeric: tabular-nums; }
 .funding-table { overflow-x: auto; max-width: 100%; }
 .funding-table table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .funding-table caption { text-align: left; font-weight: 650; }
-.funding-table th, .funding-table td { padding: .55rem; border-bottom: 1px solid #d5e0e5; text-align: right; white-space: nowrap; }
+.funding-table th, .funding-table td { padding: .55rem; border-bottom: 1px solid var(--of-line); text-align: right; white-space: nowrap; }
 .funding-table th:first-child, .funding-table td:first-child { white-space: normal; text-align: left; min-width: 9rem; }
+
+.funding-box summary, .funding-table th { color: var(--of-blue); }
+.funding-table td { font-variant-numeric: tabular-nums; }

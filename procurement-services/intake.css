@@ -1,11 +1,40 @@
-#trade-intake .trade-intake-card[hidden],#trade-intake form[hidden]{display:none}
-#trade-intake .trade-intake-card{color:#132f39;background:#f5fbf8;border:1px solid #98b9ad;border-radius:14px;padding:clamp(18px,4vw,34px);margin:1.5rem 0;font:1rem/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
-#trade-intake .trade-intake-card h3{font-size:1.4rem;color:#123d39;margin:0 0 .5rem}
-#trade-intake .trade-intake-card p{margin:.6rem 0 1rem;color:#34534f}
-#trade-intake .trade-intake-contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem}
-#trade-intake form>label,#trade-intake .trade-intake-contact label{display:grid;gap:.3rem;margin:.65rem 0;font-weight:600}
-#trade-intake input:not([type=checkbox]),#trade-intake textarea{display:block;box-sizing:border-box;color:#112d35;border:1px solid #8aaba0;background:white;border-radius:5px;width:100%;min-width:0;font:inherit;padding:.55rem .75rem}
-#trade-intake form .trade-consent{display:block;font-weight:400}
-#trade-intake form .trade-consent input{display:inline;width:auto;margin-right:.5rem}
-#trade-intake a{color:#085f55;text-decoration:underline}#trade-intake button{font:inherit;font-weight:700;padding:.65rem 1rem;border:0;border-radius:6px;color:#fff;background:#075e53;cursor:pointer}#trade-intake button:disabled{opacity:.65}
-#trade-intake .trade-submit-status:not(:empty){font-weight:650;overflow-wrap:anywhere}
+#trade-intake .trade-intake-card[hidden], #trade-intake form[hidden] { display: none; }
+#trade-intake .trade-intake-card {
+  color: var(--of-text);
+  background: var(--of-panel-alt);
+  border: 1px solid var(--of-line);
+  border-top: 2px solid var(--of-blue);
+  border-radius: .6rem;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  margin: 1.5rem 0;
+}
+#trade-intake .trade-intake-card h3 { font-size: 1.3rem; margin: 0 0 .5rem; }
+#trade-intake .trade-intake-card p { color: var(--of-muted); margin: .6rem 0 1rem; }
+#trade-intake .trade-intake-contact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .65rem 1rem;
+}
+#trade-intake form > label, #trade-intake .trade-intake-contact label {
+  display: grid;
+  gap: .3rem;
+  margin: .65rem 0;
+  font-weight: 650;
+}
+#trade-intake form .trade-consent { display: block; font-weight: 450; }
+#trade-intake form .trade-consent input { display: inline; width: auto; margin-right: .5rem; }
+#trade-intake a { color: var(--of-blue); text-decoration: underline; }
+#trade-intake button {
+  min-height: 44px;
+  padding: .65rem 1.05rem;
+  border: 1px solid var(--of-blue);
+  border-radius: .38rem;
+  color: #0b1220;
+  background: var(--of-blue);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+#trade-intake button:hover { background: #7dd3fc; }
+#trade-intake button:disabled { opacity: .65; }
+#trade-intake .trade-submit-status:not(:empty) { font-weight: 650; color: var(--of-gold); overflow-wrap: anywhere; }
