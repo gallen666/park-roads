@@ -91,14 +91,24 @@
   function storageStatus() {
     $('storage-state').textContent=unsaved ? '本次修改暂存在此页，离开前请导出报告。' : '草稿随填随存于当前浏览器。';
   }
-  function openDraft(key,raw) {
+  function rememberActive(key,forNewTabs) {
+    try { sessionStorage.setItem(activeKey,key); } catch { /* The current page remains usable. */ }
+    if (forNewTabs) {
+      try { localStorage.setItem(activeKey,key); } catch { /* A new tab can choose the draft explicitly. */ }
+    }
+  }
+  function openDraft(key,raw,selected=false) {
     const incoming=checkedDraft(raw,key);
+    const editingScope=!selected && project && key===currentKey() &&
+      ($('park-name').value!==project.park || $('park-period').value!==project.period || $('park-scope').value!==project.scope);
     project=incoming; lastSaved=raw; unsaved=false;
-    try { localStorage.setItem(activeKey,key); } catch { /* The local draft remains usable. */ }
-    $('park-name').value=project.park; $('park-period').value=project.period; $('park-scope').value=project.scope;
+    if (selected) rememberActive(key,true);
+    if (!editingScope) {
+      $('park-name').value=project.park; $('park-period').value=project.period; $('park-scope').value=project.scope;
+    }
     refreshPage();
   }
-  function commit(change) {
+  function commit(change,{requireSaved=false}={}) {
     if (!project) return false;
     const key=currentKey();
     let stored;
@@ -116,11 +126,18 @@
       } catch (err) { message(err.message); }
       return false;
     }
-    try { change(project); }
+    const updated=requireSaved ? JSON.parse(JSON.stringify(project)) : project;
+    try { change(updated); }
     catch (err) { message(err.message); return false; }
-    const serialized=JSON.stringify(project);
-    try { localStorage.setItem(key,serialized); lastSaved=serialized; unsaved=false; }
-    catch { unsaved=true; }
+    const serialized=JSON.stringify(updated);
+    try { localStorage.setItem(key,serialized); project=updated; lastSaved=serialized; unsaved=false; }
+    catch {
+      if(requireSaved) {
+        message('复评记录未保存。请检查本地存储后再试，填写内容已保留在当前标签。');
+        return false;
+      }
+      unsaved=true;
+    }
     storageStatus();
     return true;
   }
@@ -145,12 +162,12 @@
       let raw=null;
       try { raw=getStorage(key); } catch { /* Establish a session-only draft. */ }
       if (raw!==null) {
-        try { openDraft(key,raw); } catch(err) { message(err.message); return; }
+        try { openDraft(key,raw,true); } catch(err) { message(err.message); return; }
       } else {
         project=E.createProject({park,period,scope});
         lastSaved=null; unsaved=false;
         if (!commit(()=>{})) return;
-        try { localStorage.setItem(activeKey,key); } catch { /* Draft may be temporary. */ }
+        rememberActive(key,true);
       }
     }
     refreshPage();
@@ -163,7 +180,7 @@
   $('draft-picker').addEventListener('change',event=>{
     const key=event.target.value;
     if (!key || !safelyLeave()) { event.target.value=currentKey(); return; }
-    try { openDraft(key,getStorage(key)); } catch(err) { message(err.message); }
+    try { openDraft(key,getStorage(key),true); } catch(err) { message(err.message); }
   });
 
   function percentage(rate) { return rate===null ? '—' : rate.toFixed(2)+'%'; }
@@ -328,7 +345,9 @@
     function bind(id) {
       if(!records.some(x=>x.id===id))return;
       if(changeRow(r=>{r.evidenceIds=[...new Set([...(r.evidenceIds||[]),id])];})) {
-        syncRefs();syncHints(); message('证据已关联到 '+c.id);
+        if(body.isConnected) {syncRefs();syncHints();}
+        else renderCriteria();
+        message('证据已关联到 '+c.id);
       }
     }
     picker.addEventListener('change',()=>bind(picker.value));
@@ -412,12 +431,26 @@
     }
   }
   function reviewForm(task) {
-    const scopeKey=currentKey(), draftKey=JSON.stringify([scopeKey,task.id]);
+    const scopeKey=currentKey(), draftKey='openflowone.eco-park.review-input.v1:'+JSON.stringify([scopeKey,task.id,task.createdAt]);
+    const draftStatus=elem('p',{class:'fine','aria-live':'polite'});
+    if(!pendingReviews.has(draftKey)) {
+      try {
+        const saved=JSON.parse(sessionStorage.getItem(draftKey));
+        if(saved && typeof saved==='object' && !Array.isArray(saved)) pendingReviews.set(draftKey,saved);
+      } catch { /* Other reviews and submitted records can still be opened. */ }
+    }
+    if(pendingReviews.has(draftKey)) draftStatus.textContent='复评草稿待保存。保存后计入正式报告。';
     const form=elem('form',{class:'review-form review-block','data-project':scopeKey,'data-task':task.id});
     function remember(field,value) {
       const draft=pendingReviews.get(draftKey) || {};
       draft[field]=value;
       pendingReviews.set(draftKey,draft);
+      try {
+        sessionStorage.setItem(draftKey,JSON.stringify(draft));
+        draftStatus.textContent='复评草稿待保存。保存后计入正式报告。';
+      } catch {
+        draftStatus.textContent='复评草稿暂存在当前页面，刷新前请保存复评记录。';
+      }
     }
     function rememberInput(event) {
       if(event.target.name) remember(event.target.name,event.target.value);
@@ -441,17 +474,20 @@
         if(form.isConnected) choices(item.id);
         else if(currentKey()===scopeKey) renderTasks(task.id);
       }),{'data-action':'new-review-evidence'}));
-    form.append(fields,controls);
+    form.append(fields,controls,draftStatus);
     for(const [name,value] of Object.entries(pendingReviews.get(draftKey) || {})) {
-      form.elements.namedItem(name).value=value;
+      const field=form.elements.namedItem(name);
+      if(field && typeof value==='string') field.value=value;
     }
     form.addEventListener('submit',event=>{
       event.preventDefault();
       const evidenceIds=pick.value ? [pick.value] : [];
       refreshEvidence();
       if(evidenceIds.some(id=>!records.some(r=>r.id===id))){message('所选证据已无法读取，请重新选择。');choices();return;}
-      if(commit(p=>E.reviewTask(p.tasks.find(t=>t.id===task.id),{date:date.value,reviewer:reviewer.value,actual:actual.value,status:status.value,evidenceIds}))){
-        pendingReviews.delete(draftKey);renderTasks(task.id);message('复评记录已保存。');
+      if(commit(p=>E.reviewTask(p.tasks.find(t=>t.id===task.id),{date:date.value,reviewer:reviewer.value,actual:actual.value,status:status.value,evidenceIds}),{requireSaved:true})){
+        pendingReviews.delete(draftKey);
+        try {sessionStorage.removeItem(draftKey);} catch { /* Session storage may be unavailable. */ }
+        renderTasks(task.id);message('复评记录已保存。');
       }
     });
     return form;
@@ -498,10 +534,19 @@
       key=keyFor(park,period);
       $('park-name').value=park;$('park-period').value=period;
     } else {
-      try {key=getStorage(activeKey);} catch { /* Local storage is optional. */ }
+      try {key=sessionStorage.getItem(activeKey);} catch { /* Local storage can supply the initial choice. */ }
+      if(!key) try {key=getStorage(activeKey);} catch { /* Both storage areas are optional. */ }
     }
     if(key?.startsWith(draftPrefix)){
-      try {const raw=getStorage(key); if(raw){ openDraft(key,raw); return; }}catch(err){message(err.message);}
+      try {
+        const identity=JSON.parse(key.slice(draftPrefix.length));
+        if(!Array.isArray(identity) || identity.length!==2 || identity.some(x=>typeof x!=='string' || !x.trim())) throw Error('请重新选择园区和评估期间。');
+        const raw=getStorage(key);
+        if(raw) {
+          openDraft(key,raw);rememberActive(key,Boolean(transfer));return;
+        }
+        $('park-name').value=identity[0];$('park-period').value=identity[1];rememberActive(key,false);
+      } catch(err){message(err.message);}
     }
     refreshPage();
   }

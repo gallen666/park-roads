@@ -15,6 +15,27 @@
   let scope = null, scene = null, activeTab = 'scene', activeCheck = 'D1';
   let lastRaw = null, unsaved = false, bank = [], bankError = '';
   const temporary = new Map();
+  const sessionOnlyFallback = new Map();
+  function formKey(type,taskId='') {
+    return 'openflowone.park-upgrade.form.v1:'+JSON.stringify([scope.park,scope.period,scene.id,type,taskId]);
+  }
+  function formDraft(key) {
+    if(sessionOnlyFallback.has(key)) return sessionOnlyFallback.get(key) || {};
+    try {
+      const value=JSON.parse(sessionStorage.getItem(key));
+      return value && typeof value==='object' && !Array.isArray(value) ? value : {};
+    } catch { return {}; }
+  }
+  function saveForm(key,values) {
+    try {
+      if(values) sessionStorage.setItem(key,JSON.stringify(values));
+      else sessionStorage.removeItem(key);
+      sessionOnlyFallback.delete(key);
+    } catch {
+      sessionOnlyFallback.set(key,values);
+      if(values) notice('表单草稿暂存在此页面，离开前请完成登记。',true);
+    }
+  }
   function element(tag, attrs={}, text) {
     const node=document.createElement(tag);
     for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
@@ -34,7 +55,9 @@
   function area(s) { return recordPrefix+JSON.stringify([s.park,s.period])+':'; }
   function keyFor(s,id) {return area(s)+id;}
   function remember() {
-    try {localStorage.setItem(lastKey,JSON.stringify({...scope,id:scene?.id||''}));} catch { /* Draft writes have their own status. */ }
+    const context={...scope,id:scene?.id||''};
+    try {localStorage.setItem(lastKey,JSON.stringify(context));} catch { /* An explicit scope can still be entered. */ }
+    try {sessionStorage.setItem(lastKey,JSON.stringify({...context,tab:activeTab}));} catch { /* Current-page navigation remains usable. */ }
   }
   function parse(raw) {
     const data=JSON.parse(raw);
@@ -67,18 +90,29 @@
     for (const [key,entry] of temporary) if (key.startsWith(ns)) entries.set(entry.scene.id,entry.scene);
     return [...entries.values()].sort((a,b)=>a.name.localeCompare(b.name,'zh-CN'));
   }
-  function persist() {
-    if (!scope || !scene) return;
+  function persist(candidate=scene) {
+    if (!scope || !scene) return false;
     const key=keyFor(scope,scene.id);
     try {
-      if (localStorage.getItem(key)!==lastRaw) throw Error('另一标签页已更新本场景');
-      const raw=JSON.stringify(scene);
-      localStorage.setItem(key,raw); lastRaw=raw; temporary.delete(key);
+      if (localStorage.getItem(key)!==lastRaw) {
+        if(candidate!==scene && !unsaved) {
+          currentList(scene.id);
+          notice('其他标签页已更新场景。复评草稿已保留，请核对最新记录后保存。',true);
+          return false;
+        }
+        throw Error('另一标签页已更新本场景');
+      }
+      const raw=JSON.stringify(candidate);
+      localStorage.setItem(key,raw); scene=candidate; lastRaw=raw; temporary.delete(key);
       unsaved=false; $('up-save').textContent='已保存在本浏览器'; $('up-save').dataset.ok='true'; delete $('up-save').dataset.error;
+      return true;
     } catch(err) {
+      if(candidate!==scene) {
+        notice('复评未保存，表单输入已保留。'+err.message,true);return false;
+      }
       temporary.set(key,{scene,raw:lastRaw}); unsaved=true;
       $('up-save').textContent='尚未保存，请先导出报告'; $('up-save').dataset.error='true'; delete $('up-save').dataset.ok;
-      notice('本次修改暂存在此页面。'+err.message+'。请导出场景报告留存。',true);
+      notice('本次修改暂存在此页面。'+err.message+'。请导出场景报告留存。',true);return false;
     }
   }
   function loadBank() {
@@ -125,11 +159,11 @@
     $('up-save').dataset.error=String(unsaved); delete $('up-save').dataset.ok;
     remember(); draw();
   }
-  function openScope(s,preferred='') {
+  function openScope(s,preferred='',tab='scene') {
     scope={park:trim(s.park),period:trim(s.period)};
     $('up-park').value=scope.park; $('up-period').value=scope.period;
     $('up-manager').hidden=false; $('up-scope-label').textContent='已打开 '+scope.park+' · '+scope.period;
-    activeCheck='D1';activeTab='scene';loadBank();currentList(preferred);
+    activeCheck='D1';activeTab=fields.includes(tab)?tab:'scene';loadBank();currentList(preferred);
   }
   function safeSwitch() {
     if (!unsaved) return true;
@@ -169,7 +203,7 @@
       if (unsaved) {unsaved=false;$('up-save').textContent='已导出，本机草稿尚未保存';}
     }catch(err){notice(err.message,true);}
   });
-  function go(tab) {if(!fields.includes(tab))return;activeTab=tab;notice('');loadBank();draw();}
+  function go(tab) {if(!fields.includes(tab))return;activeTab=tab;remember();notice('');loadBank();draw();}
   document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
   document.querySelectorAll('[data-transfer]').forEach(link=>link.addEventListener('click',()=>{
     try {sessionStorage.removeItem(transferKey);if(scope)sessionStorage.setItem(transferKey,JSON.stringify(scope));}catch{}
@@ -304,7 +338,7 @@
     n.value=value??'';box.append(n);host.append(box);return n;
   }
   function renderTasks(host) {
-    caption(host,'整改任务与复评','保存实际结果、复核人和验收凭证，按时间保留复评记录。');
+    caption(host,'整改任务与复评','填写中的复评保存在本标签页。点击“保存复评记录”后纳入场景报告。');
     if(!scene.tasks.length) {host.append(para('本场景尚无整改任务。'),action('选择改造机会',()=>go('capability')));return;}
     for(const task of scene.tasks) {
       const card=element('article',{class:'task-card','data-task':task.criterionId});
@@ -318,17 +352,30 @@
         card.append(prior);
       }
       const form=element('details',{class:'fold'});form.open=true;form.append(element('summary',{},'登记复评'));
-      const rg=grid(form);
-      const date=reviewInput(rg,'date','复评日期',today(),'date'), reviewer=reviewInput(rg,'reviewer','复核人','','text');
-      const actual=reviewInput(rg,'actual','实际结果与单位','','textarea');
-      const status=reviewInput(rg,'status','任务状态',task.status==='closed'?'closed':'in_progress','',Object.entries(statusNames));
-      const record={evidenceIds:[]};
+      const rg=grid(form), key=formKey('review',task.id), draft=formDraft(key);
+      const date=reviewInput(rg,'date','复评日期',draft.date??today(),'date');
+      const reviewer=reviewInput(rg,'reviewer','复核人',draft.reviewer??'','text');
+      const actual=reviewInput(rg,'actual','实际结果与单位',draft.actual??'','textarea');
+      const status=reviewInput(rg,'status','任务状态',draft.status??(task.status==='closed'?'closed':'in_progress'),'',Object.entries(statusNames));
+      const record={evidenceIds:Array.isArray(draft.evidenceIds)?draft.evidenceIds.slice():[]};
+      function rememberReview(event) {
+        const node=event.target;
+        if(node.dataset.review) draft[node.dataset.review]=node.value;
+        else if(node.hasAttribute('data-review-evidence')) {
+          draft.evidenceIds=[...form.querySelectorAll('[data-review-evidence]:checked')].map(input=>input.value);
+        } else return;
+        saveForm(key,draft);
+      }
+      form.addEventListener('input',rememberReview);
+      form.addEventListener('change',rememberReview);
       refs(form,'本次验收凭证',record,'evidenceIds',false);
       form.append(action('保存复评记录',()=>{
         const validated=record.evidenceIds.filter(id=>bank.some(item=>item.id===id));
         try {
-          core.reviewTask(task,{date:date.value,reviewer:reviewer.value,actual:actual.value,status:status.value,evidenceIds:validated});
-          edited();draw();if(!unsaved)notice('已记录本次复评。');
+          const candidate=JSON.parse(JSON.stringify(scene));
+          core.reviewTask(candidate.tasks.find(t=>t.id===task.id),{date:date.value,reviewer:reviewer.value,actual:actual.value,status:status.value,evidenceIds:validated});
+          if(!persist(candidate)) return;
+          saveForm(key,null);draw();notice('已记录本次复评。');
         }catch(err){notice(err.message,true);}
       },{'data-review-save':task.criterionId}));
       card.append(form);host.append(card);
@@ -339,19 +386,21 @@
     if(bankError)host.append(para(bankError));
     const form=element('form',{class:'subpanel'});
     const g=grid(form);
-    const controls={};
-    for(const [key,title,placeholder,long] of [
+    const controls={}, key=formKey('evidence'), draft=formDraft(key);
+    for(const [field,title,placeholder,long] of [
       ['title','凭证名称','例如 业务办理时长月报',false],['source','证据出处','文件名、日期、页码或记录号',false],['observation','原始观测','数值、单位、记录范围与期间',true]
     ]) {
       const l=element('label',{class:'field'+(long?' wide':'')});l.append(element('span',{},title));
-      const n=element(long?'textarea':'input',{id:'up-e-'+key,placeholder});if(!long)n.type='text';if(key==='source')n.required=true;
-      controls[key]=n;l.append(n);g.append(l);
+      const n=element(long?'textarea':'input',{id:'up-e-'+field,placeholder});if(!long)n.type='text';if(field==='source')n.required=true;
+      n.value=draft[field]??'';
+      n.addEventListener('input',()=>{draft[field]=n.value;saveForm(key,draft);});
+      controls[field]=n;l.append(n);g.append(l);
     }
     form.append(element('button',{type:'submit',class:'btn primary',id:'up-e-add'},'登记共用证据'));
     form.addEventListener('submit',evt=>{
       evt.preventDefault();
       try {const saved=evidence.add(scope,{title:controls.title.value,source:controls.source.value,observation:controls.observation.value});
-        loadBank();draw();notice('已登记 '+saved.title+' · '+saved.id+'。可在实绩或能力条目中引用。');
+        saveForm(key,null);loadBank();draw();notice('已登记 '+saved.title+' · '+saved.id+'。可在实绩或能力条目中引用。');
       }catch(err){notice(err.message,true);}
     });
     host.append(form,element('h3',{},'本园区本期凭证（'+bank.length+'）'));
@@ -362,12 +411,22 @@
     }
   }
   const renderers={scene:renderScene,impact:renderImpact,capability:renderCapability,tasks:renderTasks,evidence:renderEvidence};
-  let formInProgress=false;
-  $('up-body').addEventListener('input',()=>{
-    if (activeTab==='tasks' || activeTab==='evidence') formInProgress=true;
-  });
+  function preservingFormFocus(update) {
+    const field=document.activeElement, card=field?.closest('[data-task]');
+    const attr=['data-review','data-review-evidence'].find(a=>field?.hasAttribute(a));
+    let selector='';
+    if(card && attr) selector='[data-task="'+CSS.escape(card.dataset.task)+'"] ['+attr+'="'+CSS.escape(field.getAttribute(attr))+'"]';
+    else if(field?.id.startsWith('up-e-')) selector='#'+CSS.escape(field.id);
+    const start=selector?field.selectionStart:null, end=selector?field.selectionEnd:null;
+    update();
+    const restored=selector && document.querySelector(selector);
+    if(restored) {
+      restored.focus({preventScroll:true});
+      if(start!=null) restored.setSelectionRange(start,end);
+    }
+  }
   function draw() {
-    formInProgress=false;$('up-work').hidden=!scene;const host=$('up-body');host.replaceChildren();
+    $('up-work').hidden=!scene;const host=$('up-body');host.replaceChildren();
     if(scene) {
       $('up-scene-title').textContent=scene.name;
       document.querySelectorAll('[data-tab]').forEach(n=>n.setAttribute('aria-current',n.dataset.tab===activeTab?'page':'false'));
@@ -375,24 +434,21 @@
     }
     drawSummary();
   }
-  window.addEventListener('beforeunload',e=>{if(unsaved){e.preventDefault();e.returnValue='';}});
+  window.addEventListener('beforeunload',e=>{if(unsaved || [...sessionOnlyFallback.values()].some(Boolean)){e.preventDefault();e.returnValue='';}});
   window.addEventListener('storage',e=>{
     if(!scope || unsaved)return;
     if(e.key?.startsWith(recordPrefix) || e.key===null) {
       if(e.key && !e.key.startsWith(area(scope))) return;
       if(e.key && scene && e.key!==keyFor(scope,scene.id)) {
         listOptions(draftList(scope)).value=scene.id;
-      } else if(formInProgress) {
-        notice('其他标签页已更新场景。请先留存本页正在填写的内容，再刷新读取。');
       } else {
-        currentList(scene?.id);
+        preservingFormFocus(()=>currentList(scene?.id));
       }
       return;
     }
     if(e.key?.startsWith('openflowone.park-evidence.record.v1:'+JSON.stringify([scope.park,scope.period])+':')) {
       loadBank();
-      if(formInProgress) notice('本园区新增了共用证据。保存正在填写的内容后可选择新凭证。');
-      else draw();
+      preservingFormFocus(draw);
     }
   });
   let start=null;
@@ -400,6 +456,12 @@
     const raw=sessionStorage.getItem(transferKey);sessionStorage.removeItem(transferKey);
     if(raw)start=JSON.parse(raw);
   }catch{}
+  let previous;
+  try {previous=JSON.parse(sessionStorage.getItem(lastKey));}catch{}
+  if(start && previous && trim(start.park)===trim(previous.park) && trim(start.period)===trim(previous.period)) {
+    start={...start,id:previous.id};
+  }
+  if(!start) start=previous;
   if(!start) {try {start=JSON.parse(localStorage.getItem(lastKey));}catch{}}
-  if(trim(start?.park) && trim(start?.period)) openScope(start,typeof start.id==='string'?start.id:'');
+  if(trim(start?.park) && trim(start?.period)) openScope(start,typeof start.id==='string'?start.id:'',start.tab);
 })();
