@@ -79,6 +79,9 @@ async function exportText(page,browser,filename) {
     await first.locator('[name=reviewer]').fill('季度复核岗');
     await first.locator('[name=date]').fill('2026-09-29');
     await first.locator('[name=status]').selectOption('in_progress');
+    const reviewEvidence=first.locator('[name=evidence]');
+    const evidenceId=await reviewEvidence.locator('option').filter({hasText:currentSource}).getAttribute('value');
+    await reviewEvidence.selectOption(evidenceId);
 
     // A concurrent write to the current assessment must not reset B's pending choice of a new period.
     await b.goto(base.href);
@@ -107,7 +110,7 @@ async function exportText(page,browser,filename) {
     assert.equal(await (await review(a)).locator('[name=actual]').inputValue(),'');
     await chooseDraft(a,park+' · '+quarter);
     const resumed=await review(a);
-    for(const [name,value] of Object.entries({actual:draftResult,reviewer:'季度复核岗',date:'2026-09-29',status:'in_progress'}))
+    for(const [name,value] of Object.entries({actual:draftResult,reviewer:'季度复核岗',date:'2026-09-29',status:'in_progress',evidence:evidenceId}))
       assert.equal(await resumed.locator('[name='+name+']').inputValue(),value);
     // Inject a browser-only quota failure for the assessment key. The review must stay pending.
     await a.evaluate(()=>{
