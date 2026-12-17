@@ -151,6 +151,43 @@
   const valueMap = container => Object.fromEntries([...container.querySelectorAll('[name]')].map(el => [el.name, trim(el.value)]));
   const picked = new Map();
   const marketData = window.OpenFlowMarkets || {};
+  const requestedSupplier = new URLSearchParams(location.search).get('supplier');
+  const referral = $('supplier-referral');
+  let referralHandled = false;
+  let linkedSupplier = null;
+  function resetReferral() {
+    referralHandled = true;
+    if (linkedSupplier) picked.delete(linkedSupplier.id);
+    linkedSupplier = null;
+    referral.hidden = true;
+    referral.replaceChildren();
+  }
+  function loadSupplier() {
+    if (!requestedSupplier || referralHandled) return;
+    const all = [...(window.OpenFlowInternational?.suppliers || []),...(marketData.suppliers || [])];
+    const row = all.find(item=>item.id===requestedSupplier);
+    if (!row) {
+      referral.hidden = false;
+      referral.textContent = '当前清单尚未载入这条货源。你也可以自行填写产品并委托寻源。';
+      return;
+    }
+    if (form.elements.product.value || picked.size) {
+      resetReferral();
+      return;
+    }
+    linkedSupplier = row;
+    referralHandled = true;
+    picked.set(row.id,row);
+    form.elements.product.value = row.product.slice(0,form.elements.product.maxLength);
+    form.elements.markets.value = row.country;
+    const origin = make('a','查看货源原文');
+    origin.href = row.url; origin.target = '_blank'; origin.rel = 'noopener noreferrer';
+    const remove = make('button','移除这条货源');
+    remove.type = 'button'; remove.className = 'quiet';
+    remove.addEventListener('click',()=>{resetReferral();invalidate();refreshSources();});
+    referral.hidden = false;
+    referral.replaceChildren(make('h2','已带入的货源'),make('p',row.name+' · '+row.product),make('p','补充数量和交付地，生成的委托将附上这条原文。'),origin,remove);
+  }
   const request = () => ({...valueMap($('request')),publicCandidates:[...picked.values()]});
   function refreshSources() {
     const r = request();
@@ -170,7 +207,10 @@
       const select=make('button',picked.has(item.id)?'移出寻源委托':'加入寻源委托');
       select.type='button';select.className='secondary';select.setAttribute('aria-pressed',String(picked.has(item.id)));
       select.addEventListener('click',()=>{
-        if (picked.has(item.id)) picked.delete(item.id); else picked.set(item.id,item);
+        if (picked.has(item.id)) {
+          picked.delete(item.id);
+          if (linkedSupplier?.id===item.id) resetReferral();
+        } else picked.set(item.id,item);
         select.textContent=picked.has(item.id)?'移出寻源委托':'加入寻源委托';
         select.setAttribute('aria-pressed',String(picked.has(item.id)));
         invalidate();
@@ -251,7 +291,7 @@
     return row;
   }
   function loadExample() {
-    invalidate(); picked.clear(); sample = true;
+    resetReferral(); invalidate(); picked.clear(); sample = true;
     const fields = {product:'6205-2RS 工业轴承',specs:'25 × 52 × 15 mm，双面密封；须提供材质和尺寸检验记录。',quantity:'1000',unit:'件',destination:'中国苏州',markets:'德国、日本、瑞典',currency:'CNY',budget:'37000',deadline:''};
     for (const [key,value] of Object.entries(fields)) form.elements.namedItem(key).value = value;
     offersBox.replaceChildren();
@@ -299,7 +339,12 @@
   }
   form.addEventListener('input', e => {
     if (e.target.name === 'product') e.target.setCustomValidity('');
-    if (e.target.name === 'product' || e.target.name === 'markets') { picked.clear(); refreshSources(); }
+    if (e.target.name === 'product' || e.target.name === 'markets') {
+      picked.clear();
+      if (linkedSupplier) picked.set(linkedSupplier.id,linkedSupplier);
+      else if (requestedSupplier) resetReferral();
+      refreshSources();
+    }
     if (e.target.name === 'quoteCurrency' || e.target.name === 'currency') syncRates();
     invalidate();
   });
@@ -316,7 +361,7 @@
     addOffer().querySelector('input').focus();
   });
   form.addEventListener('reset', () => {
-    sample = false; picked.clear(); invalidate(); form.elements.product.setCustomValidity('');
+    sample = false; resetReferral(); picked.clear(); invalidate(); form.elements.product.setCustomValidity('');
     offersBox.replaceChildren(); $('quote-panel').open = false; $('example-state').hidden = true;
     addOffer(); addOffer(); queueMicrotask(refreshSources); form.elements.product.focus(); $('status').textContent = '已清空。';
   });
@@ -332,6 +377,6 @@
     try { await navigator.clipboard.writeText(draftInput.value); $('draft-status').textContent='正文已复制。'; }
     catch { draftInput.focus(); draftInput.select(); $('draft-status').textContent='已选中正文，请使用设备的复制功能。'; }
   });
-  document.addEventListener('trade:markets-updated',refreshSources);
-  addOffer(); addOffer(); refreshSources();
+  document.addEventListener('trade:markets-updated',()=>{loadSupplier();refreshSources();});
+  addOffer(); addOffer(); loadSupplier(); refreshSources();
 })();

@@ -1,3 +1,4 @@
+import publishers from '../procurement-services/markets/publishers.js';
 import {countryNames} from './country-names.mjs';
 const DAY = 86400000;
 const MAX_AGE = 72 * 3600000;
@@ -28,21 +29,6 @@ function geography(choices, actual) {
   if (!markets.length || markets.some(name=>world.has(name))) return true;
   const name=normal(actual),code=countryIds.get(name);
   return !!name && markets.some(target=>target===name || (code && (countryIds.get(target)===code || regionIds.get(target)?.has(code))));
-}
-const officialSites = new Map([
-  ['EEN Business Request',['een.ec.europa.eu','/partnering-opportunities/']],
-  ['EEN Business Offer',['een.ec.europa.eu','/partnering-opportunities/']],
-  ['HK GLD e-Tender Box',['pcms2.gld.gov.hk','/iprod/']],
-  ['CanadaBuys',['canadabuys.canada.ca','/en/tender-opportunities/tender-notice/']],
-  ['UK Find a Tender',['www.find-tender.service.gov.uk','/Notice/']]
-]);
-function officialURL(record) {
-  const endpoint=officialSites.get(record.source);
-  if(!endpoint) return false;
-  let link;
-  try { link=new URL(record.url); } catch { return false; }
-  return link.protocol==='https:' && !link.username && !link.password && !link.port &&
-    link.hostname===endpoint[0] && link.pathname.startsWith(endpoint[1]);
 }
 const synonyms = [
  ['彩涂镀锌钢卷','预涂镀锌钢卷','彩钢卷','ppgi','pre-painted galvanized steel coil','prepainted galvanized steel coil','pre painted galvanised steel coil'],
@@ -75,6 +61,11 @@ function activeUntil(record,aggregateUpdated,now) {
     if(!Number.isFinite(bound)) return null;
     expiration=Math.min(expiration,bound);
   }
+  if (record.displayUntil) {
+    const limit=Date.parse(record.displayUntil);
+    if(!Number.isFinite(limit))return null;
+    expiration=Math.min(expiration,limit);
+  }
   return expiration>now?new Date(expiration).toISOString():null;
 }
 export function prepareFeed(feed,now=Date.now()) {
@@ -85,8 +76,8 @@ export function prepareFeed(feed,now=Date.now()) {
   const records=[], seen=new Set();
   for (const item of feed.records) {
     if (!item||!confirmed.has(item.source)||!['demand','supply'].includes(item.side)||!item.id||!item.country||!item.title||!item.url||!item.description||!item.source)continue;
-    if(!officialURL(item) || seen.has(item.id))continue;
-    if((item.source==='EEN Business Offer')!==(item.side==='supply'))continue;
+    const publisher=publishers.forRecord(item);
+    if(!publisher || seen.has(item.id) || (!publisher.catalogue && !item.deadline && !item.deadlineAt))continue;
     const expiresAt=activeUntil(item,updated,now);
     if(!expiresAt)continue;
     seen.add(item.id);
@@ -116,6 +107,10 @@ export function matchProfile(profile, records) {
     const reasons=[sell?'对方发布了采购或合作需求，方向与企业可售产品一致。':'对方发布了供货或制造能力，方向与企业采购需求一致。','产品依据：'+labels.join('、'),'发布方市场：'+r.country+(markets?'；档案范围：'+markets:'；企业未限定市场。')];
     if(translationOnly)reasons.push('仅由标题的机器翻译命中，请对照官方原文复核产品含义。');
     const checks=sell?['核对买方身份、技术规格、数量、准入、截止时间及收款条件。']:['索取型号、样品、书面报价，核实产能、交期、运费、税费及付款条件。'];
+    if (r.evidenceType==='manufacturer_catalogue' || r.evidenceType==='exporter_directory') {
+      reasons[0]='供方公开资料列出了企业要采购的产品，可作为询价候选。';
+      checks[0]='向供方核实具体型号、原产地、库存或产能、目的地交付和书面报价。';
+    }
     const terms=sell?profile.sellTerms:profile.buyTerms;
     if(terms) checks.push('企业条件待逐项核实：'+terms);
     matches.push({opportunity:r.id,reference:r.reference||r.id,direction,title:r.title,...(r.reviewedTitleZh?{reviewedTitleZh:r.reviewedTitleZh}:{}),...(r.titleZh?{titleZh:r.titleZh}:{}),country:r.country,source:r.source,url:r.url,description:r.description,deadline:r.deadline||'',score,reasons,checks,checkedAt:r.verifiedAt,expiresAt:r.expiresAt});

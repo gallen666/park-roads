@@ -48,7 +48,8 @@ def translate(feed_path, weights):
     translator = ctranslate2.Translator(str(weights), device="cpu", compute_type="int8", intra_threads=2)
     source = sentencepiece.SentencePieceProcessor(model_file=str(weights / "source.spm"))
     target = sentencepiece.SentencePieceProcessor(model_file=str(weights / "target.spm"))
-    titles = list(dict.fromkeys(r["title"] for r in rows if re.search(r"[A-Za-z]{3}", r["title"])))
+    english = [r for r in rows if r.get("titleLanguage", "en").lower() in {"en", "english"}]
+    titles = list(dict.fromkeys(r["title"] for r in english if re.search(r"[A-Za-z]{3}", r["title"])))
     chinese = {}
     for i in range(0, len(titles), 16):
         batch = titles[i:i + 16]
@@ -58,7 +59,7 @@ def translate(feed_path, weights):
             text = target.decode(translation.hypotheses[0]).strip()
             if re.search(r"[\u3400-\u9fff]", text) and not re.search(r"(.{2,12})\1{4,}", text):
                 chinese[title] = text
-    for row in rows:
+    for row in english:
         if row["title"] in chinese:
             row["titleZh"] = chinese[row["title"]]
             row["translation"] = "opus-mt-en-zh"

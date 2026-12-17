@@ -48,6 +48,7 @@
   }
   function currentOpportunity(op, today, time) {
     if (!op.id || !op.buyer || !/^https:\/\//i.test(String(op.url)) || !/^\d{4}-\d{2}-\d{2}$/.test(op.deadline)) return false;
+    if(op.displayUntil && !(Date.parse(op.displayUntil)>time)) return false;
     return op.deadlineAt ? Number.isFinite(Date.parse(op.deadlineAt)) && Date.parse(op.deadlineAt) > time : op.deadline >= today;
   }
   function shortlist(ops, profile, today = isoDay(new Date()), time = Date.now()) {

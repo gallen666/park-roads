@@ -19,3 +19,9 @@ OpenFlowOne trade atlas uses Natural Earth 1:110m land geometry (public domain).
 https://www.naturalearthdata.com/about/terms-of-use/
 UK tender records contain public sector information licensed under the Open Government Licence v3.0.
 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+
+World Bank Procurement Notices are made available by the World Bank under CC BY 4.0.
+OpenFlowOne selects current invitations, normalizes fields, adds Chinese summaries,
+and links to each original notice published by the project implementing agency.
+https://datacatalog.worldbank.org/search/dataset/0037795/world-bank-procurement-notices
+https://creativecommons.org/licenses/by/4.0/
