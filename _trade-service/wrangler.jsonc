@@ -1,0 +1,9 @@
+{
+  "name": "openflowone-global-trade",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "d1_databases": [{"binding":"DB","database_name":"openflowone-trade-desk","database_id":"785a0c3a-8056-40ad-86ec-d1e4b7b4e8e3"}],
+  "ratelimits": [{"name":"INTAKE_LIMIT","namespace_id":"17122601","simple":{"limit":12,"period":60}}],
+  "triggers":{"crons":["20 3 * * *"]}
+}
