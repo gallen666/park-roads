@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123c42">
+<title>卖全球 · 全球买家开发与订单机会 | OpenFlowOne</title>
+<meta name="description" content="为园区企业梳理出口产品、目标市场与买家类型，匹配公开采购、推进商业询盘，生成可交给 OpenFlowOne 的订单开发需求。">
+<link rel="canonical" href="https://openflowone.hk/procurement-services/sell/">
+<link rel="stylesheet" href="./sell.css"><link rel="stylesheet" href="../intake.css">
+<script defer src="../markets/data.js"></script><script defer src="../markets/feed.js"></script><script defer src="./sell.js"></script><script defer src="../intake.js"></script>
+</head>
+<body>
+<a class="skip" href="#profile">跳至产品资料</a>
+<header><div class="wrap topline"><a class="brand" href="/" aria-label="OpenFlowOne 首页"><b>O</b>OpenFlowOne</a><nav aria-label="服务导航"><a href="../">全球贸易服务</a><a href="../buy/">买全球</a><a href="../#markets">市场入口</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap hero-inner"><div><p class="kicker">园区企业全球贸易服务 · 卖方工作台</p><h1>把产品卖给<br><em>合适的海外买家。</em></h1><p class="lede">从一个产品开始，选择你想进入的市场。可以寻找经销商和 OEM 客户，也可以筛选国际机构与政府采购。手上已有询盘，就带上买方要求一起核对。</p><a class="cta" href="#profile">填写我的产品</a></div>
+<aside aria-label="三种销售渠道"><h2>你想从哪里获得订单？</h2><dl><div><dt>商业买家</dt><dd>经销代理、品牌商、OEM 与产业客户</dd></div><div><dt>国际机构</dt><dd>联合国机构、发展项目等采购需求</dd></div><div><dt>公共采购</dt><dd>政府、公共事业单位和地方采购</dd></div></dl></aside></div></section>
+<div class="wrap work">
+<section id="profile" aria-labelledby="profile-title"><p class="kicker">产品与市场</p><h2 id="profile-title">生成我的买家开发单</h2><p class="intro">只填产品即可开始。填上型号、货期和交付地区，后续核对会更具体。</p>
+<form id="sales-form" autocomplete="off">
+<div class="fields">
+<label class="wide" for="product">可出口的产品或服务 <span>必填</span><input id="product" name="product" maxlength="140" required placeholder="例如：酒店布草、工业传感器或软件服务"></label>
+<label for="market">目标国家或地区<input id="market" name="market" maxlength="120" placeholder="全球，或多个市场，例如巴西、非洲"></label>
+<label for="channel">目标买家类型<select id="channel" name="channel"><option value="all">所有渠道</option><option value="commercial">商业买家 · 经销商 / OEM</option><option value="multilateral">国际机构与发展项目</option><option value="public">政府及公共事业采购</option></select></label>
+</div>
+<details><summary>补充产品能力或已有询盘</summary><div class="fields details-fields">
+<label for="specs">型号、技术规格或产品目录<textarea name="specs" id="specs" maxlength="600" rows="2" placeholder="型号、材质、接口、规格或产品目录摘要"></textarea></label>
+<label for="certs">认证及可提供的证明<textarea name="certs" id="certs" maxlength="400" rows="2" placeholder="证书适用的产品型号、市场与有效期"></textarea></label>
+<label for="capacity">可供数量、单位与周期<input id="capacity" name="capacity" maxlength="180" placeholder="例如：每月 2,000 件"></label>
+<label for="delivery">可交货地点、交期与售后<input id="delivery" name="delivery" maxlength="220" placeholder="例如：确认订单后 45 天发货，可提供备件"></label>
+<label for="payment">希望的收款条件<input id="payment" name="payment" maxlength="180" placeholder="例如：分批验收，逐批回款"></label>
+<label for="inquiry">已有商业询盘或招标项目<input id="inquiry" name="inquiry" maxlength="500" placeholder="买方要求、项目名称、编号或公开链接"></label>
+</div></details>
+<div class="form-actions"><button class="cta" type="submit">生成买家开发单</button><button id="example" class="text-button" type="button">使用产品示例</button><button class="text-button" type="reset">清空</button></div>
+<p class="help">资料在本页匹配。只有你确认提交服务需求时，才会发送给 OpenFlowOne。请勿填写买方私人联系方式或未公开的合同。</p>
+</form>
+<noscript>使用开发单需要启用 JavaScript。你也可以通过<a href="/contact/?intent=enterprise">企业服务联系入口</a>说明产品与目标市场。</noscript>
+</section>
+<section class="result" id="result" aria-labelledby="result-title" hidden>
+<p class="kicker">你的出口项目</p><h2 id="result-title" tabindex="-1">买家开发单</h2><p id="summary" class="result-summary"></p>
+<div class="result-grid"><article><h3>优先跟进</h3><ul id="next"></ul></article><article><h3>拿报价前先补齐</h3><ul id="gaps"></ul></article></div>
+<section class="matches" aria-labelledby="matches-title"><h3 id="matches-title">与你产品相关的已收录机会</h3><p>按产品词、目标市场和买方类型匹配已核对的公开记录。截止时间、准入条件及最新补遗以原公告为准。</p><div id="opportunities"></div></section>
+<section class="handover"><h3>选择委托范围</h3><p>请我们核对买家与渠道、梳理询盘，或先把这笔机会送入报价评估。正式报价、接单与信用条件由你的企业确认。</p>
+<label class="consent"><input type="checkbox" id="detail-consent">在委托摘要中附上所填的规格、认证、产能、交付及收款条件</label>
+<div id="trade-intake"></div><button type="button" id="make-draft" class="text-button">备用方式 · 预览邮件草稿</button>
+<div id="draft-box" hidden><label for="draft">邮件草稿 <span>可编辑</span></label><textarea id="draft" maxlength="4500" rows="8"></textarea><p>收件人 <a href="mailto:jitao.dai@163.com">jitao.dai@163.com</a>。使用邮件办理时，请在邮件应用中确认发送。</p><div class="form-actions"><button class="cta" id="email" type="button">在邮件应用中打开</button><button id="copy" type="button" class="text-button">复制需求</button></div></div>
+</section>
+</section>
+<section class="useful" aria-label="其他销售工具"><a href="../#markets"><span>市场入口</span><strong>前往各地公开市场与采购渠道</strong></a><a href="../project/#diagnosis"><span>已有项目和报价</span><strong>测算利润、进货上限和垫资</strong></a></section>
+<p id="status" role="status" aria-live="polite"></p>
+</div></main><footer><div class="wrap"><a href="../">OpenFlowOne 全球贸易服务</a><a href="/privacy/">隐私说明</a></div></footer>
+</body></html>

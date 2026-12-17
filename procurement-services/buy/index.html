@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#104b49">
+  <meta name="description" content="为园区企业从全球寻找设备、零部件与原材料。填写交付需求，比较不同国家和币种的供应方案，生成可审核的采购委托。">
+  <link rel="canonical" href="https://openflowone.hk/procurement-services/buy/">
+  <title>买全球 · 全球采购与询价 | OpenFlowOne</title>
+  <link rel="stylesheet" href="./buy.css">
+  <link rel="stylesheet" href="../intake.css">
+  <script defer src="../markets/data.js"></script>
+  <script defer src="../intake.js"></script>
+  <script defer src="./buy.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到采购需求</a>
+  <header><div class="shell nav-wrap">
+    <a class="brand" href="../"><span aria-hidden="true">O</span>OpenFlowOne</a>
+    <nav aria-label="全球贸易服务"><a href="../">全球贸易首页</a><a href="../sell/">卖全球</a><a href="../#markets">市场来源</a></nav>
+  </div></header>
+  <main class="shell" id="main">
+    <section class="intro">
+      <div><p class="kicker">全球贸易服务 / 买全球</p><h1>从全球找货，<br>把到货成本算清。</h1>
+        <p class="lede">为园区企业寻找设备、零部件和原材料。写下要买什么、送到哪里；已有报价时，可以把各地供货方案换成同一币种比较。</p>
+        <a class="action primary" href="#request">填写采购需求</a></div>
+      <aside class="route"><h2>一次采购委托怎样进行</h2>
+        <ol><li><b>明确需求</b><span>规格、交付地、期望数量与交期</span></li>
+          <li><b>核实货源</b><span>候选供应商、书面报价、样品与到货成本</span></li>
+          <li><b>确认采购</b><span>由你确认供应方、付款条件与下单授权</span></li></ol></aside>
+    </section>
+
+    <form id="buy-form" hidden autocomplete="off">
+      <section class="card" id="request" aria-labelledby="request-title">
+        <div class="section-heading"><div><p class="kicker">采购需求</p><h2 id="request-title">你想采购什么？</h2></div>
+          <button class="secondary" type="button" id="load-example">试用工业轴承示例</button></div>
+        <p class="hint">填产品即可开始。编辑和试算在本页完成。生成清单后可预览需求，并选择正式提交给 OpenFlowOne。</p>
+        <p class="notice" id="example-state" hidden>正在使用工业轴承示例。所列产地、报价、汇率和供应条件均为假设。</p>
+        <div class="grid">
+          <label>产品名称或型号 <small>必填</small><input name="product" maxlength="120" required placeholder="如 6205-2RS 深沟球轴承"></label>
+          <label>交付国家、地区或城市<input name="destination" maxlength="100" placeholder="如 中国苏州、荷兰鹿特丹"></label>
+          <label>采购数量<input name="quantity" type="number" inputmode="decimal" min="0.000001" max="1000000000" step="any" placeholder="可先留空"></label>
+          <label>计量单位<input name="unit" maxlength="20" placeholder="如 件、吨、套、米"></label>
+          <label>意向供应市场<input name="markets" maxlength="160" placeholder="如 德国、日本；也可全球寻源"></label>
+          <label>期望到货日<input name="deadline" type="date"></label>
+          <label class="wide">规格、验收或资质要求<textarea name="specs" maxlength="1500" rows="2" placeholder="如 材质、尺寸、等级、验收标准及所需凭据"></textarea></label>
+          <label>预算与比价币种<input name="currency" list="currency-list" maxlength="3" pattern="[A-Za-z]{3}" required value="USD" aria-describedby="currency-help"></label>
+          <label>采购总预算 <small>选填</small><input name="budget" type="number" inputmode="decimal" min="0" max="1000000000000" step="any" placeholder="按左侧币种"></label>
+        </div>
+        <p class="micro" id="currency-help">输入三位货币代码，例如 USD、EUR、CNY、JPY。更改币种后请复核预算和汇率。</p>
+      </section>
+
+      <section class="card" id="supply-board" aria-labelledby="supply-title">
+        <p class="kicker">货源寻找</p><h2 id="supply-title">公开候选货源</h2>
+        <p class="hint">按上面的产品和意向供应市场匹配已核对的公开产品资料。资料中的国家指企业所属地。具体型号、原产地、价格、可供数量和出口条件须逐项向供方核实。</p>
+        <p id="source-status" role="status" aria-live="polite"></p><div id="supplier-cards"></div>
+        <div id="source-directories"></div>
+      </section>
+      <details class="card quotes" id="quote-panel"><summary>我有供方报价，比较到货成本</summary>
+        <p class="hint">按同一规格、数量、交付地点和税费口径录入。每个方案的运保、税费和其他费用均为整批金额，使用该供方的报价币种，只填报价之外需增加的金额。已含或确定无此费用时填 0。</p>
+        <div id="offers"></div><button type="button" class="secondary add" id="add-offer">增加供应方案</button>
+      </details>
+      <div class="controls"><button class="primary" type="submit">生成采购清单与比较结果</button><button type="reset" class="quiet">清空重填</button></div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+    <section class="results" id="results" aria-labelledby="result-title" hidden>
+      <p class="kicker">本次采购</p><h2 tabindex="-1" id="result-title">寻源清单与成本比较</h2>
+      <p class="result-intro" id="result-product"></p><div id="comparison"></div>
+      <h3>下一步要核实的资料</h3><ul id="gaps"></ul>
+      <div id="trade-intake"></div>
+      <div class="handoff"><h3>也可以用邮件委托寻源</h3>
+        <p>先预览采购需求，由你在邮件应用中确认发送。服务范围与费用另行确认，订货、付款由企业授权。</p>
+        <label class="consent"><input type="checkbox" id="share-finance">在草稿中附上预算、候选供方报价及商务条件</label>
+        <button class="secondary" type="button" id="make-draft">预览寻源委托</button>
+        <div id="draft-panel" hidden><label>委托邮件正文，可修改<textarea id="draft-text" rows="10" maxlength="18000"></textarea></label>
+          <p class="micro">收件人　<a href="mailto:jitao.dai@163.com">jitao.dai@163.com</a>。长草稿可先复制，再粘贴到邮件中。</p>
+          <div class="controls"><a class="action primary" id="open-mail">打开邮件应用</a><button type="button" class="secondary" id="copy-draft">复制草稿</button></div><p id="draft-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <noscript><section class="card"><h2>委托全球寻源</h2><p>请说明产品、规格、交付地和采购数量，发给<a href="/contact/?intent=enterprise">OpenFlowOne 企业服务</a>。启用 JavaScript 后可在本页试算。</p></section></noscript>
+  </main>
+  <datalist id="currency-list"><option value="USD"></option><option value="EUR"></option><option value="CNY"></option><option value="HKD"></option><option value="JPY"></option><option value="GBP"></option><option value="BRL"></option><option value="INR"></option><option value="AED"></option><option value="AUD"></option></datalist>
+  <template id="offer-template"><fieldset class="offer"><legend>供应方案 <span data-ordinal></span></legend><div class="offer-top"><button class="quiet" type="button" data-remove>移除此方案</button></div><div class="grid">
+    <label>方案名称或供方代号<input name="name" maxlength="80" placeholder="如 日本候选 A"></label>
+    <label>报价币种<input name="quoteCurrency" list="currency-list" maxlength="3" pattern="[A-Za-z]{3}" placeholder="如 EUR"></label>
+    <label>供方单价<input name="price" type="number" inputmode="decimal" min="0" step="any"></label>
+    <label>手填换算率 <small data-rate-hint></small><input name="rate" type="number" inputmode="decimal" min="0.000000001" step="any"></label>
+    <label>整批追加运费与保险<input name="freight" type="number" inputmode="decimal" min="0" step="any"></label>
+    <label>整批追加关税与税费<input name="duty" type="number" inputmode="decimal" min="0" step="any"></label>
+    <label>整批其他追加费用<input name="other" type="number" inputmode="decimal" min="0" step="any"></label>
+    <label>最低订购数量<input name="moq" type="number" inputmode="decimal" min="0" step="any"></label>
+    <label>预计到货日<input name="arrival" type="date"></label>
+    <label>报价凭据<select name="evidence"><option value="">待核实</option><option value="written">已有书面报价</option><option value="estimate">仅估价</option></select></label>
+    <label class="wide">交付与付款条款<input name="terms" maxlength="180" placeholder="如 FCA Osaka，订金比例与尾款条件"></label>
+  </div></fieldset></template>
+  <footer><div class="shell"><a class="brand" href="/">OpenFlowOne</a><nav aria-label="页脚"><a href="../">全球贸易服务</a><a href="/privacy/">隐私说明</a></nav></div></footer>
+</body></html>
