@@ -366,8 +366,12 @@
     const d=new Date();
     return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
   }
+  const pendingReviews = new Map();
   function renderTasks(openId) {
     const container=$('task-list');
+    const focused=document.activeElement;
+    const editing=focused?.form?.dataset.project===currentKey() && focused.name
+      ? {task:focused.form.dataset.task, field:focused.name, start:focused.selectionStart, end:focused.selectionEnd} : null;
     const expanded=new Set([...container.querySelectorAll('details.task-card[open]')].map(card=>card.dataset.task));
     if(openId) expanded.add(openId);
     container.replaceChildren();
@@ -398,10 +402,28 @@
       } else body.append(elem('p',{class:'fine'},'尚无复评记录。'));
       body.append(reviewForm(task));
       card.append(head,body);container.append(card);
+      if(editing?.task===task.id) {
+        const control=card.querySelector('form').elements.namedItem(editing.field);
+        if(control) {
+          control.focus({preventScroll:true});
+          if(editing.start!=null) control.setSelectionRange(editing.start,editing.end);
+        }
+      }
     }
   }
   function reviewForm(task) {
-    const form=elem('form',{class:'review-form review-block'});
+    const scopeKey=currentKey(), draftKey=JSON.stringify([scopeKey,task.id]);
+    const form=elem('form',{class:'review-form review-block','data-project':scopeKey,'data-task':task.id});
+    function remember(field,value) {
+      const draft=pendingReviews.get(draftKey) || {};
+      draft[field]=value;
+      pendingReviews.set(draftKey,draft);
+    }
+    function rememberInput(event) {
+      if(event.target.name) remember(event.target.name,event.target.value);
+    }
+    form.addEventListener('input',rememberInput);
+    form.addEventListener('change',rememberInput);
     const fields=elem('div',{class:'fields'});
     const date=elem('input',{name:'date',type:'date',required:''});date.value=localDate();
     const reviewer=elem('input',{name:'reviewer',type:'text',required:'',maxlength:180});
@@ -414,15 +436,22 @@
       labeled('任务状态',status),labeled('本次复评证据',pick));
     const controls=elem('div',{class:'action-line'});
     controls.append(elem('button',{class:'btn primary',type:'submit'},'保存复评记录'),
-      action('登记复评证据',()=>showEvidenceDialog(item=>choices(item.id)),{'data-action':'new-review-evidence'}));
+      action('登记复评证据',()=>showEvidenceDialog(item=>{
+        remember('evidence',item.id);
+        if(form.isConnected) choices(item.id);
+        else if(currentKey()===scopeKey) renderTasks(task.id);
+      }),{'data-action':'new-review-evidence'}));
     form.append(fields,controls);
+    for(const [name,value] of Object.entries(pendingReviews.get(draftKey) || {})) {
+      form.elements.namedItem(name).value=value;
+    }
     form.addEventListener('submit',event=>{
       event.preventDefault();
       const evidenceIds=pick.value ? [pick.value] : [];
       refreshEvidence();
       if(evidenceIds.some(id=>!records.some(r=>r.id===id))){message('所选证据已无法读取，请重新选择。');choices();return;}
       if(commit(p=>E.reviewTask(p.tasks.find(t=>t.id===task.id),{date:date.value,reviewer:reviewer.value,actual:actual.value,status:status.value,evidenceIds}))){
-        renderTasks(task.id);message('复评记录已保存。');
+        pendingReviews.delete(draftKey);renderTasks(task.id);message('复评记录已保存。');
       }
     });
     return form;
