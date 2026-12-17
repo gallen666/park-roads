@@ -1,7 +1,53 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a1422"><meta name="description" content="OpenFlowOne 园区数字化转型升级评估工具使用说明。按业务场景采集证据、复算成效、生成整改任务并复评。"><title>产业园区数字化转型升级评估工具使用说明 · OpenFlowOne</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1420;--surface:#111f30;--fg:#ecf5fa;--muted:#aebfd0;--line:#2b4055;--accent:#7bd6ee;--warm:#ecd08e}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--accent);text-underline-offset:4px}header,main,footer{max-width:1050px;margin:auto;padding-inline:clamp(18px,4vw,48px)}header{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-block:16px}header a{text-decoration:none}.brand{font-weight:750;color:var(--fg)}nav{display:flex;gap:16px;flex-wrap:wrap}h1,h2,h3{line-height:1.3;text-wrap:balance}h1{font-size:clamp(30px,5vw,54px);margin:0 0 14px}h2{font-size:clamp(24px,3vw,33px);margin:0 0 14px}h3{font-size:1.15rem;margin:20px 0 5px}p{margin:9px 0}section{padding:28px 0;border-bottom:1px solid var(--line);scroll-margin-top:10px}.intro{padding-block:42px 30px}.kicker{color:var(--warm);font-size:.85rem;letter-spacing:.05em}.lead{color:#c3d6e3;max-width:76ch;font-size:1.12rem}.button{display:inline-block;margin-top:15px;background:var(--accent);color:#0d2434;text-decoration:none;font-weight:700;border-radius:6px;padding:8px 16px}.contents{gap:8px 20px;margin-top:22px}.scroll{overflow:auto;margin:12px 0}table{width:100%;border-collapse:collapse;line-height:1.55}td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:10px 9px;overflow-wrap:anywhere}th{background:#152a3c;color:var(--accent)}td:first-child{font-weight:650}small,.muted{color:var(--muted)}.tip{border-left:3px solid var(--warm);padding:7px 14px;background:#172432}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}dl{margin:0}dt{font-weight:700;color:var(--accent);margin-top:13px}dd{margin:2px 0}.matrix{min-width:2400px}.matrix th,.matrix td{width:6%;font-size:.9rem}summary{color:var(--accent);cursor:pointer}footer{padding-block:22px 34px}.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:5px;background:#000;padding:8px}a:focus-visible,summary:focus-visible{outline:3px solid var(--warm)}@media(max-width:640px){.grid{grid-template-columns:1fr}body{font-size:15px}td,th{padding:7px 4px}header nav{gap:10px}section{padding-block:23px}}@media print{@page{size:A4;margin:14mm}html,body{background:white;color:#183540;font-size:10pt}header,footer,.contents,.button,.screen-only{display:none}main{max-width:none;padding:0}section{border:0;padding:0 0 10px}h1{font-size:24pt}h2{font-size:17pt}h3{font-size:12pt}h2,h3{break-after:avoid}td,th{padding:5px 6px}th{background:#e9f1f1;color:#194850}tr,.tip,dl>div{break-inside:avoid}.grid{display:block}.scroll{overflow:visible}.intro{padding:2px 0 12px}.lead,.muted,small,.kicker,dt,a{color:#31565f}.tip{background:#f0f4f4}#worksheet,#practice,#review{break-before:page}details{display:none}.matrix{display:none}}
+:root{color-scheme:dark;--bg:#0b1420;--surface:#111f30;--fg:#ecf5fa;--muted:#aebfd0;--line:#2b4055;--accent:#7bd6ee;--warm:#ecd08e}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--accent);text-underline-offset:4px}header,main,footer{max-width:1050px;margin:auto;padding-inline:clamp(18px,4vw,48px)}header{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-block:16px}header a{text-decoration:none}.brand{font-weight:750;color:var(--fg)}nav{display:flex;gap:16px;flex-wrap:wrap}h1,h2,h3{line-height:1.3;text-wrap:balance}h1{font-size:clamp(30px,5vw,54px);margin:0 0 14px}h2{font-size:clamp(24px,3vw,33px);margin:0 0 14px}h3{font-size:1.15rem;margin:20px 0 5px}p{margin:9px 0}section{padding:28px 0;border-bottom:1px solid var(--line);scroll-margin-top:10px}.intro{padding-block:42px 30px}.kicker{color:var(--warm);font-size:.85rem;letter-spacing:.05em}.lead{color:#c3d6e3;max-width:76ch;font-size:1.12rem}.button{display:inline-block;margin-top:15px;background:var(--accent);color:#0d2434;text-decoration:none;font-weight:700;border-radius:6px;padding:8px 16px}.contents{gap:8px 20px;margin-top:22px}.scroll{overflow:auto;margin:12px 0}table{width:100%;border-collapse:collapse;line-height:1.55}td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:10px 9px;overflow-wrap:anywhere}th{background:#152a3c;color:var(--accent)}td:first-child{font-weight:650}small,.muted{color:var(--muted)}.tip{border-left:3px solid var(--warm);padding:7px 14px;background:#172432}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}dl{margin:0}dt{font-weight:700;color:var(--accent);margin-top:13px}dd{margin:2px 0}.matrix{min-width:2400px}.matrix th,.matrix td{width:6%;font-size:.9rem}summary{color:var(--accent);cursor:pointer}footer{padding-block:22px 34px}.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:5px;background:#000;padding:8px}a:focus-visible,summary:focus-visible{outline:3px solid var(--warm)}@media(max-width:640px){.grid{grid-template-columns:1fr}body{font-size:15px}td,th{padding:7px 4px}header nav{gap:10px}section{padding-block:23px}}@media print {
+  @page {
+    size:A4; margin:13mm 13mm 14mm; background:white;
+    @top-left {content:"OpenFlowOne   /   园区数字化转型";font:8pt "PingFang SC",sans-serif;color:#466470;}
+    @bottom-left {content:"openflowone.hk/park-upgrade/guide.html";font:8pt Arial,sans-serif;color:#536e78;}
+    @bottom-right {content:"第 " counter(page) " / " counter(pages) " 页";font:8pt "PingFang SC",sans-serif;color:#536e78;}
+  }
+  :root {color-scheme:light;--line:#c6d4d7;--warm:#bc953f;}
+  html,body {background:white;color:#173741;font:10pt/1.57 "PingFang SC","Microsoft YaHei",sans-serif;}
+  header,footer,.contents,.button,.screen-only,.skip,details,.matrix {display:none;}
+  main {max-width:none;padding:0;}
+  section {border:0;padding:0 0 10px;}
+  .intro {padding:0 0 4mm;}
+  .lead {font-size:11.5pt;}
+  .lead,.muted,small,.kicker,dt,a {color:#31565f;}
+  h1,h2,h3 {text-wrap:initial;break-after:avoid;}
+  h1 {font-size:24pt;margin:3mm 0 2mm;}
+  h2 {font-size:17pt;margin:0 0 2.5mm;}
+  h3 {font-size:12pt;margin:4mm 0 1.2mm;}
+  p {margin:1.9mm 0;orphans:2;widows:2;}
+  .scroll {margin:2.5mm 0;overflow:visible;}
+  table {line-height:1.5;table-layout:fixed;}
+  th {background:#e9f1f1;color:#194850;}
+  th,td {padding:1.65mm 2mm;line-break:strict;overflow-wrap:normal;}
+  th:first-child {width:19%;}
+  tr,.tip {break-inside:avoid;}
+  .tip {border-left-color:#bc953f;background:#eef4f4;}
+  #framework table,#work table,#ability table {font-size:9.6pt;line-height:1.44;}
+  #framework th,#framework td,#work th,#work td,#ability th,#ability td {padding:1.15mm 1.6mm;}
+  #framework th:first-child {width:17%;}
+  #work th:first-child,#ability th:first-child {width:16%;}
+  #work th:nth-child(2) {width:53%;}
+  #framework th:nth-child(2) {width:45%;}
+  #ability th:nth-child(2) {width:43%;}
+  #field-list th:first-child {width:22%;}
+  #work,#worksheet,#calculation {break-before:page;}
+  #ability {padding-top:2.6mm;}
+  #calculation,#practice,#review {font-size:9.3pt;line-height:1.43;padding-bottom:2mm;}
+  #calculation dt {margin:2.1mm 0 .4mm;font-weight:700;break-after:avoid;}
+  #calculation dd {margin:0;}
+  #practice ol {padding-left:1.6em;margin:1.5mm 0;}
+  #practice li {margin:1.4mm 0;}
+  #review .grid {display:grid;grid-template-columns:1fr 1fr;gap:0 5mm;}
+  #review h3 {font-size:10.4pt;margin:1.1mm 0 .7mm;}
+  #review .grid p {margin:.8mm 0;}
+  #review .tip {padding:1mm 3mm;}
+}
 </style></head><body><a href="#main" class="skip">跳到正文</a><header><a class="brand" href="/">OpenFlowOne</a><nav aria-label="工具导航"><a href="./">升级评估工作台</a><a href="/park-standard/#assessment">园区标准自评</a><a href="/eco-park/">绿色低碳专项</a></nav></header>
 <main id="main"><section class="intro"><p class="kicker">OpenFlowOne · 工具使用说明</p><h1>产业园区数字化转型升级评估工具</h1><p class="lead">从一条真实业务流程着手，看清谁在用、数据能否追溯、业务有没有变好，以及哪项改造值得继续投入。</p><a class="button" href="./">打开评估工作台</a><nav class="contents" aria-label="说明目录"><a href="#framework">评估对象</a><a href="#work">操作步骤</a><a href="#ability">能力判断</a><a href="#worksheet">17 个填报字段</a><a href="#calculation">计算规则</a><a href="#practice">填表示例</a><a href="#review">整改与复评</a></nav></section>
 <section id="framework"><h2>一、先确定要回答哪一个问题</h2><p>适用于正在做数字化改造的园区运营团队、入驻企业及参与复核的人员。一次档案对应一个园区和一个评估期，档案中可分别登记设备运维、企业服务、能源计量、招商或社区诉求等业务场景。以一个有责任人、有交易或工单记录、有受益方的流程为最小评估单位。</p>
