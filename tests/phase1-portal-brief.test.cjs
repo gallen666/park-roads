@@ -24,7 +24,7 @@ test('三层导览位于原首屏与功能卡之间，入口和移动布局齐�
   assert.deepEqual(links, [
     ['/park-standard/', '/park-upgrade/', '/eco-park/', 'book-workbench.html'],
     ['/government-parks/?source=home-layers', '/contact/?intent=review&amp;source=homepage'],
-    ['/management-os/?source=home-layers', '/legalflow/', '/finance/', '/growth-os/'],
+    ['/management-os/?source=home-layers', '/legalflow/', '/finance/', '/procurement-services/', '/growth-os/'],
   ]);
   assert.match(cards[0], /宏观园区共治[\s\S]*data-go="sandbox">政策沙盘/);
   assert.match(cards[1], /中观政府与城市问责/);
