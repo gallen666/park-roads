@@ -497,3 +497,6 @@ footer {
 #source-status {
   font-size: .96rem;
 }
+
+#supplier-referral {border-left:4px solid var(--teal);margin-bottom:1rem}
+#supplier-referral button{margin-left:1rem} #supplier-referral p{margin:.3rem 0}

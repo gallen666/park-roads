@@ -13,6 +13,10 @@ from xml.etree import ElementTree
 
 from bs4 import BeautifulSoup
 
+from brazil import collect_pncp
+from world_bank import collect_world_bank
+from global_supply import collect_supply
+
 EEN = 'https://een.ec.europa.eu/partnering-opportunities'
 HK = 'https://pcms2.gld.gov.hk/iportal/TenderNotice.xml'
 CANADA = 'https://canadabuys.canada.ca/opendata/pub/openTenderNotice-ouvertAvisAppelOffres.csv'
@@ -287,6 +291,10 @@ def main(now):
         except (ValueError, OSError, csv.Error, ElementTree.ParseError, subprocess.SubprocessError):
             status, count = 'error',0
         groups.append(dict(source=name,status=status,count=count,checkedAt=stamp(now)))
+    for collect in (collect_world_bank, collect_supply, collect_pncp):
+        records, states = collect(now,read_url)
+        results.extend(records)
+        groups.extend(states)
     if not results:
         raise ValueError('no provider verified fresh records; previous publication preserved')
     return dict(updated=stamp(now),sources=groups,records=results)

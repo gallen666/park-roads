@@ -17,12 +17,7 @@
     for (const code of list.split(' ')) countries.set(en.of(code), {country:zh.of(code),market:region});
   }
   countries.set('Hong Kong',{country:'中国香港',market:'亚洲'});
-  const routes = {
-    'EEN Business Request':['een.ec.europa.eu','/partnering-opportunities/','demand'],
-    'EEN Business Offer':['een.ec.europa.eu','/partnering-opportunities/','supply'],
-    'HK GLD e-Tender Box':['pcms2.gld.gov.hk','/iprod/','demand'],
-    'CanadaBuys':['canadabuys.canada.ca','/en/tender-opportunities/tender-notice/','demand']
-  };
+  const publishers=typeof module!=='undefined' && module.exports ? require('./publishers.js') : window.OpenFlowPublishers;
 
   function translateFeed(feed,now=Date.now()) {
     const fresh = value => {
@@ -32,27 +27,28 @@
     if (!fresh(feed?.updated) || !Array.isArray(feed.records) || feed.records.length>5000) return null;
     const opportunities=[],suppliers=[];
     for (const row of feed.records) {
-      const route = Object.hasOwn(routes,row?.source) && routes[row.source];
-      if (!route || route[2]!==row.side || !fresh(row.verifiedAt)) continue;
+      const route = publishers?.forRecord(row);
+      if (!route || !fresh(row.verifiedAt)) continue;
       if (![row.id,row.title,row.description,row.country,row.reference].every(v=>typeof v==='string' && v.trim())) continue;
-      if (!/^\d{4}-\d\d-\d\d$/.test(row.deadline) || row.deadline<new Date(now).toISOString().slice(0,10)) continue;
+      const today = new Date(now).toISOString().slice(0,10);
+      if (!route.catalogue || row.deadline) {
+        if (!/^\d{4}-\d\d-\d\d$/.test(row.deadline) || row.deadline<today || (row.source==='CanadaBuys' && row.deadline===today)) continue;
+      }
+      if (row.displayUntil && !(Date.parse(row.displayUntil)>now)) continue;
       if (row.deadlineAt && !(Date.parse(row.deadlineAt)>now)) continue;
-      let url;
-      try { url=new URL(row.url); } catch { continue; }
-      if (url.protocol!=='https:' || url.host!==route[0] || !url.pathname.startsWith(route[1]) || url.username || url.password) continue;
       const geography=countries.get(row.country)||{country:row.country,market:'其他市场'};
       const keywords=Array.isArray(row.keywords)?row.keywords.filter(s=>typeof s==='string'):[];
       const translated = row.reviewedTitleZh || row.titleZh;
       const title = typeof translated==='string' && translated.trim()
         ? (row.reviewedTitleZh ? translated : '［机译］'+translated) : row.title;
       keywords.push(row.title);
-      const details={...geography,id:row.id,url:row.url,description:row.description,keywords,verified:row.verifiedAt.slice(0,10),deadline:row.deadline};
-      const een=route[0]==='een.ec.europa.eu';
+      const details={...geography,source:row.source,reference:row.reference,evidenceType:row.evidenceType,evidenceKind:route.catalogue?'catalogue':(row.side==='supply'?'offer':'notice'),id:row.id,url:row.url,displayUntil:row.displayUntil,description:row.description,keywords,verified:row.verifiedAt.slice(0,10),deadline:row.deadline};
+      const een=route.host==='een.ec.europa.eu';
       const party=typeof row.party==='string' && row.party ? row.party : row.source+' · '+row.reference;
       if (row.side==='supply') {
         suppliers.push({...details,name:party,product:title});
       } else {
-        opportunities.push({...details,title,buyer:party,channel:een?'commercial':'public',sector:row.source,deadlineAt:row.deadlineAt,deadlineLabel:een?'合作信息有效至':'原载递交截止'});
+        opportunities.push({...details,title,buyer:party,channel:route.channel,sector:row.source,deadlineAt:row.deadlineAt,deadlineLabel:een?'合作信息有效至':'原载递交截止'});
       }
     }
     return {updated:feed.updated,opportunities,suppliers};

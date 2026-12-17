@@ -21,3 +21,15 @@ test('未识别出处、错误方向、过期记录和失效快照退出公开�
   assert.deepEqual(translateFeed({updated,records:invalid},clock).suppliers,[]);
   assert.equal(translateFeed({updated,records:[row]},clock+3*86400000),null);
 });
+
+test('全球项目和无截止日的厂商档案在官网及私有匹配采用相同来源和截止规则',async()=>{
+  const {prepareFeed}=await import('../_trade-service/matching.mjs');
+  const catalogue={...row,id:'sun',source:'Morningstar solar controllers',deadline:undefined,evidenceType:'manufacturer_catalogue',url:'https://www.morningstarcorp.com/products/sunlight/',country:'United States'};
+  const tender={...row,id:'wb-test',source:'World Bank Project Procurement',side:'demand',country:'Mozambique',url:'https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00487259'};
+  const rows=[catalogue,tender,{...catalogue,id:'unsigned',evidenceType:undefined},{...catalogue,id:'wrong',side:'demand'},{...tender,id:'over',displayUntil:'2027-02-04T00:00:00Z'}];
+  const f={updated,records:rows,sources:[{source:catalogue.source,status:'ok'},{source:tender.source,status:'ok'}]};
+  const publicRows=translateFeed(f,clock);
+  assert.deepEqual(publicRows.opportunities.map(x=>x.channel),['multilateral']);
+  assert.deepEqual(publicRows.suppliers.map(x=>[x.id,x.evidenceKind]),[['sun','catalogue']]);
+  assert.deepEqual(prepareFeed(f,clock).records.map(x=>x.id).sort(),['sun','wb-test']);
+});
