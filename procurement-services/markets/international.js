@@ -1,7 +1,6 @@
 (() => {
   'use strict';
 
-  const feedUrl = 'https://raw.githubusercontent.com/gallen666/park-roads/of-international-trade/feed.json';
   const day = 86400000;
   const regions = {
     '欧洲':'AL AD AM AT AZ BE BA BG HR CY CZ DK EE FI FR GE DE GR HU IS IE IT LV LI LT LU MT MD MC ME NL MK NO PL PT RO RS SK SI ES SE CH TR UA GB',
@@ -58,9 +57,12 @@
   if (typeof document==='undefined') return;
   async function refresh() {
     try {
-      const response=await fetch(feedUrl,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000)});
-      if (!response.ok) return;
-      const next=translateFeed(await response.json());
+      const feed=await publishers.readInternational(async url=>{
+        const response=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(6000)});
+        if (!response.ok) throw new Error('Market publication unavailable');
+        return response.json();
+      });
+      const next=translateFeed(feed);
       if (!next) return;
       window.OpenFlowInternational=next;
       document.dispatchEvent(new Event('trade:markets-updated'));

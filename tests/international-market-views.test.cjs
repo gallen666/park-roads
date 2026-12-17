@@ -33,3 +33,19 @@ test('全球项目和无截止日的厂商档案在官网及私有匹配采用�
   assert.deepEqual(publicRows.suppliers.map(x=>[x.id,x.evidenceKind]),[['sun','catalogue']]);
   assert.deepEqual(prepareFeed(f,clock).records.map(x=>x.id).sort(),['sun','wb-test']);
 });
+
+test('以已发布的提交读取同一快照，版本接口受限时仍可使用公开分支',async()=>{
+  const {readInternational}=require('../procurement-services/markets/publishers.js');
+  const sha='a'.repeat(40),current={records:[],sources:[],updated:'now'};
+  const urls=[];
+  const feed=await readInternational(async url=>{
+    urls.push(url);
+    if(url.includes('/git/ref/'))return {object:{sha}};
+    assert.ok(url.endsWith('/'+sha+'/feed.json'));return current;
+  });
+  assert.equal(feed,current); assert.equal(urls.length,2);
+  assert.equal(await readInternational(async url=>{
+    if(url.includes('/git/ref/'))throw Error('rate limited');
+    assert.ok(url.endsWith('/of-international-trade/feed.json'));return current;
+  }),current);
+});

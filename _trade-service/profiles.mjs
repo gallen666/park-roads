@@ -1,6 +1,6 @@
 import {prepareFeed,matchProfile} from './matching.mjs';
 
-const international='https://raw.githubusercontent.com/gallen666/park-roads/of-international-trade/feed.json';
+import publishers from '../procurement-services/markets/publishers.js';
 const unitedKingdom='https://raw.githubusercontent.com/gallen666/park-roads/of-global-notices/feed.json';
 const profilePattern=/^OF-P-[A-F0-9]{16}$/;
 const isoNow=()=>new Date().toISOString();
@@ -58,7 +58,7 @@ async function getFeed(url,fetcher) {
   return JSON.parse(await new Blob(chunks).text());
 }
 async function loadRecords(fetcher,now) {
-  const [global,uk]=await Promise.allSettled([getFeed(international,fetcher),getFeed(unitedKingdom,fetcher)]);
+  const [global,uk]=await Promise.allSettled([publishers.readInternational(url=>getFeed(url,fetcher)),getFeed(unitedKingdom,fetcher)]);
   if(global.status==='rejected')throw new Error('国际货源与买家数据暂时不可用。');
   const state=prepareFeed(global.value,now);
   const notes=[];
