@@ -17,7 +17,7 @@
 <header class="mast">
   <div class="wrap mast-inner">
     <a href="/" class="brand" aria-label="OpenFlowOne 首页"><span class="brandmark" aria-hidden="true">O</span><span>OpenFlowOne<small>Park-ROADS · 园区评估</small></span></a>
-    <nav aria-label="网站导航"><a href="/">首页</a><a href="/park-upgrade/" data-scope-link>数字化转型升级评估</a><a href="/park-standard/#assessment" data-scope-link>园区数字化自评</a></nav>
+    <nav aria-label="网站导航"><a href="/">首页</a><a href="/park-upgrade/" data-scope-link inert>数字化转型升级评估</a><a href="/park-standard/#assessment" data-scope-link inert>园区数字化自评</a></nav>
   </div>
 </header>
 <main id="main">
@@ -47,13 +47,13 @@
       <div class="surface setup-panel">
         <p id="active-name" class="active-name">建立园区评估</p>
         <label id="choose-draft" hidden>打开已存评估<select id="draft-picker"><option value="">选择园区与期间</option></select></label>
-        <form id="context-form">
+        <form id="context-form" aria-busy="true">
           <div class="context-fields">
-            <label>园区名称<input id="park-name" name="park" required maxlength="180" placeholder="填写园区全称" autocomplete="off"></label>
-            <label>评估期间<input id="park-period" name="period" required maxlength="180" placeholder="与数字化自评使用相同期间名称" autocomplete="off"></label>
-            <label>评估范围<input id="park-scope" name="scope" required maxlength="450" placeholder="园区边界、纳入的企业或设施"></label>
+            <label>园区名称<input id="park-name" disabled name="park" required maxlength="180" placeholder="填写园区全称" autocomplete="off"></label>
+            <label>评估期间<input id="park-period" disabled name="period" required maxlength="180" placeholder="与数字化自评使用相同期间名称" autocomplete="off"></label>
+            <label>评估范围<input id="park-scope" disabled name="scope" required maxlength="450" placeholder="园区边界、纳入的企业或设施"></label>
           </div>
-          <div class="action-line"><button class="btn primary" type="submit" id="save-context">建立评估</button><span id="storage-state" class="fine" role="status">草稿保存在当前浏览器。</span></div>
+          <div class="action-line"><button class="btn primary" type="submit" id="save-context" disabled>建立评估</button><span id="storage-state" class="fine" role="status">正在载入园区档案…</span></div>
         </form>
       </div>
     </section>
@@ -86,7 +86,7 @@
     </section>
   </div>
 </main>
-<footer><div class="wrap foot"><span>OpenFlowOne · 园区生态绩效专项</span><a href="/park-standard/#assessment" data-scope-link>园区数字化自评</a></div></footer>
+<footer><div class="wrap foot"><span>OpenFlowOne · 园区生态绩效专项</span><a href="/park-standard/#assessment" data-scope-link inert>园区数字化自评</a></div></footer>
 <dialog id="evidence-dialog" aria-labelledby="evidence-title"><form id="evidence-form"><div class="dialog-head"><h2 id="evidence-title">登记共用证据</h2><button type="button" class="icon-btn" id="cancel-evidence" aria-label="关闭">×</button></div><p id="evidence-scope" class="fine"></p><label>证据名称<input name="title" maxlength="200" placeholder="例如：年度工业废水台账"></label><label>来源与定位<input name="source" required maxlength="450" placeholder="文件名、页码或系统记录号"></label><label>原始观测<textarea name="observation" rows="3" maxlength="1200" placeholder="记录实测值、单位及统计期"></textarea></label><p class="fine">此处保存证据索引，原始凭证由园区保管。</p><button class="btn primary" type="submit">保存并引用证据</button><p id="evidence-error" class="notice" role="alert" hidden></p></form></dialog>
 <p id="announce" class="toast" role="status" hidden></p>
 </body></html>
