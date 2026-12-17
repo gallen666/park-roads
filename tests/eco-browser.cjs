@@ -180,7 +180,7 @@ async function verifyMobileAndReverse(page, reviewId) {
   await page.reload({waitUntil:'domcontentloaded'});
   assert.equal(await page.locator('#current-rate').innerText(),'65.22%');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth),'手机页面不应超出屏幕宽度');
-  await page.locator('[data-standard-link]:visible').first().click();
+  await page.locator('a[href="/park-standard/#assessment"]:visible').first().click();
   await page.locator('#assessment-subject').selectOption('2');
   const tools = page.locator('fieldset').filter({has:page.locator('#G12-source')}).locator('details.ast-shared');
   await openDetails(tools);
