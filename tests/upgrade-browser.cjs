@@ -196,7 +196,7 @@ async function remediate(page,initialRefs) {
   assert.equal(await page.locator('#up-head-closed').innerText(),'1 项已完成');
   return reviewId;
 }
-async function sharedEvidence(page,id) {
+async function sharedEvidence(page,id,priorId) {
   await page.locator('a[href="/park-standard/#assessment"]:visible').last().click();
   await page.locator('#assessment-subject').waitFor();
   assert.equal(await page.locator('#assessment-project').inputValue(),park);
@@ -208,6 +208,24 @@ async function sharedEvidence(page,id) {
   await picker.getByRole('button',{name:'引用所选'}).click();
   assert.equal(await page.locator('#G12-source').inputValue(),evidence.review.source);
   assert.equal(await page.locator('#G12-observation').inputValue(),evidence.review.observation);
+  await picker.locator('select').selectOption(priorId);
+  await picker.getByRole('button',{name:'引用所选'}).click();
+  assert.equal(await page.locator('#G12-source').inputValue(),evidence.base.source);
+  assert.equal(await page.locator('#G12-observation').inputValue(),evidence.base.observation);
+  const manual = '本指标只核算两栋厂房的抽样值。';
+  await page.locator('#G12-observation').fill(manual);
+  await page.reload(); await page.locator('#assessment-subject').selectOption('2');
+  await picker.locator('summary').click();
+  await picker.locator('select').selectOption(id);
+  await picker.getByRole('button',{name:'引用所选'}).click();
+  assert.equal(await page.locator('#G12-observation').inputValue(),manual);
+  assert.match(await picker.locator('[aria-live]').innerText(),/保留/);
+  assert.ok((await picker.locator('[data-linked-observation]').innerText()).includes(evidence.review.observation));
+  const pendingDraft=page.waitForEvent('download');
+  await page.getByRole('button',{name:'导出填报草稿'}).click();
+  const draftMarkup=fs.readFileSync(await (await pendingDraft).path(),'utf8');
+  assert.ok(draftMarkup.includes('本指标填报的观测') && draftMarkup.includes(manual));
+  assert.ok(draftMarkup.includes('所引凭证原始观测') && draftMarkup.includes(evidence.review.observation));
   await homeToUpgrade(page);
   assert.equal(await page.locator('#up-park').inputValue(),park);
   await page.locator('a[href="/eco-park/#setup"]:visible').first().click();
@@ -283,7 +301,7 @@ async function mobileGuide(page) {
     assert.equal(new Set(refs).size,4);
     const report=await reportFile(browser,page,refs);
     console.log('已回读离线报告，六项能力、三类指标凭证与历次复评对应正确。');
-    await sharedEvidence(page,refs[3]);
+    await sharedEvidence(page,refs[3],refs[0]);
     await scopeIsolation(page);
     await mobileGuide(page);
     assert.deepEqual(errors,[]);assert.deepEqual(blockedWrites,[]);
