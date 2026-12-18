@@ -3,12 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a1019">
+  <meta name="theme-color" content="#103b3a">
   <meta name="description" content="园区企业在 OpenFlowOne 查找海外真实买家需求、项目采购和产品货源，委托团队核实、比价与跟进，或登记供需档案开启每日匹配。">
   <link rel="canonical" href="https://openflowone.hk/procurement-services/">
   <title>全球采销项目大厅 · 买全球卖全球｜OpenFlowOne</title>
-  <link rel="icon" type="image/svg+xml" href="brand-icon.svg">
-  <link rel="stylesheet" href="brand.css">
   <link rel="stylesheet" href="trade.css">
   <script defer src="markets/data.js"></script>
   <script defer src="markets/publishers.js"></script><script defer src="markets/international.js"></script>
@@ -17,28 +15,26 @@
 </head>
 <body class="market-desk">
 <a class="skip" href="#main">跳到主要内容</a>
-<header class="of-nav">
-    <div class="of-nav-inner">
-      <a class="of-wordmark" href="/" aria-label="OpenFlowOne 首页"><span class="of-mark" aria-hidden="true"></span><span>OpenFlowOne</span></a>
-      <nav class="of-nav-links" aria-label="全球采销导航"><a href="#opportunities" aria-current="page">项目大厅</a><a href="sell/">卖全球</a><a href="buy/">买全球</a><a href="#markets">市场来源</a><a href="profile/" class="of-register">企业档案</a></nav>
-    </div>
-  </header>
+<header><div class="wrap mast">
+  <a class="brand" href="/"><i aria-hidden="true">O</i>OpenFlowOne</a>
+  <nav aria-label="全球贸易导航"><a href="#opportunities">项目大厅</a><a href="#mandate">委托服务</a><a href="#markets">市场来源</a><a href="profile/">登记企业档案</a></nav>
+</div></header>
 <main id="main">
   <section class="world"><div class="wrap world-inner">
     <div class="opening">
       <p class="kicker">园区企业全球贸易服务</p>
-      <h1>买全球<span class="headline-dot"> · </span><span class="glow">卖全球</span></h1>
+      <h1>买全球<span> · </span>卖全球</h1>
       <p class="lead">找到愿意买你产品的人，也找到能为你供货的人。选择一条真实线索，让 OpenFlowOne 帮你核实条件、准备询价或供货方案。</p>
       <div class="hero-actions"><a class="action sell" data-direction="sell" href="?direction=sell#opportunities">找海外买家</a><a class="action buy" data-direction="buy" href="?direction=buy#opportunities">找全球货源</a></div>
       <p class="profile-entry"><a href="profile/">登记一次企业供需，开启每日匹配</a></p>
     </div>
-    <figure class="atlas"><div class="atlas-chart"><img src="trade-atlas.png" width="1200" height="565" alt="世界地图"></div>
+    <figure class="atlas"><img src="trade-atlas.png" width="1200" height="565" alt="世界地图">
       <figcaption><span>已载入的市场线索</span><span id="coverage">正在整理公开记录</span></figcaption>
     </figure>
   </div></section>
   <section class="board" id="opportunities"><div class="wrap">
     <div class="section-title"><div><h2>全球采销项目大厅</h2></div><p>查买方采购、合作征集和制造商供货资料。每条可查看原文，也可直接委托核实。</p></div>
-    <div class="board-controls"><div class="direction-picker" role="group" aria-label="按买卖方向查看">
+    <div class="direction-picker" role="group" aria-label="按买卖方向查看">
       <button type="button" data-direction="" aria-pressed="true">全部项目</button>
       <button type="button" data-direction="sell" aria-pressed="false">我要卖 · 找买家</button>
       <button type="button" data-direction="buy" aria-pressed="false">我要买 · 找货源</button>
@@ -47,7 +43,7 @@
       <label>产品、买家或供方<input id="op-query" type="search" placeholder="例如 钢卷、咖啡、光伏、CNC"></label>
       <label>市场<select id="op-region"><option value="">全部市场</option></select></label>
       <label>行业<select id="op-sector"><option value="">全部行业</option></select></label>
-    </div></div>
+    </div>
     <p class="counts" id="op-count" role="status"></p>
     <div id="op-list" class="op-list"></div>
     <button type="button" class="more" id="op-more" hidden>查看更多项目</button>
@@ -72,10 +68,5 @@
   </details>
   <div class="case-link"><span>项目经营试算</span><p>以香港水表采购为例，试算投标利润和逐批垫资。</p><a href="project/">打开案例与试算</a></div></section>
 </main>
-<footer class="of-footer">
-    <div class="of-footer-inner">
-      <a class="of-wordmark" href="/" aria-label="OpenFlowOne 首页"><span class="of-mark" aria-hidden="true"></span><span>OpenFlowOne</span></a>
-      <nav class="of-footer-links" aria-label="页脚导航"><a href="#mandate">委托服务</a><a href="/contact/?intent=enterprise">联系企业服务</a><a href="/privacy/#global-trade">资料使用说明</a></nav>
-    </div>
-  </footer>
+<footer><div class="wrap"><a class="brand" href="/">OpenFlowOne</a><a href="/contact/">联系与预约</a><a href="/privacy/#global-trade">资料使用说明</a></div></footer>
 </body></html>

@@ -274,7 +274,7 @@
   function renumber() {
     [...offersBox.children].forEach((el, i) => {
       el.querySelector('[data-ordinal]').textContent = i + 1;
-      el.querySelector('[data-remove]').textContent = '移除供应方案 ' + (i + 1);
+      el.querySelector('[data-remove]').setAttribute('aria-label','移除供应方案 ' + (i + 1));
     });
   }
   function addOffer(values = {}) {

@@ -1,9 +1,9 @@
 .diagnostic {
-  --dg-ink: var(--of-text);
-  --dg-dark: var(--of-blue);
-  --dg-line: var(--of-line);
-  --dg-paper: var(--of-panel);
-  --dg-muted: var(--of-muted);
+  --dg-ink: #162f35;
+  --dg-dark: #174f47;
+  --dg-line: #becfc6;
+  --dg-paper: #fff;
+  --dg-muted: #50645c;
   line-height: 1.65;
   color: var(--dg-ink);
   min-width: 0;
@@ -36,13 +36,13 @@
 .diagnostic input, .diagnostic select, .diagnostic textarea {
   display: block; width: 100%; max-width: none; min-width: 0; margin: 6px 0 0;
   font: inherit; font-size: 1rem; font-weight: 400; line-height: 1.4;
-  color: var(--dg-ink); background-color: var(--of-panel-alt); color-scheme: dark;
-  padding: 10px 12px; min-height: 46px; border: 1px solid #506681; border-radius: 5px;
+  color: var(--dg-ink); background-color: #fff;
+  padding: 10px 12px; min-height: 46px; border: 1px solid #96ada3; border-radius: 5px;
 }
-.diagnostic input::placeholder { color: #9caec2; opacity: 1; }
+.diagnostic input::placeholder { color: #64766c; opacity: 1; }
 .diagnostic select {
   appearance: none; padding-right: 35px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='10' viewBox='0 0 15 10'%3E%3Cpath d='m1 2 6 6 6-6' fill='none' stroke='%2394a3b8' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='10' viewBox='0 0 15 10'%3E%3Cpath d='m1 2 6 6 6-6' fill='none' stroke='%232e5545' stroke-width='1.6'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 12px center;
 }
 .diagnostic textarea { resize: vertical; }
@@ -55,24 +55,24 @@
   border: 1px solid transparent; border-radius: 5px; cursor: pointer; text-decoration: none;
 }
 .diagnostic button.diagnostic-primary, .diagnostic a.diagnostic-primary {
-  background: var(--dg-dark); color: #0b1220;
+  background: var(--dg-dark); color: #fff;
 }
 .diagnostic .diagnostic-quiet, .diagnostic .diagnostic-secondary {
-  border-color: var(--dg-line); background: var(--of-panel-alt); color: var(--dg-dark);
+  border-color: var(--dg-line); background: white; color: var(--dg-dark);
 }
 .diagnostic .diagnostic-linkbtn { border: 0; background: transparent; color: var(--dg-dark); text-decoration: underline; text-underline-offset: 4px; padding-inline: 0; }
 .diagnostic button:hover, .diagnostic a.diagnostic-primary:hover { filter: brightness(.94); }
-.diagnostic :is(input, select, textarea, button, a, summary, [tabindex]):focus-visible { outline: 2px solid var(--of-gold); outline-offset: 3px; }
+.diagnostic :is(input, select, textarea, button, a, summary, [tabindex]):focus-visible { outline: 3px solid #08715a; outline-offset: 3px; }
 .diagnostic .diagnostic-status, .diagnostic .diagnostic-copy-status { color: var(--dg-dark); font-weight: 650; margin: 12px 0; font-size: .95rem; }
 .diagnostic .diagnostic-status:empty, .diagnostic .diagnostic-copy-status:empty { margin: 0; }
 .diagnostic-result { border-top: 4px solid var(--dg-dark); overflow-wrap: anywhere; }
-.diagnostic-result h3 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0; color: var(--dg-ink); scroll-margin-top: 7rem; }
+.diagnostic-result h3 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0; color: var(--dg-ink); scroll-margin-top: 6rem; }
 .diagnostic-result h4 { margin: 24px 0 10px; }
 .diagnostic .diagnostic-ident { margin: 7px 0 16px; color: var(--dg-muted); }
 .diagnostic .diagnostic-next { color: var(--dg-dark); font-weight: 700; font-size: 1.1rem; }
 .diagnostic ul { margin: 0; padding-left: 1.5rem; list-style: disc; }
 .diagnostic li { margin: 6px 0; }
-.diagnostic-metrics > div { min-width: 0; border-left: 2px solid var(--of-blue); padding: 4px 12px; background: var(--of-panel-alt); }
+.diagnostic-metrics > div { min-width: 0; border-left: 2px solid #4a8174; padding: 4px 12px; background: #f2f7f3; }
 .diagnostic-metrics span, .diagnostic-metrics strong { display: block; }
 .diagnostic-metrics span { font-size: .9rem; color: var(--dg-muted); }
 .diagnostic .diagnostic-footnote { margin: 14px 0 18px; }
@@ -83,6 +83,3 @@
   .diagnostic-actions { gap: 8px; }
   .diagnostic-toolbar { align-items: flex-start; gap: 3px; }
 }
-
-.diagnostic strong { font-variant-numeric: tabular-nums; }
-.diagnostic .diagnostic-metrics strong { color: var(--of-gold); }
