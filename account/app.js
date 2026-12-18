@@ -4,6 +4,16 @@
   const sessionKey='openflowone.park-cloud.session.v1', revPrefix='openflowone.park-cloud.signed-out.';
   const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('openflowone.park-cloud.logout.v1'):null;
   const query=new URLSearchParams(location.search), toPark=query.get('next')==='park';
+  const financeOrigin=['localhost','127.0.0.1'].includes(location.hostname)
+    ? 'http://127.0.0.1:56324' : 'https://finance.openflowone.hk';
+  const financeRequest=query.get('next')==='finance';
+  const challenge=query.get('challenge'), state=query.get('state');
+  const canAuthorize=financeRequest && window.self===window.top &&
+    [challenge,state].every(value=>/^[0-9a-f]{64}$/.test(value));
+  $('finance-entry').href=financeOrigin+'/finance-login?mode=openflow';
+  $('finance-entry').hidden=canAuthorize;
+  $('enter').hidden=canAuthorize;
+  if(financeRequest)$('main').querySelector('h1').textContent='登录财务管理审查';
   const modes={
     login:['登录 OpenFlowOne','已有园区账号可直接登录。','登录'],
     register:['注册 OpenFlowOne 账号','用户名为 3–64 个字母、汉字、数字或 . _ @ + -。密码为 12–128 个字符。','创建账号'],
@@ -58,6 +68,11 @@
     if(mine!==viewer)return;
     $('access').hidden=true;$('profile').hidden=false;
     $('account-name').textContent=data.user.username;
+    $('finance-confirm').hidden=!canAuthorize || !$('code-box').hidden;
+    if (financeRequest && !canAuthorize) {
+      $('account-info').textContent='授权请求不完整，请通过下方财务入口重新发起。';
+      return;
+    }
     $('account-info').textContent='注册于 '+new Intl.DateTimeFormat('zh-CN',{dateStyle:'long'}).format(new Date(data.createdAt))
       +' · '+(data.recoveryEnabled?'已设置恢复码':'尚未设置恢复码，可在下方安全设置中生成');
   }
@@ -117,7 +132,34 @@
       if(viewer)await profile();
     });
   });
-  $('code-done').addEventListener('click',()=>{$('code-box').hidden=true;$('code').textContent='';if(viewer && portable && toPark)location.assign('/park-cloud/');});
+  $('code-done').addEventListener('click',()=>{
+    $('code-box').hidden=true;
+    $('code').textContent='';
+    if(viewer && portable && toPark)location.assign('/park-cloud/');
+    if(viewer && canAuthorize)$('finance-confirm').hidden=false;
+  });
+  $('finance-authorize').addEventListener('click',()=>void action(async()=>{
+    if(!viewer || !canAuthorize || !$('code-box').hidden)return;
+    const mine=viewer;
+    try {
+      const {code}=await request('finance/authorize',{challenge},mine.token);
+      if(mine!==viewer || revokedSession(mine.id))return;
+      const callback=new URL('/finance-login',financeOrigin);
+      const view=query.get('view');
+      callback.searchParams.set('mode','callback');
+      callback.searchParams.set('view',['research','cash'].includes(view)?view:'ledger');
+      callback.hash=new URLSearchParams({code,state});
+      location.replace(callback.href);
+    } catch(e) {
+      if(e.status!==401)throw e;
+      forget();
+      formMode('login');
+      notice('登录已过期，请重新登录后确认。');
+    }
+  }));
+  function revokedSession(id) {
+    try {return !!id && !!localStorage.getItem(revPrefix+id);} catch {return false;}
+  }
   $('logout').addEventListener('click',()=>void action(async()=>{
     const token=viewer.token;localLogout();formMode('login');notice('已退出本设备。');
     try {await request('logout',{},token);}catch(e){if(e.status!==401)notice('已退出本设备，网络未能确认服务端会话已注销。');}
@@ -128,8 +170,7 @@
     formMode(query.get('mode'));try {viewer=JSON.parse(sessionStorage.getItem(sessionKey));}catch {}
     if(viewer?.token){
       try {
-        let revoked=false;try {revoked=!!viewer.id && !!localStorage.getItem(revPrefix+viewer.id);}catch {}
-        if(revoked){forget();notice('请登录。');return;}
+        if(revokedSession(viewer.id)){forget();notice('请登录。');return;}
         await profile();notice('');return;
       }catch(e){if(e.status!==401){notice('暂时无法核验当前会话，请重新连接后刷新页面。');return;}}
     }
