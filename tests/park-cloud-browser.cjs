@@ -11,6 +11,8 @@ const {verifyGuestContinuity}=require('./park-cloud-continuity.cjs');
 
 const site=new URL(process.env.BASE_URL || 'http://127.0.0.1:8765');
 const dashboard=new URL('/park-cloud/',site).href;
+const offlineReaders=new WeakMap();
+const progress=message=>{if(process.env.CLOUD_QA_PROGRESS)console.log(new Date().toISOString(),message);};
 const out=process.env.CLOUD_QA_OUT || fs.mkdtempSync(path.join(os.tmpdir(),'park-cloud-qa-'));
 const period='2026 年第四季度（模拟）', secondary='松湾试点园（独立园区演练）';
 const otherScene='松湾计量校核（本账号第二园区）', sameNameScene='澄江账号单独登记的同名档案';
@@ -52,7 +54,7 @@ async function device(browser) {
   const context=await browser.newContext({acceptDownloads:true,reducedMotion:'reduce'});
   assert.deepEqual(await context.storageState(),{cookies:[],origins:[]});
   const page=await context.newPage(),errors=[];
-  page.setDefaultTimeout(35000);
+  page.setDefaultTimeout(60000);
   page.on('pageerror',err=>errors.push(err.message));
   const transfers=[];
   context.on('response',r=>{
@@ -88,7 +90,7 @@ async function saved(page) {
   await page.locator('#cloud-status[data-state="saved"]').waitFor({state:'attached',timeout:45000});
 }
 async function switchModule(page,module) {
-  await byId(page,'cloud-'+module).click();
+  await byId(page,'cloud-'+module).click({noWaitAfter:true});
   const ed=frame(page);
   await ed.locator(moduleSelectors[module]).waitFor({state:'attached'});
   return ed;
@@ -108,12 +110,12 @@ async function createScope(page,park) {
   await returnToList(page);
   await byId(page,'cloud-park').fill(park);
   await byId(page,'cloud-period').fill(period);
-  await byId(page,'cloud-create').click();
+  await byId(page,'cloud-create').click({noWaitAfter:true});
   await connectedScope(page,park);
 }
 async function selectScope(page,park) {
   await returnToList(page);
-  await scopeButton(page,park).click();
+  await scopeButton(page,park).click({noWaitAfter:true});
   await connectedScope(page,park);
 }
 async function expectListed(page,parks) {
@@ -142,21 +144,28 @@ function normalizedReport(source,module) {
 async function report(page,browser,module,sample,stage,expect) {
   const editor=frame(page);
   const button=module==='standard'?editor.getByRole('button',{name:'导出自评报告',exact:true}):byId(editor,module==='eco'?'export-report':'up-export');
-  const event=page.waitForEvent('download');
-  await button.click();
+  const event=page.waitForEvent('download',{timeout:60000});
+  await button.click({noWaitAfter:true,timeout:45000});
   const download=await event,filename=sample.key+'_'+stage+'_'+labels[module]+'.html',dest=path.join(out,filename);
   await download.saveAs(dest);
   assert.equal(await download.failure(),null);
-  const offline=await browser.newContext({offline:true,javaScriptEnabled:false});
-  try {
-    const p=await offline.newPage();
+  // Keep one independent, network-disabled reader in each Chrome process.
+  // Opening a new renderer for every report is unnecessarily heavy on small machines.
+  let p=offlineReaders.get(browser);
+  if(!p) {
+    const context=await browser.newContext({offline:true,javaScriptEnabled:false});
+    p=await context.newPage();
+    offlineReaders.set(browser,p);
+  }
+  {
     await p.goto(pathToFileURL(dest).href);
     const body=await p.locator('body').innerText();
     for(const value of [sample.park,period,...expect]) assert.ok(body.includes(String(value)),module+' 报告缺少 '+value);
     assert.equal(await p.locator('script').count(),0);
     if(module==='standard')assert.equal(await p.locator('h4').count(),35);
     if(module==='eco')assert.equal((await p.locator('td:first-child').allTextContents()).filter(x=>/^C\d+\s/.test(x)).length,51);
-  } finally {await offline.close();}
+  }
+  progress(filename+' 已离线核对');
   return {filename,sha256Normalized:digest(normalizedReport(fs.readFileSync(dest,'utf8'),module))};
 }
 async function seedArchive(page,browser,sample) {
@@ -247,7 +256,7 @@ async function exercise() {
   try {
     const {page,errors,transfers}=await device(source);
     for(const [i,sample] of examples.entries()) {
-      await authenticate(page,accounts[i],true);
+      progress(sample.key+'原机注册与填报');await authenticate(page,accounts[i],true);
       await expectListed(page,[]);
       before.push(await seedArchive(page,source,sample));
       if(!i)await otherScope(page,secondary,otherScene);
@@ -261,7 +270,7 @@ async function exercise() {
   try {
     const {page,errors,transfers}=await device(restored);
     for(const [i,sample] of examples.entries()) {
-      await authenticate(page,accounts[i]);
+      progress(sample.key+'新机登录云端');await authenticate(page,accounts[i]);
       await expectListed(page,[sample.park,i?examples[0].park:secondary]);
       if(i)await readOtherScope(page,examples[0].park,sameNameScene);
       else await readOtherScope(page,secondary,otherScene);
@@ -274,8 +283,8 @@ async function exercise() {
       await logout(page);
     }
     assert.deepEqual(errors,[]);assert.ok(transfers.length>=4 && transfers.every(status=>status>=200 && status<300),'续填云存档请求失败');
-    await verifySessionBoundaries(restored,site.origin,accounts[0]);
-    await verifyGuestContinuity(restored,site.origin,accounts[1]);
+    progress('离线会话检查');await verifySessionBoundaries(restored,site.origin,accounts[0]);
+    progress('访客转存与保存冲突检查');await verifyGuestContinuity(restored,site.origin,accounts[1]);
   } finally {await restored.close();}
   return examples.map((sample,i)=>({
     park:sample.park,period,dtsi:sample.dtsi,groups:sample.groupScores,improvement:sample.performance.improvement,
