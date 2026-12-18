@@ -125,7 +125,9 @@ async function removeOwnTest(account) {
   assert.ok(login.ok,'cleanup login HTTP '+login.status);const auth=await login.json();
   assert.equal(auth.user.id,account.id);secrets.push(auth.token);
   const result=await fetch(account.origin+'/v1/account',{method:'DELETE',headers:{Authorization:'Bearer '+auth.token,'Content-Type':'application/json',Origin:base},body:JSON.stringify({password:account.password})});
-  assert.ok(result.ok,'cleanup delete HTTP '+result.status);account.cleaned=true;
+  assert.ok(result.ok,'cleanup delete HTTP '+result.status);
+  const retired=await fetch(account.origin+'/v1/me',{headers:{Authorization:'Bearer '+auth.token,Origin:base}});
+  assert.equal(retired.status,401);account.cleaned=true;
 }
 async function run() {
   fs.mkdirSync(out,{recursive:true});
