@@ -30,3 +30,16 @@ form .button {margin-top:12px}
 
 #cloud-lock-panel{padding:14px 0}#cloud-lock-panel .button{margin-top:10px}
 .cloud-locked #cloud-dashboard,.cloud-locked #cloud-active,.cloud-locked #cloud-frame-host,.cloud-locked .modules,.cloud-locked #cloud-back,.cloud-locked #cloud-recovery {display:none!important}
+.team-panel {border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:12px 0;padding:12px 16px;min-width:0;overflow-wrap:anywhere}
+.team-panel summary {cursor:pointer;font-weight:680;color:var(--text)}
+.team-panel[open] summary {margin-bottom:12px}.team-panel h3 {margin-top:16px}
+.team-form {display:grid;grid-template-columns:minmax(12em,2fr) minmax(7em,1fr) auto;gap:10px;align-items:end}
+.team-share-row,.team-actions,.team-member-row {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.team-share-row input {min-width:0;flex:1 1 18em;background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:10px}
+.team-member-row select {max-width:8em}.team-member-row strong {flex:1;min-width:7em}
+#team-members-list,#team-pending,#team-events {padding:0;list-style:none;margin:4px 0}
+#team-members-list li,#team-pending li,#team-events li {padding:9px 0;border-top:1px solid var(--line)}
+#team-events small,#team-pending small {display:block;color:var(--muted)}#team-events strong {display:block}
+#team-share {margin-top:14px}#cloud-role {margin:4px 0}#cloud-role[data-role=viewer] {color:var(--gold)}
+.cloud-locked #team-members,.cloud-locked #team-activity,.cloud-locked #cloud-role,.cloud-locked #team-incoming {display:none!important}
+@media(max-width:680px){.team-form {grid-template-columns:1fr}.team-form .button {justify-self:start}.team-actions .note {width:100%}}

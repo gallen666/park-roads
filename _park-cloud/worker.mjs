@@ -1,5 +1,8 @@
 import {ApiError} from './common.mjs';
 import {authenticate, deleteAccount, session} from './auth.mjs';
+import {memberRoute} from './members.mjs';
+import {listAudit} from './audit.mjs';
+import {accountRoute} from './account.mjs';
 import {listArchives, readArchive, saveArchive} from './archives.mjs';
 
 const origins = new Set(['https://openflowone.hk','https://www.openflowone.hk']);
@@ -38,16 +41,20 @@ export default {
         const creating = url.pathname.endsWith('/register');
         return reply(await authenticate(db,request,creating),creating?201:200);
       }
+      if(url.pathname.startsWith('/v1/account/'))return reply(await accountRoute(request,db,url.pathname));
       const {user,key} = await session(db,request);
+      const memberResult=await memberRoute(db,user,request,url);
+      if(memberResult!==null)return reply(memberResult);
       switch (route) {
         case 'GET /v1/me': return reply({user});
         case 'POST /v1/logout':
           await db.prepare('DELETE FROM park_sessions WHERE token_hash=? AND owner=?').bind(key,user.id).run();
           return reply({ok:true});
         case 'DELETE /v1/account': return reply(await deleteAccount(db,request,user));
-        case 'GET /v1/archives': return reply(await listArchives(db,user.id));
+        case 'GET /v1/audit': return reply(await listAudit(db,user,url.searchParams));
+        case 'GET /v1/archives': return reply(await listArchives(db,user.id,url.searchParams.get('collab')==='1'));
         case 'GET /v1/archive': return reply(await readArchive(db,user.id,url.searchParams));
-        case 'PUT /v1/archive': return reply(await saveArchive(db,user.id,request));
+        case 'PUT /v1/archive': return reply(await saveArchive(db,user,request));
         default: return reply({code:'not_found',error:'接口不存在。'},404);
       }
     } catch (error) {

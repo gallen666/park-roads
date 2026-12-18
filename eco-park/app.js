@@ -505,11 +505,13 @@
     $('export-report').disabled=!project;
     updateStart();
   }
-  $('export-report').addEventListener('click',()=>{
+  $('export-report').addEventListener('click',async()=>{
     if(!project)return;
     try{
+      const audit=window.ParkCloudEditing ? await window.ParkCloudEditing.getAudit() : null;
       refreshEvidence();
-      const output=E.report(project,criteria,records);
+      let output=E.report(project,criteria,records);
+      if(audit)output=window.ParkReportAudit.appendix(output,audit,'eco');
       const uri=URL.createObjectURL(new Blob([output],{type:'text/html;charset=utf-8'}));
       const safeName=(project.park+'_'+project.period).replace(/[\\/:*?"<>|\u0000-\u001f]/g,'-').slice(0,120);
       const a=elem('a',{download:safeName+'_生态绩效评估报告.html',href:uri});
