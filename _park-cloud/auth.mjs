@@ -5,7 +5,8 @@ const limits = {
   register: {ip:12, minutes:60},
   login: {ip:90, account:12, minutes:15},
   delete: {ip:30, account:6, minutes:15},
-  recovery: {ip:30, account:8, minutes:15}
+  recovery: {ip:30, account:8, minutes:15},
+  finance: {ip:240, account:30, minutes:15}
 };
 const denied = () => new ApiError(401, 'invalid_credentials', '账号或密码不正确。');
 export const fieldPassword = password => typeof password === 'string' && password.length >= 12 && password.length <= 128;

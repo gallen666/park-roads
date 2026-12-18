@@ -3,6 +3,7 @@ import {authenticate, deleteAccount, session} from './auth.mjs';
 import {memberRoute} from './members.mjs';
 import {listAudit} from './audit.mjs';
 import {accountRoute} from './account.mjs';
+import {financeRoute} from './finance.mjs';
 import {listArchives, readArchive, saveArchive} from './archives.mjs';
 
 const origins = new Set(['https://openflowone.hk','https://www.openflowone.hk']);
@@ -42,6 +43,9 @@ export default {
         return reply(await authenticate(db,request,creating),creating?201:200);
       }
       if(url.pathname.startsWith('/v1/account/'))return reply(await accountRoute(request,db,url.pathname));
+      if (request.method === 'POST' && url.pathname.startsWith('/v1/finance/')) {
+        return reply(await financeRoute(request, db, url.pathname));
+      }
       const {user,key} = await session(db,request);
       const memberResult=await memberRoute(db,user,request,url);
       if(memberResult!==null)return reply(memberResult);

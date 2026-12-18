@@ -11,9 +11,23 @@
 <div id="confirm-row" hidden><label for="confirm">再次输入密码</label><input id="confirm" type="password" autocomplete="new-password" minlength="12" maxlength="128"></div>
 <button class="button primary" id="submit" type="submit">登录</button></form></section>
 <section id="code-box" class="panel" hidden><h2>保存你的一次性恢复码</h2><p>忘记密码时，使用用户名和这串恢复码重新设置。请存入自己的密码管理器。离开本页后只能重新生成。</p><output id="code"></output><div class="actions"><button class="button" id="code-done">我已保存恢复码</button></div></section>
-<section id="profile" class="panel" hidden><h2 id="account-name"></h2><p id="account-info"></p><div class="actions"><a class="button primary" href="/park-cloud/" id="enter">进入园区云档案</a><button class="button quiet" id="logout">退出当前会话</button></div>
+<section id="profile" class="panel" hidden><h2 id="account-name"></h2><p id="account-info"></p>
+<div id="finance-confirm" hidden>
+  <h3>登录财务管理审查</h3>
+  <p>确认后，财务工作台将获得上方账号的唯一标识和用户名。首次使用时，可验证原财务账号并绑定，或新建个人工作区。</p>
+  <div class="actions">
+    <button id="finance-authorize" type="button" class="button primary">确认使用此账号登录财务工作台</button>
+    <a class="button quiet" href="/account/">取消</a>
+  </div>
+</div>
+<div class="actions"><a class="button primary" href="/park-cloud/" id="enter">进入园区云档案</a>
+<a class="button primary" id="finance-entry" href="https://finance.openflowone.hk/finance-login?mode=openflow">进入财务管理审查</a>
+<button class="button quiet" id="logout">退出当前会话</button></div>
 <details id="security"><summary>管理密码与恢复码</summary><form id="security-form"><label for="operation">安全操作</label><select id="operation"><option value="recovery">生成新的恢复码</option><option value="password">修改密码并退出所有设备</option></select>
 <label for="current">当前密码</label><input id="current" type="password" required minlength="12" maxlength="128" autocomplete="current-password">
 <div id="change-row" hidden><label for="new-password">新密码</label><input id="new-password" type="password" minlength="12" maxlength="128" autocomplete="new-password"><label for="new-confirm">再次输入新密码</label><input id="new-confirm" type="password" autocomplete="new-password" minlength="12" maxlength="128"></div><p>生成新码或修改密码后，原恢复码立即失效。</p><button class="button" id="security-submit">确认安全操作</button></form></details></section>
-<section id="services"><h2>业务入口</h2><dl><div><dt><a href="/park-cloud/">园区云档案</a></dt><dd>使用本站账号。可创建自己的园区，或接受邀请加入同事的园区。</dd></div><div><dt><a href="/finance/">财务管理审查</a> · <a href="/legalflow/">律序合同审查</a> · <a href="/management-os/">企业经营工作台</a></dt><dd>目前分别在对应工作台登录，沿用该业务的账号与权限。</dd></div></dl></section>
+<section id="services"><h2>业务入口</h2><dl>
+<div><dt><a href="/park-cloud/">园区云档案</a></dt><dd>使用本站账号。可创建自己的园区，或接受邀请加入同事的园区。</dd></div>
+<div><dt><a href="/finance/">财务管理审查</a></dt><dd>登录后可绑定已有财务账号，继续使用原工作区的底稿和报告。<a href="/privacy/#finance-account">了解绑定与授权</a></dd></div>
+<div><dt><a href="/legalflow/">律序合同审查</a> · <a href="/management-os/">企业经营工作台</a></dt><dd>目前分别在对应工作台登录，沿用该业务的账号与权限。</dd></div></dl></section>
 <noscript>请启用 JavaScript 使用账号中心。</noscript></main></body></html>
