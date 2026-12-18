@@ -18,7 +18,10 @@
     return 'EV-' + hash.toString(16).toUpperCase().padStart(16, '0');
   }
   function browserStore(storage) {
-    try { return storage || root.localStorage; }
+    try { if (storage) return storage;
+      if (root.location?.search && new URLSearchParams(root.location.search).get('cloud')==='1')
+        return root.ParkCloudEditing.localStorage;
+      return root.localStorage; }
     catch { throw Error('浏览器未开放共用证据存储。'); }
   }
   function readRecord(store, key, id) {

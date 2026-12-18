@@ -2,6 +2,9 @@
    replace one another, and competing versions of a field can be explicitly reconciled. */
 (function(root) {
   'use strict';
+  const cloud=window.location?.search && new URLSearchParams(window.location.search).get('cloud')==='1';
+  const stores=cloud?window.ParkCloudEditing:window;
+  if(!stores)return;
   const prefix='openflowone.park-standard.scoped.v1:';
   const lastKey=prefix+'last';
   const writer=crypto.randomUUID();
@@ -28,16 +31,16 @@
     } else row[field]=value||'';
   }
   function read(park,period) {
-    const base=key(park,period),raw=localStorage.getItem(base);
+    const base=key(park,period),raw=stores.localStorage.getItem(base);
     const data=raw===null?{project:park,period,rubric:'',rows:{},evidenceVersion:1}:JSON.parse(raw);
     if(data.project!==park || data.period!==period || !data.rows || typeof data.rows!=='object' || Array.isArray(data.rows))
       throw Error('本档案无法读取。');
     const latest={}, overlaps={};
     const edits=base+':tab:';
-    for(let i=0;i<localStorage.length;i++){
-      const name=localStorage.key(i);
+    for(let i=0;i<stores.localStorage.length;i++){
+      const name=stores.localStorage.key(i);
       if(!name?.startsWith(edits)) continue;
-      const author=name.slice(edits.length), fields=JSON.parse(localStorage.getItem(name));
+      const author=name.slice(edits.length), fields=JSON.parse(stores.localStorage.getItem(name));
       for(const [slot,entry] of Object.entries(fields)){
         if(slot!=='rubric' && !/^G([1-9]|[12]\d|3[0-5])\.(score|basis|record)$/.test(slot)) continue;
         if (!entry || !Number.isSafeInteger(entry.revision) || entry.revision<1) throw Error('字段版本无法读取。');
@@ -59,9 +62,9 @@
   }
   function open(park,period,seed) {
     const base=key(park,period);
-    if(localStorage.getItem(base)===null) {
+    if(stores.localStorage.getItem(base)===null) {
       // A blank archive never displaces a pre-existing migrated legacy record.
-      localStorage.setItem(base,JSON.stringify(seed||{project:park,period,rubric:'',rows:{},evidenceVersion:1}));
+      stores.localStorage.setItem(base,JSON.stringify(seed||{project:park,period,rubric:'',rows:{},evidenceVersion:1}));
     }
     return read(park,period);
   }
@@ -73,9 +76,9 @@
       return {current,conflict:true};
     }
     const authorKey=key(park,period)+':tab:'+writer;
-    const fields=JSON.parse(localStorage.getItem(authorKey)||'{}');
+    const fields=JSON.parse(stores.localStorage.getItem(authorKey)||'{}');
     fields[slot]={revision:revision+1,value};
-    localStorage.setItem(authorKey,JSON.stringify(fields));
+    stores.localStorage.setItem(authorKey,JSON.stringify(fields));
     return {current:read(park,period)};
   }
   root.ParkStandardDrafts={prefix,lastKey,key,parts,same,apply,read,open,save};

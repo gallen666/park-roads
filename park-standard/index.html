@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<script src="/park-cloud/frame.js"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a1019">
 <meta name="description" content="OpenFlowOne 园区标准模块：查阅转型条款与35项指标的取证办法，完成证据化自评、阶段任务和复核。">
@@ -615,6 +616,9 @@ footer {border-top:1px solid var(--line);background:#090f18}
 })();
 </script><script>(() => {
   'use strict';
+  const cloud=window.location?.search && new URLSearchParams(window.location.search).get('cloud')==='1';
+  const stores=cloud?window.ParkCloudEditing:window;
+  if(!stores)return;
   const root = document.getElementById('assessment-app');
   const method = window.ParkStandard;
   const evidence = window.ParkEvidence;
@@ -655,7 +659,7 @@ footer {border-top:1px solid var(--line);background:#090f18}
   }
   function stored() {
     try {
-      const raw = localStorage.getItem(key);
+      const raw = stores.localStorage.getItem(key);
       if (!raw) return {data:empty()};
       const data = JSON.parse(raw);
       if (!data || typeof data.rows !== 'object' || !data.rows || Array.isArray(data.rows) ||
@@ -696,16 +700,16 @@ footer {border-top:1px solid var(--line);background:#090f18}
   function keepRecovery(){
     if(!active)return;
     try{
-      if(conflicts.size || unsavedFields.size)sessionStorage.setItem(recoveryKey(active),JSON.stringify({
+      if(conflicts.size || unsavedFields.size)stores.sessionStorage.setItem(recoveryKey(active),JSON.stringify({
         conflicts:[...conflicts],unsaved:[...unsavedFields]
       }));
-      else sessionStorage.removeItem(recoveryKey(active));
+      else stores.sessionStorage.removeItem(recoveryKey(active));
     }catch{ /* The page retains all values and warns on navigation. */ }
   }
   function recover(scope){
     conflicts.clear();unsavedFields.clear();
     try{
-      const draft=JSON.parse(sessionStorage.getItem(recoveryKey(scope)) || '{}');
+      const draft=JSON.parse(stores.sessionStorage.getItem(recoveryKey(scope)) || '{}');
       for(const [slot,value] of draft.conflicts||[])conflicts.set(slot,value);
       for(const [slot,entry] of draft.unsaved||[])unsavedFields.set(slot,entry);
     }catch{ /* Keep the saved canonical archive available. */ }
@@ -721,11 +725,11 @@ footer {border-top:1px solid var(--line);background:#090f18}
   }
   function rememberScope(scope){
     for(const type of ['sessionStorage','localStorage']){
-      try{window[type].setItem(archive.lastKey,JSON.stringify(scope));}catch{}
+      try{stores[type].setItem(archive.lastKey,JSON.stringify(scope));}catch{}
     }
   }
   function openScope(scope,seed){
-    if(!completeScope(scope))return;
+    if(!completeScope(scope) || cloud && (scope.park!==stores.scope.park || scope.period!==stores.scope.period))return;
     try{
       const result=archive.open(scope.park,scope.period,seed);
       recover(scope);accept(result);active=scope;writeBlocked=unsavedFields.size>0;pendingScope=false;
@@ -747,9 +751,9 @@ footer {border-top:1px solid var(--line);background:#090f18}
   }
   let startScope;
   try{
-    const supplied=sessionStorage.getItem(transferKey);
-    sessionStorage.removeItem(transferKey);
-    for(const raw of [supplied,sessionStorage.getItem(archive.lastKey),localStorage.getItem(archive.lastKey)]) {
+    const supplied=stores.sessionStorage.getItem(transferKey);
+    stores.sessionStorage.removeItem(transferKey);
+    for(const raw of [supplied,stores.sessionStorage.getItem(archive.lastKey),stores.localStorage.getItem(archive.lastKey)]) {
       if(!raw)continue;
       try {const candidate=JSON.parse(raw);if(completeScope(candidate)){startScope=scopeOf({project:candidate.park,period:candidate.period});break;}}catch{}
     }
@@ -799,7 +803,7 @@ footer {border-top:1px solid var(--line);background:#090f18}
     const before=archive.parts(project);
     update();
     if(!active){
-      try{if(!initial.blocked){localStorage.setItem(key,JSON.stringify(project));writeBlocked=false;}}catch{writeBlocked=true;}
+      try{if(!initial.blocked){stores.localStorage.setItem(key,JSON.stringify(project));writeBlocked=false;}}catch{writeBlocked=true;}
       updateSummary();return;
     }
     const after=archive.parts(project);
@@ -981,7 +985,7 @@ footer {border-top:1px solid var(--line);background:#090f18}
   function updateSummary() {
     const {missing,pending,evaluation,ready} = assess();
     status.textContent = !preview && conflicts.size ? '有 '+conflicts.size+' 个字段需要核对其他标签的修改。' : preview ? '虚构样例 · 编辑只在本次预览中保留。' : writeBlocked ?
-      '浏览器存储不可用或已有草稿无法读取。请导出本次记录。' : '草稿随填随存于当前浏览器。';
+      '浏览器存储不可用或已有草稿无法读取。请导出本次记录。' : (cloud?'修改将自动保存到云端。':'草稿随填随存于当前浏览器。');
     if (!preview) exportButton.textContent = ready ? '导出自评报告' : '导出填报草稿';
     for (let i=0;i<method.groups.length;i++) {
       const group = method.groups[i], done = group.indicators.filter(({id}) => !missing.some(row => row.id===id)).length;
@@ -1035,6 +1039,7 @@ footer {border-top:1px solid var(--line);background:#090f18}
           clean(document.getElementById('assessment-period').value)!==active.period));
         renderScope();
       });
+      if(cloud && field!=='rubric')control.readOnly=true;
       control.addEventListener('blur',()=>{
         delete control.dataset.editedSlot;
         if(!preview && !active && field!=='rubric' && completeScope(scopeOf(draft)))applyScope();
@@ -1056,15 +1061,15 @@ footer {border-top:1px solid var(--line);background:#090f18}
       const transferScope=()=>{
         const scope=scopeOf(draft);
         try {
-          sessionStorage.removeItem(transferKey);
-          if(scope.park && scope.period) sessionStorage.setItem(transferKey,JSON.stringify(scope));
+          stores.sessionStorage.removeItem(transferKey);
+          if(scope.park && scope.period) stores.sessionStorage.setItem(transferKey,JSON.stringify(scope));
         } catch { /* The destination can still be opened and the scope entered there. */ }
       };
-      for (const [path,title] of [['/park-upgrade/','进入数字化转型升级评估'],['/eco-park/#setup','进入园区生态绩效评估'],['/park-backup/','档案备份与恢复']]) {
+      for (const [path,title] of [['/park-upgrade/','进入数字化转型升级评估'],['/eco-park/#setup','进入园区生态绩效评估'],['/park-backup/','档案备份与恢复'],['/park-cloud/','登录园区云档案']]) {
         const link=el('a',{class:'button',href:path,'data-archive-transfer':''},title);
         link.addEventListener('click',transferScope); links.append(link);
       }
-      workspace.append(el('p',{class:'muted ast-hint'},'在指标下展开“共用证据”，可登记本项出处或引用其他评估模块已登记的记录。证据索引按园区名称和评估期间保存在本浏览器，原件由园区保管。'),links);
+      workspace.append(el('p',{class:'muted ast-hint'},cloud?'可在指标中登记或引用本期共用证据。云端保存证据索引，原件由园区保管。':'在指标下展开“共用证据”，可登记本项出处或引用其他评估模块已登记的记录。证据索引按园区名称和评估期间保存在本浏览器，原件由园区保管。'),links);
     }
     groupSelect=el('select',{id:'assessment-subject'});
     method.groups.forEach((g,i)=>groupSelect.append(el('option',{value:i},g.name)));
@@ -1137,6 +1142,7 @@ footer {border-top:1px solid var(--line);background:#090f18}
     if(conflicts.size || unsavedFields.size){event.preventDefault();event.returnValue='';}
   });
   window.addEventListener('storage',event=>{
+    if(cloud)return;
     if(active && (!event.key || event.key.startsWith(archive.key(active.park,active.period)+':tab:')))readExternal();
     else refreshPickers();
   });
