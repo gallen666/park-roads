@@ -196,11 +196,16 @@
     if (!safeSwitch()) { $('up-scenes').value=scene?.id||''; return; }
     notice('');activeTab='scene';activeCheck='D1';currentList($('up-scenes').value);
   });
-  $('up-export').addEventListener('click',()=>{
+  $('up-export').addEventListener('click',async()=>{
     if (!scene) return;
     try{
+      const currentScene=scene.id;
+      const audit=window.ParkCloudEditing ? await window.ParkCloudEditing.getAudit() : null;
+      if(scene?.id!==currentScene)throw Error('场景已切换，请重新导出。');
       loadBank();if(bankError) throw Error(bankError);
-      const report=core.report(scope,scene,bank), file=new Blob([report],{type:'text/html;charset=utf-8'});
+      let report=core.report(scope,scene,bank);
+      if(audit)report=window.ParkReportAudit.appendix(report,audit,'upgrade',scene.id);
+      const file=new Blob([report],{type:'text/html;charset=utf-8'});
       const href=URL.createObjectURL(file), filename=(scope.park+'_'+scope.period+'_'+scene.name+'_数字化转型升级评估.html').replace(/[\\/:*?"<>|]/g,'_');
       const a=element('a',{href,download:filename});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),30000);
       notice('已生成场景报告，可离线打开或打印。');

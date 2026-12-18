@@ -6,3 +6,6 @@
 .cloud-frame main {padding-top:10px}
 .cloud-frame #main .page-heading {margin-top:6px}
 .cloud-frame #up-save,.cloud-frame .ast-storage,.cloud-frame #storage-state {display:none}
+.cloud-audit-link {display:inline-block;margin:5px 0 10px;padding:3px 0;border:0;background:none;color:#79ddf5;text-decoration:underline;text-underline-offset:3px;font:inherit;cursor:pointer}
+.cloud-viewer input:disabled,.cloud-viewer textarea:disabled,.cloud-viewer select:disabled {opacity:1;-webkit-text-fill-color:currentColor}
+.cloud-viewer .task-card form,.cloud-viewer .task-card details.fold,.cloud-viewer #up-create-form,.cloud-viewer #up-e-add,.cloud-viewer #save-context {display:none}

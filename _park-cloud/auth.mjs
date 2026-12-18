@@ -4,28 +4,29 @@ const week = 7 * 24 * 3600 * 1000;
 const limits = {
   register: {ip:12, minutes:60},
   login: {ip:90, account:12, minutes:15},
-  delete: {ip:30, account:6, minutes:15}
+  delete: {ip:30, account:6, minutes:15},
+  recovery: {ip:30, account:8, minutes:15}
 };
 const denied = () => new ApiError(401, 'invalid_credentials', '账号或密码不正确。');
-const fieldPassword = password => typeof password === 'string' && password.length >= 12 && password.length <= 128;
+export const fieldPassword = password => typeof password === 'string' && password.length >= 12 && password.length <= 128;
 function credentials(body) {
   const username = typeof body.username === 'string' ? body.username.normalize('NFKC').trim() : '';
   if (!/^[\p{L}\p{N}._@+\-]{3,64}$/u.test(username) || !fieldPassword(body.password))
     throw invalid('用户名需为 3 至 64 个字符，密码需为 12 至 128 个字符。');
   return {username, login:username.toLowerCase(), password:body.password};
 }
-async function passwordHash(password, salt) {
+export async function passwordHash(password, salt) {
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
   const bits = await crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-512', salt:fromHex(salt), iterations:100000}, key, 256);
   return hex(bits);
 }
-function matches(left, right) {
+export function matches(left, right) {
   if (left.length !== right.length) return false;
   let diff = 0;
   for (let i = 0; i < left.length; i++) diff |= left.charCodeAt(i) ^ right.charCodeAt(i);
   return diff === 0;
 }
-async function allow(db, request, kind, login) {
+export async function allow(db, request, kind, login) {
   const now = Date.now(), {ip, account, minutes} = limits[kind];
   // CF-Connecting-IP is provided by the edge; do not use forwarded client-supplied addresses.
   const addr = request.headers.get('CF-Connecting-IP') || 'local';
@@ -61,18 +62,21 @@ export async function session(db, request) {
   return {user, key};
 }
 export async function authenticate(db, request, registering) {
-  const {username, login, password} = credentials(await readBody(request, 4096));
+  const body = await readBody(request, 4096);
+  const {username, login, password} = credentials(body);
   await allow(db, request, registering?'register':'login', login);
   const token = hex(crypto.getRandomValues(new Uint8Array(32))), key = await digest(token);
   const now = Date.now(), expires = now + week;
-  let user;
+  let user, recoveryCode;
   if (registering) {
     user = {id:crypto.randomUUID(), username};
     const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
     const verifier = await passwordHash(password, salt);
+    if (body.issueRecovery === true) recoveryCode = newRecoveryCode();
+    const recoveryHash = recoveryCode ? await digest(recoveryCode) : null;
     const [insert] = await db.batch([
-      db.prepare('INSERT INTO park_accounts(id,login,username,salt,verifier,created_at) VALUES(?,?,?,?,?,?) '+
-        'ON CONFLICT(login) DO NOTHING').bind(user.id,login,username,salt,verifier,now),
+      db.prepare('INSERT INTO park_accounts(id,login,username,salt,verifier,created_at,recovery_digest) VALUES(?,?,?,?,?,?,?) '+
+        'ON CONFLICT(login) DO NOTHING').bind(user.id,login,username,salt,verifier,now,recoveryHash),
       db.prepare('INSERT INTO park_sessions(token_hash,owner,expires_at) SELECT ?,id,? FROM park_accounts WHERE id=?')
         .bind(key,expires,user.id)
     ]);
@@ -82,16 +86,20 @@ export async function authenticate(db, request, registering) {
     const hash = await passwordHash(password, row?.salt || '693c679b7c0d2a4bf4a9d12f46d31c10');
     if (!row || !matches(hash,row.verifier)) throw denied();
     user = {id:row.id, username:row.username};
-    await db.prepare('INSERT INTO park_sessions(token_hash,owner,expires_at) VALUES(?,?,?)').bind(key,user.id,expires).run();
+    const issued = await db.prepare('INSERT INTO park_sessions(token_hash,owner,expires_at) SELECT ?1,id,?2 FROM park_accounts WHERE id=?3 AND verifier=?4 AND salt=?5').bind(key,expires,user.id,row.verifier,row.salt).run();
+    if (!issued.meta.changes) throw denied();
   }
-  return {user,token,expiresAt:new Date(expires).toISOString()};
+  return {user,token,...(recoveryCode ? {recoveryCode} : {}),expiresAt:new Date(expires).toISOString()};
 }
+export const newRecoveryCode = () => hex(crypto.getRandomValues(new Uint8Array(24)));
+
 export async function deleteAccount(db, request, user) {
   const {password} = await readBody(request,4096);
   if (!fieldPassword(password)) throw denied();
   await allow(db,request,'delete',user.id);
   const row = await db.prepare('SELECT salt,verifier FROM park_accounts WHERE id=?').bind(user.id).first();
   if (!row || !matches(await passwordHash(password,row.salt),row.verifier)) throw denied();
-  await db.prepare('DELETE FROM park_accounts WHERE id=?').bind(user.id).run();
+  const result = await db.prepare('DELETE FROM park_accounts WHERE id=?1 AND verifier=?2 AND NOT EXISTS (SELECT 1 FROM park_spaces s JOIN park_members m ON m.space_id=s.id WHERE s.owner=?1)').bind(user.id,row.verifier).run();
+  if (!result.meta.changes) throw new ApiError(409,'account_delete_blocked','请确认密码仍然有效，并先在自己管理的园区中移除协作成员。');
   return {ok:true};
 }

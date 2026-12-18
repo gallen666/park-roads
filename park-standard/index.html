@@ -1091,8 +1091,9 @@ footer {border-top:1px solid var(--line);background:#090f18}
     }
     root.append(top,workspace,result);renderGroups();updateSummary();renderScope();
   }
-  function download() {
+  async function download() {
     if (preview) return;
+    if(cloud){try{await window.ParkCloudEditing.getAudit();}catch(error){status.textContent='导出未完成。'+error.message;status.style.display='block';status.setAttribute('role','alert');return;}}
     readExternal();
     const {draft,missing,pending,evaluation,ready}=assess();
     const doc=document.implementation.createHTMLDocument('园区数字化转型自评');
