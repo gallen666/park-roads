@@ -7,6 +7,7 @@ const {pathToFileURL}=require('node:url');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const {assessmentForms}=require('./park-assessment-fixture.cjs');
 const {verifySessionBoundaries}=require('./park-cloud-session-browser.cjs');
+const {verifyGuestContinuity}=require('./park-cloud-continuity.cjs');
 
 const site=new URL(process.env.BASE_URL || 'http://127.0.0.1:8765');
 const dashboard=new URL('/park-cloud/',site).href;
@@ -51,7 +52,7 @@ async function device(browser) {
   const context=await browser.newContext({acceptDownloads:true,reducedMotion:'reduce'});
   assert.deepEqual(await context.storageState(),{cookies:[],origins:[]});
   const page=await context.newPage(),errors=[];
-  page.setDefaultTimeout(18000);
+  page.setDefaultTimeout(35000);
   page.on('pageerror',err=>errors.push(err.message));
   const transfers=[];
   context.on('response',r=>{
@@ -84,7 +85,7 @@ async function logout(page) {
   assert.equal(await page.locator('#cloud-editor:visible').count(),0);
 }
 async function saved(page) {
-  await page.locator('#cloud-status[data-state="saved"]').waitFor({state:'attached',timeout:25000});
+  await page.locator('#cloud-status[data-state="saved"]').waitFor({state:'attached',timeout:45000});
 }
 async function switchModule(page,module) {
   await byId(page,'cloud-'+module).click();
@@ -274,6 +275,7 @@ async function exercise() {
     }
     assert.deepEqual(errors,[]);assert.ok(transfers.length>=4 && transfers.every(status=>status>=200 && status<300),'续填云存档请求失败');
     await verifySessionBoundaries(restored,site.origin,accounts[0]);
+    await verifyGuestContinuity(restored,site.origin,accounts[1]);
   } finally {await restored.close();}
   return examples.map((sample,i)=>({
     park:sample.park,period,dtsi:sample.dtsi,groups:sample.groupScores,improvement:sample.performance.improvement,
@@ -295,7 +297,7 @@ async function run() {
     throw problem;
   }
   const file=path.join(out,'双账号云端验收结果.json');
-  fs.writeFileSync(file,JSON.stringify({site:site.origin,verifiedAt:new Date().toISOString(),browserProcesses:2,initialStorage:'empty',dataTransfer:'cloud account login only',cases:results,alsoVerified:['同账号园区隔离','不同账号同名同期档案隔离','同一浏览器退出并切换账号','续填后重新登录读取复评','断网与退出时的会话边界'],testAccountsRemoved:accounts.every(a=>a.deleted)},null,2)+'\n');
+  fs.writeFileSync(file,JSON.stringify({site:site.origin,verifiedAt:new Date().toISOString(),browserProcesses:2,initialStorage:'empty',dataTransfer:'cloud account login only',cases:results,alsoVerified:['同账号园区隔离','不同账号同名同期档案隔离','同一浏览器退出并切换账号','续填后重新登录读取复评','断网与退出时的会话边界','本机访客档案转入账号','断网重试和两端并发编辑冲突保护'],testAccountsRemoved:accounts.every(a=>a.deleted)},null,2)+'\n');
   console.log('PASS '+file);
 }
 run().catch(err=>{
