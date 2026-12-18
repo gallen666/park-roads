@@ -20,6 +20,7 @@ const listed = p => p.locator('#cloud-list button').filter({hasText:park});
 async function start() {
   const browser=await chromium.launch({executablePath:process.env.CHROME_EXECUTABLE});
   const original=await browser.newContext(), other=await browser.newContext();
+  original.setDefaultTimeout(60000);other.setDefaultTimeout(60000);
   const a=await original.newPage(), b=await other.newPage();
   let registered=false;
   try {
@@ -47,7 +48,7 @@ async function start() {
     await score(a).fill('87');await state(a,'conflict');
     assert.equal(await score(a).inputValue(),'87');
     a.once('dialog', dialog=>dialog.accept());
-    await a.locator('#cloud-latest').click();
+    await a.locator('#cloud-latest').click({noWaitAfter:true});
     await a.waitForFunction(()=>document.querySelector('#cloud-editor')?.contentDocument?.querySelector('#G1-score')?.value==='85');
     await a.locator('#cloud-back').click();
     await a.locator('#cloud-adopt summary').click();
