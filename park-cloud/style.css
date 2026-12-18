@@ -1,0 +1,32 @@
+.title,.workspace-head,#cloud-identity {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.title {margin:clamp(22px,3.6vw,46px) 0 14px}
+.title h1 {font-size:clamp(2rem,4.4vw,3.3rem);margin:.25em 0 0}
+#cloud-notice {margin:.6em 0 1.2em;color:var(--gold);overflow-wrap:anywhere}
+#cloud-notice:empty {display:none}
+.login {max-width:560px}
+.login>p {color:var(--muted);margin:10px 0}
+#main {padding-bottom:38px}
+form input:not([type=file]) {width:100%;display:block;min-height:44px;padding:8px 12px;background:var(--input);color:var(--text);border:1px solid #40566a;border-radius:7px;font:inherit}
+form label {margin:14px 0 5px}
+form .button {margin-top:12px}
+#cloud-list>button {display:block;width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text);font:inherit;text-align:left;overflow-wrap:anywhere}
+#cloud-list>button:hover strong,.back:hover {text-decoration:underline}
+#cloud-list>button small {display:block;color:var(--muted)}
+#cloud-refresh {margin-top:12px}
+#cloud-working {border-top:1px solid var(--line)}
+.workspace-head {padding:14px 0}.workspace-head h2 {margin-top:5px;overflow-wrap:anywhere}
+.back {color:var(--cyan);font:inherit;border:0;background:none;padding:0}
+#cloud-status {color:var(--cyan);font-size:.92rem;overflow-wrap:anywhere}
+#cloud-status:is([data-state=conflict],[data-state=error],[data-state=dirty]) {color:var(--gold)}
+.modules {display:flex;gap:6px;margin:8px 0 12px;flex-wrap:wrap}
+.modules button {min-height:40px;background:#132434;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:6px 16px;font:inherit}
+.modules [aria-current=page] {color:#092633;background:var(--cyan);border-color:var(--cyan);font-weight:700}
+.recovery {padding:8px 0}
+#cloud-editor {display:block;width:100%;height:74vh;min-height:485px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+#cloud-adopt {margin:20px 0}
+@media(max-width:640px){.wrap{width:calc(100% - 28px)}.title{gap:8px}.modules{gap:4px}.modules button{padding:6px 9px}#cloud-editor{min-height:560px}.workspace-head{gap:8px}}
+
+.reauth {padding:12px 0}.reauth .actions{align-items:center}.reauth input[type=password]{max-width:320px}.reauth .button{margin:0}
+
+#cloud-lock-panel{padding:14px 0}#cloud-lock-panel .button{margin-top:10px}
+.cloud-locked #cloud-dashboard,.cloud-locked #cloud-active,.cloud-locked #cloud-frame-host,.cloud-locked .modules,.cloud-locked #cloud-back,.cloud-locked #cloud-recovery {display:none!important}

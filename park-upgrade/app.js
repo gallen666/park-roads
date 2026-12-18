@@ -1,5 +1,8 @@
 (() => {
   'use strict';
+  const cloud=window.location?.search && new URLSearchParams(window.location.search).get('cloud')==='1';
+  const stores=cloud?window.ParkCloudEditing:window;
+  if(!stores)return;
   const core = window.UpgradeCore;
   const evidence = window.ParkEvidenceLibrary;
   const $ = id => document.getElementById(id);
@@ -22,14 +25,14 @@
   function formDraft(key) {
     if(sessionOnlyFallback.has(key)) return sessionOnlyFallback.get(key) || {};
     try {
-      const value=JSON.parse(sessionStorage.getItem(key));
+      const value=JSON.parse(stores.sessionStorage.getItem(key));
       return value && typeof value==='object' && !Array.isArray(value) ? value : {};
     } catch { return {}; }
   }
   function saveForm(key,values) {
     try {
-      if(values) sessionStorage.setItem(key,JSON.stringify(values));
-      else sessionStorage.removeItem(key);
+      if(values) stores.sessionStorage.setItem(key,JSON.stringify(values));
+      else stores.sessionStorage.removeItem(key);
       sessionOnlyFallback.delete(key);
     } catch {
       sessionOnlyFallback.set(key,values);
@@ -56,8 +59,8 @@
   function keyFor(s,id) {return area(s)+id;}
   function remember() {
     const context={...scope,id:scene?.id||''};
-    try {localStorage.setItem(lastKey,JSON.stringify(context));} catch { /* An explicit scope can still be entered. */ }
-    try {sessionStorage.setItem(lastKey,JSON.stringify({...context,tab:activeTab}));} catch { /* Current-page navigation remains usable. */ }
+    try {stores.localStorage.setItem(lastKey,JSON.stringify(context));} catch { /* An explicit scope can still be entered. */ }
+    try {stores.sessionStorage.setItem(lastKey,JSON.stringify({...context,tab:activeTab}));} catch { /* Current-page navigation remains usable. */ }
   }
   function parse(raw) {
     const data=JSON.parse(raw);
@@ -74,10 +77,10 @@
     const entries=new Map(), ns=area(s);
     let rejected=0;
     try {
-      for(let i=0;i<localStorage.length;i++) {
-        const key=localStorage.key(i);
+      for(let i=0;i<stores.localStorage.length;i++) {
+        const key=stores.localStorage.key(i);
         if (!key?.startsWith(ns)) continue;
-        const raw=localStorage.getItem(key);
+        const raw=stores.localStorage.getItem(key);
         if (!raw) continue;
         try {
           const item=parse(raw);
@@ -94,7 +97,7 @@
     if (!scope || !scene) return false;
     const key=keyFor(scope,scene.id);
     try {
-      if (localStorage.getItem(key)!==lastRaw) {
+      if (stores.localStorage.getItem(key)!==lastRaw) {
         if(candidate!==scene && !unsaved) {
           currentList(scene.id);
           notice('其他标签页已更新场景。复评草稿已保留，请核对最新记录后保存。',true);
@@ -103,7 +106,7 @@
         throw Error('另一标签页已更新本场景');
       }
       const raw=JSON.stringify(candidate);
-      localStorage.setItem(key,raw); scene=candidate; lastRaw=raw; temporary.delete(key);
+      stores.localStorage.setItem(key,raw); scene=candidate; lastRaw=raw; temporary.delete(key);
       unsaved=false; $('up-save').textContent='已保存在本浏览器'; $('up-save').dataset.ok='true'; delete $('up-save').dataset.error;
       return true;
     } catch(err) {
@@ -151,7 +154,7 @@
     if (next) {
       scene=next;
       const key=keyFor(scope,next.id);
-      try {lastRaw=temporary.has(key)?temporary.get(key).raw:localStorage.getItem(key);} catch {lastRaw=null;}
+      try {lastRaw=temporary.has(key)?temporary.get(key).raw:stores.localStorage.getItem(key);} catch {lastRaw=null;}
       picker.value=scene.id;
     } else { scene=null;lastRaw=null; }
     unsaved=Boolean(scene && temporary.has(keyFor(scope,scene.id)));
@@ -160,6 +163,7 @@
     remember(); draw();
   }
   function openScope(s,preferred='',tab='scene') {
+    if(cloud && (trim(s.park)!==stores.scope.park || trim(s.period)!==stores.scope.period))return;
     scope={park:trim(s.park),period:trim(s.period)};
     $('up-park').value=scope.park; $('up-period').value=scope.period;
     $('up-manager').hidden=false; $('up-scope-label').textContent='已打开 '+scope.park+' · '+scope.period;
@@ -206,7 +210,7 @@
   function go(tab) {if(!fields.includes(tab))return;activeTab=tab;remember();notice('');loadBank();draw();}
   document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
   document.querySelectorAll('[data-transfer]').forEach(link=>link.addEventListener('click',()=>{
-    try {sessionStorage.removeItem(transferKey);if(scope)sessionStorage.setItem(transferKey,JSON.stringify(scope));}catch{}
+    try {stores.sessionStorage.removeItem(transferKey);if(scope)stores.sessionStorage.setItem(transferKey,JSON.stringify(scope));}catch{}
   }));
   function caption(host,title,intro) {
     host.append(element('h2',{},title),para(intro,'section-intro'));
@@ -436,6 +440,7 @@
   }
   window.addEventListener('beforeunload',e=>{if(unsaved || [...sessionOnlyFallback.values()].some(Boolean)){e.preventDefault();e.returnValue='';}});
   window.addEventListener('storage',e=>{
+    if(cloud)return;
     if(!scope || unsaved)return;
     if(e.key?.startsWith(recordPrefix) || e.key===null) {
       if(e.key && !e.key.startsWith(area(scope))) return;
@@ -453,16 +458,16 @@
   });
   let start=null;
   try {
-    const raw=sessionStorage.getItem(transferKey);sessionStorage.removeItem(transferKey);
+    const raw=stores.sessionStorage.getItem(transferKey);stores.sessionStorage.removeItem(transferKey);
     if(raw)start=JSON.parse(raw);
   }catch{}
   let previous;
-  try {previous=JSON.parse(sessionStorage.getItem(lastKey));}catch{}
+  try {previous=JSON.parse(stores.sessionStorage.getItem(lastKey));}catch{}
   if(start && previous && trim(start.park)===trim(previous.park) && trim(start.period)===trim(previous.period)) {
     start={...start,id:previous.id};
   }
   if(!start) start=previous;
-  if(!start) {try {start=JSON.parse(localStorage.getItem(lastKey));}catch{}}
+  if(!start) {try {start=JSON.parse(stores.localStorage.getItem(lastKey));}catch{}}
   if(trim(start?.park) && trim(start?.period)) openScope(start,typeof start.id==='string'?start.id:'',start.tab);
   else $('up-save').textContent='当前浏览器';
   // Enable archive navigation after bindings and incoming scope restoration are complete.

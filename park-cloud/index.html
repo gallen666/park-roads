@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a1019">
+<meta name="description" content="登录 OpenFlowOne 园区云档案，自动保存园区评分、共用证据及整改复评，在另一台电脑继续填写。">
+<title>园区云档案 · OpenFlowOne</title>
+<link rel="stylesheet" href="/park-backup/style.css"><link rel="stylesheet" href="./style.css">
+<script defer src="/park-evidence.js"></script><script defer src="/park-backup/validate.js"></script><script defer src="/park-backup/archive.js"></script>
+<script defer src="./config.js"></script><script defer src="./adopt.js"></script><script defer src="./app.js"></script>
+</head><body>
+<a class="skip" href="#main">跳到云档案</a>
+<header class="mast"><div class="wrap head"><a class="brand" href="/"><span class="mark" aria-hidden="true">O</span>OpenFlowOne</a>
+<nav aria-label="网站导航"><a href="/park-upgrade/guide.html" target="_blank" rel="noopener">评估使用说明</a><a href="/park-backup/" target="_blank" rel="noopener">本机档案备份</a></nav></div></header>
+<main id="main" class="wrap">
+<div class="title"><div><p class="kicker"><i aria-hidden="true"></i>园区评估</p><h1>园区云档案</h1></div>
+<div id="cloud-identity" hidden><span id="cloud-account"></span><button type="button" class="button quiet" id="cloud-logout">退出账号</button></div></div>
+<noscript>请启用 JavaScript 以打开园区云档案。</noscript>
+<p id="cloud-notice" role="status" aria-live="polite">正在连接云档案…</p>
+<section class="panel login" id="cloud-auth" aria-labelledby="login-title" hidden>
+<h2 id="login-title">登录园区账号</h2><p>登录后自动保存评分、共用证据和整改记录。在其他电脑登录同一账号，即可继续填报。</p>
+<form id="cloud-auth-form">
+<label for="cloud-username">用户名</label><input id="cloud-username" name="username" autocomplete="username" minlength="3" maxlength="64" required>
+<label for="cloud-password">密码</label><input id="cloud-password" name="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required>
+<p class="note">注册时使用 3–64 个字符的用户名和至少 12 个字符的密码。请保存好登录信息。<a href="/privacy/#park-cloud" target="_blank" rel="noopener">园区云档案数据说明</a></p>
+<div class="actions"><button type="submit" class="button primary" id="cloud-login">登录</button><button type="submit" class="button" id="cloud-register">注册账号</button></div>
+</form></section>
+<div id="cloud-dashboard" hidden>
+<div class="panels"><section class="panel" aria-labelledby="list-title"><div class="panel-head"><h2 id="list-title">我的园区档案</h2><p>选择园区和期间，打开上次保存的记录。</p></div>
+<div id="cloud-list"></div><button type="button" id="cloud-refresh" class="button quiet">刷新列表</button></section>
+<section class="panel" aria-labelledby="create-title"><div class="panel-head"><h2 id="create-title">建立档案</h2><p>每个园区的每个评估期间独立保存。</p></div>
+<form id="cloud-create-form"><label for="cloud-park">园区名称</label><input id="cloud-park" maxlength="120" required placeholder="填写园区全称">
+<label for="cloud-period">评估期间</label><input id="cloud-period" maxlength="120" required placeholder="例如 2026 年第四季度">
+<button class="button primary" type="submit" id="cloud-create">建立并开始填报</button></form><p class="note">单份档案上限 8 MiB，每个账号最多 200 份、合计 128 MiB。</p></section></div>
+<section id="cloud-adopt" hidden></section></div>
+<div id="cloud-lock-panel" hidden><p>档案已锁定，本页修改仍保留。验证当前会话后可继续填写。</p><button type="button" class="button" id="cloud-unlock">重新连接并验证</button></div>
+<section id="cloud-working" hidden>
+<div class="workspace-head"><div><button type="button" class="back" id="cloud-back">← 我的档案</button><h2 id="cloud-active"></h2></div>
+<div><p id="cloud-status" data-state="idle" role="status" aria-live="polite"></p></div></div>
+<div class="recovery actions" id="cloud-recovery" hidden><button id="cloud-retry" type="button" class="button">重试保存</button><button type="button" class="button" id="cloud-copy">下载本页备份</button><button id="cloud-latest" type="button" class="button">放弃本页修改并打开云端版本</button></div>
+<form id="cloud-reauth" class="reauth" hidden><label for="cloud-reauth-password">输入当前账号的密码，恢复自动保存</label>
+<div class="actions"><input id="cloud-reauth-password" type="password" autocomplete="current-password" required minlength="12" maxlength="128"><button type="submit" class="button primary" id="cloud-reauth-submit">重新验证并保存</button></div></form>
+<nav class="modules" aria-label="评估工作台">
+<button id="cloud-standard" type="button" data-module="standard">团标自评</button>
+<button id="cloud-upgrade" type="button" data-module="upgrade">数字化场景</button>
+<button id="cloud-eco" type="button" data-module="eco">生态专项</button></nav>
+<div id="cloud-frame-host"></div>
+</section>
+</main></body></html>

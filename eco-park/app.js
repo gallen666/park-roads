@@ -1,5 +1,8 @@
 (() => {
   'use strict';
+  const cloud=window.location?.search && new URLSearchParams(window.location.search).get('cloud')==='1';
+  const stores=cloud?window.ParkCloudEditing:window;
+  if(!stores)return;
   const E = window.EcoEngine, criteria = window.EcoCriteria, library = window.ParkEvidenceLibrary;
   const $ = id => document.getElementById(id);
   if (!E || !Array.isArray(criteria) || !library) {
@@ -52,7 +55,7 @@
   }
   function keyFor(park,period) { return draftPrefix + JSON.stringify([park,period]); }
   function currentKey() { return project ? keyFor(project.park,project.period) : ''; }
-  function getStorage(key) { return window.localStorage.getItem(key); }
+  function getStorage(key) { return stores.localStorage.getItem(key); }
   function checkedDraft(raw,key) {
     const data = JSON.parse(raw);
     if (!data || typeof data.park!=='string' || typeof data.period!=='string' ||
@@ -74,8 +77,8 @@
     picker.replaceChildren(option('','选择园区与期间'));
     const keys=[];
     try {
-      for (let i=0; i<localStorage.length; i++) {
-        const key = localStorage.key(i);
+      for (let i=0; i<stores.localStorage.length; i++) {
+        const key = stores.localStorage.key(i);
         if (key?.startsWith(draftPrefix)) keys.push(key);
       }
     } catch { /* A session-only project can still export its work. */ }
@@ -89,12 +92,12 @@
     $('choose-draft').hidden=picker.options.length<2;
   }
   function storageStatus() {
-    $('storage-state').textContent=unsaved ? '本次修改暂存在此页，离开前请导出报告。' : '草稿随填随存于当前浏览器。';
+    $('storage-state').textContent=unsaved ? '本次修改暂存在此页，离开前请导出报告。' : (cloud?'修改将自动保存到云端。':'草稿随填随存于当前浏览器。');
   }
   function rememberActive(key,forNewTabs) {
-    try { sessionStorage.setItem(activeKey,key); } catch { /* The current page remains usable. */ }
+    try { stores.sessionStorage.setItem(activeKey,key); } catch { /* The current page remains usable. */ }
     if (forNewTabs) {
-      try { localStorage.setItem(activeKey,key); } catch { /* A new tab can choose the draft explicitly. */ }
+      try { stores.localStorage.setItem(activeKey,key); } catch { /* A new tab can choose the draft explicitly. */ }
     }
   }
   function openDraft(key,raw,selected=false) {
@@ -130,7 +133,7 @@
     try { change(updated); }
     catch (err) { message(err.message); return false; }
     const serialized=JSON.stringify(updated);
-    try { localStorage.setItem(key,serialized); project=updated; lastSaved=serialized; unsaved=false; }
+    try { stores.localStorage.setItem(key,serialized); project=updated; lastSaved=serialized; unsaved=false; }
     catch {
       if(requireSaved) {
         message('复评记录未保存。请检查本地存储后再试，填写内容已保留在当前标签。');
@@ -154,6 +157,7 @@
     event.preventDefault();
     const park=$('park-name').value.trim(), period=$('park-period').value.trim(), scope=$('park-scope').value.trim();
     if (!park || !period || !scope) { message('请填写园区名称、评估期间和范围。'); return; }
+    if(cloud && (park!==stores.scope.park || period!==stores.scope.period))return;
     const key=keyFor(park,period);
     if (project && key===currentKey()) {
       if (!commit(p=>{p.scope=scope;})) return;
@@ -435,7 +439,7 @@
     const draftStatus=elem('p',{class:'fine','aria-live':'polite'});
     if(!pendingReviews.has(draftKey)) {
       try {
-        const saved=JSON.parse(sessionStorage.getItem(draftKey));
+        const saved=JSON.parse(stores.sessionStorage.getItem(draftKey));
         if(saved && typeof saved==='object' && !Array.isArray(saved)) pendingReviews.set(draftKey,saved);
       } catch { /* Other reviews and submitted records can still be opened. */ }
     }
@@ -446,7 +450,7 @@
       draft[field]=value;
       pendingReviews.set(draftKey,draft);
       try {
-        sessionStorage.setItem(draftKey,JSON.stringify(draft));
+        stores.sessionStorage.setItem(draftKey,JSON.stringify(draft));
         draftStatus.textContent='复评草稿待保存。保存后计入正式报告。';
       } catch {
         draftStatus.textContent='复评草稿暂存在当前页面，刷新前请保存复评记录。';
@@ -486,7 +490,7 @@
       if(evidenceIds.some(id=>!records.some(r=>r.id===id))){message('所选证据已无法读取，请重新选择。');choices();return;}
       if(commit(p=>E.reviewTask(p.tasks.find(t=>t.id===task.id),{date:date.value,reviewer:reviewer.value,actual:actual.value,status:status.value,evidenceIds}),{requireSaved:true})){
         pendingReviews.delete(draftKey);
-        try {sessionStorage.removeItem(draftKey);} catch { /* Session storage may be unavailable. */ }
+        try {stores.sessionStorage.removeItem(draftKey);} catch { /* Session storage may be unavailable. */ }
         renderTasks(task.id);message('复评记录已保存。');
       }
     });
@@ -517,16 +521,16 @@
   for (const link of document.querySelectorAll('[data-scope-link]')) {
     link.addEventListener('click',()=>{
       try {
-        sessionStorage.removeItem(transferKey);
-        if (project) sessionStorage.setItem(transferKey,JSON.stringify({park:project.park,period:project.period}));
+        stores.sessionStorage.removeItem(transferKey);
+        if (project) stores.sessionStorage.setItem(transferKey,JSON.stringify({park:project.park,period:project.period}));
       } catch { /* Visitors can still choose a park on the destination page. */ }
     });
   }
   function activate() {
     let key=null,transfer=null;
     try {
-      const text=sessionStorage.getItem(transferKey);
-      if(text) {sessionStorage.removeItem(transferKey);transfer=JSON.parse(text);}
+      const text=stores.sessionStorage.getItem(transferKey);
+      if(text) {stores.sessionStorage.removeItem(transferKey);transfer=JSON.parse(text);}
     }catch { /* Optional context from the standard page. */ }
     if(transfer && typeof transfer.park==='string' && typeof transfer.period==='string' &&
         transfer.park.trim() && transfer.period.trim()){
@@ -534,7 +538,7 @@
       key=keyFor(park,period);
       $('park-name').value=park;$('park-period').value=period;
     } else {
-      try {key=sessionStorage.getItem(activeKey);} catch { /* Local storage can supply the initial choice. */ }
+      try {key=stores.sessionStorage.getItem(activeKey);} catch { /* Local storage can supply the initial choice. */ }
       if(!key) try {key=getStorage(activeKey);} catch { /* Both storage areas are optional. */ }
     }
     if(key?.startsWith(draftPrefix)){
@@ -551,6 +555,7 @@
     refreshPage();
   }
   window.addEventListener('storage',event=>{
+    if(cloud)return;
     if(event.key?.startsWith(draftPrefix)) refreshDrafts();
     if(project && event.key===currentKey() && event.newValue!==lastSaved) {
       if(unsaved) {message('其他窗口更新了此评估。请先导出本页记录。');return;}

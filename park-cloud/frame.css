@@ -1,0 +1,8 @@
+.cloud-frame body>header,.cloud-frame body>footer,.cloud-frame body>.switcher,.cloud-frame #main>.standard-source,
+.cloud-frame .hero,.cloud-frame .intro,.cloud-frame #project #up-scope-form,.cloud-frame #choose-draft,
+.cloud-frame a[href="/park-backup/"],.cloud-frame a[href="/park-cloud/"],.cloud-frame #assessment-open,
+.cloud-frame .ast-toolbar .button:first-child {display:none!important}
+.cloud-frame #project {margin-top:14px}
+.cloud-frame main {padding-top:10px}
+.cloud-frame #main .page-heading {margin-top:6px}
+.cloud-frame #up-save,.cloud-frame .ast-storage,.cloud-frame #storage-state {display:none}

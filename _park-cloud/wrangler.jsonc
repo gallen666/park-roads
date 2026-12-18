@@ -1,0 +1,21 @@
+{
+  "name": "openflowone-park-cloud",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-04-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "openflowone-park-archives",
+      "database_id": "a368da05-ff75-445a-8eb8-0b562c347347",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "park-api.openflowone.hk",
+      "custom_domain": true
+    }
+  ]
+}
