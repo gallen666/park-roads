@@ -15,7 +15,7 @@ def main():
     subprocess.run(["node", "--test", *tests], cwd=ROOT, check=True)
 
     # Node syntax-checks one script per invocation.
-    for script in ("openflow-core.js", "book-core.js", "book-workbench.js", "portal-brief.js",
+    for script in ("site-contact.js", "openflow-core.js", "book-core.js", "book-workbench.js", "portal-brief.js",
                    "workspace-bus.js", "sandbox-studio.js", "calibration-lab/calibration-engine.js",
                    "calibration-lab/calibration-lab.js"):
         subprocess.run(["node", "--check", script], cwd=ROOT, check=True)

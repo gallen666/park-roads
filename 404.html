@@ -22,11 +22,13 @@
 <main>
   <a class="brand" href="/">OpenFlowOne</a>
   <h1 id="title">页面未找到</h1>
-  <p id="notice">查找资料或索取原件，请联系 <a href="mailto:jitao.dai@163.com">jitao.dai@163.com</a>。</p>
-  <nav><a class="action" id="request" href="mailto:jitao.dai@163.com?subject=资料索取">致信索取</a><a href="/material-history/">PDTMM 资料中心</a><a href="/">返回首页</a></nav>
+  <p id="notice">查找资料或索取原件，请联系 <a href="mailto:contact@openflowone.hk">contact@openflowone.hk</a>。</p>
+  <nav><a class="action" id="request" href="mailto:contact@openflowone.hk?subject=资料索取">致信索取</a><a href="/material-history/">PDTMM 资料中心</a><a href="/">返回首页</a></nav>
 </main>
+<script src="/site-contact.js"></script>
 <script>
 (() => {
+  const recipient = OpenFlowSiteContact.publicEmail;
   const materials = new Map([
     ['/PDTMM_1.0_标准白皮书.docx', 'PDTMM 1.0 标准白皮书'],
     ['/PDTMM_Index_1.0_产品白皮书.docx', 'PDTMM Index 产品白皮书'],
@@ -60,7 +62,7 @@
     const request = document.getElementById('request');
     const subject = encodeURIComponent('资料索取｜' + title);
     const body = encodeURIComponent('您好！我想索取《' + title + '》。请告知取得这份资料的方式，谢谢。');
-    request.href = 'mailto:jitao.dai@163.com?subject=' + subject + '&body=' + body;
+    request.href = 'mailto:' + recipient + '?subject=' + subject + '&body=' + body;
     return;
   }
   // Retain the existing homepage navigation for unrelated legacy routes.

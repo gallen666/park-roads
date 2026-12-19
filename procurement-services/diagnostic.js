@@ -1,7 +1,10 @@
 (() => {
   'use strict';
 
-  const recipient = 'jitao.dai@163.com';
+  const siteContact = (typeof module !== 'undefined' && module.exports)
+    ? require('../site-contact.js')
+    : window.OpenFlowSiteContact;
+  const recipient = siteContact.publicEmail;
   const financeLabels = {
     qty: '预计供货数量', sale: '预计销售单价', buy: '预计进货单价',
     expenses: '其他项目成本合计', margin: '目标利润率'
@@ -118,7 +121,7 @@
       <button type="button" class="diagnostic-secondary" data-action="draft">预览服务申请邮件</button>
       <div class="diagnostic-draft" hidden>
         <h4 tabindex="-1">给 OpenFlowOne 的邮件草稿</h4>
-        <p>收件人　jitao.dai@163.com。草稿带入产品、市场和采购线索，成本及利润数字留在本页。</p>
+        <p>收件人　${recipient}。草稿带入产品、市场和采购线索，成本及利润数字留在本页。</p>
         <textarea readonly aria-label="申请邮件主题和正文" rows="9"></textarea>
         <div class="diagnostic-actions"><a class="diagnostic-primary" data-action="mail">打开邮件应用</a><button class="diagnostic-quiet" type="button" data-action="copy">复制草稿</button></div>
         <p class="diagnostic-copy-status" role="status"></p>
