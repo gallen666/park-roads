@@ -2,7 +2,9 @@
   'use strict';
   const host = document.getElementById('trade-intake');
   if (!host) return;
-  const endpoint = 'https://openflowone-global-trade.daiyile396.workers.dev/v1/requests';
+  const origin = window.TradeServiceConfig?.origin;
+  if (!origin) return;
+  const endpoint = origin + '/v1/requests';
   host.innerHTML = `<section class="trade-intake-card" hidden aria-labelledby="intake-title"><h3 id="intake-title">交给 OpenFlowOne 跟进</h3>
   <p>核对下方资料后提交。提交成功会取得受理编号，服务团队可按所留邮箱回复。询价、报价、下单或递标另行确认。</p>
   <form class="trade-intake-form"><div class="trade-intake-contact">
