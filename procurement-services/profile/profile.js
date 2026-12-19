@@ -1,6 +1,8 @@
 (() => {
   'use strict';
-  const endpoint = 'https://openflowone-global-trade.daiyile396.workers.dev/v1/profiles';
+  const origin = window.TradeServiceConfig?.origin;
+  if (!origin) return;
+  const endpoint = origin + '/v1/profiles';
   const form = document.querySelector('#profile-form');
   const receipt = document.querySelector('#profile-receipt');
   const status = document.querySelector('#profile-status');
