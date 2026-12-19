@@ -33,7 +33,8 @@ test('历史商业设计页退出搜索索引并显示醒目边界', () => {
 test('联系页生成可追踪邮件且不在网站保存输入', () => {
   const contact = read('contact/index.html');
   assert.ok(contact.includes('<form'));
-  assert.ok(contact.includes('jitao.dai@163.com'));
+  assert.ok(contact.includes('OpenFlowSiteContact.publicEmail'));
+  assert.ok(contact.includes('contact@openflowone.hk'));
   assert.ok(contact.includes('OF1-${type.toUpperCase()}-${date}-${code}'));
   assert.ok(contact.includes('navigator.clipboard.writeText'));
   assert.ok(contact.includes('window.location.href = mailto'));

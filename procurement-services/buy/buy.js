@@ -1,6 +1,9 @@
 (() => {
   'use strict';
-  const recipient = 'jitao.dai@163.com';
+  const siteContact = (typeof module !== 'undefined' && module.exports)
+    ? require('../../site-contact.js')
+    : window.OpenFlowSiteContact;
+  const recipient = siteContact.publicEmail;
   const trim = val => String(val ?? '').trim();
   const currency = val => trim(val).toUpperCase();
   const currencyOK = code => /^[A-Z]{3}$/.test(code);

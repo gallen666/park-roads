@@ -312,6 +312,7 @@ footer {border-top:1px solid var(--line);background:#090f18}
 <section class="panel detail-card archive"><h2>评估报告与留存材料</h2><div class="archive-grid"><div><h3>报告的六项内容</h3><p>DTSI 综合指数、七方一级指数、35 项三级指标得分、成熟度、Gap 与处置建议。自评工作台导出的完整报告会一并列出所填证据出处。</p></div><div><h3>归档时保留什么</h3><p>标准建议原始数据与评估记录留存不少于 3 年。可将同一评估期的原始凭证、评分细则、签核记录、两份报告和整改回执统一归档。本页只在当前浏览器计算，原件由园区保管。</p></div></div></section></section>
 <noscript>请启用浏览器 JavaScript 使用条款导读、指标查询和自评工具。</noscript></main>
 <footer><div class="shell foot"><span>OpenFlowOne · 园区标准</span><a href="https://openflowone.hk/rights/" data-site-path="/rights/">内容使用与权利说明</a></div></footer>
+<script src="/site-contact.js"></script>
 <script src="../openflow-core.js"></script>
 <script src="./indicators.js"></script>
 <script src="./drafts.js"></script>
@@ -1083,7 +1084,7 @@ footer {border-top:1px solid var(--line);background:#090f18}
       const title = '园区数字化转型自评虚构样例报告';
       const subject = encodeURIComponent('资料索取｜' + title);
       const body = encodeURIComponent('您好，我想索取《' + title + '》。谢谢！');
-      const request = el('a', {class:'button primary', href:'mailto:jitao.dai@163.com?subject=' + subject + '&body=' + body}, '致信索取样例报告');
+      const request = el('a', {class:'button primary', href:'mailto:' + OpenFlowSiteContact.publicEmail + '?subject=' + subject + '&body=' + body}, '致信索取样例报告');
       result.append(request);
     } else {
       exportButton = button('导出填报草稿', download, true);

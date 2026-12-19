@@ -111,9 +111,9 @@
 
         <section class="result" id="result" aria-labelledby="result-title">
           <h3 id="result-title">申请内容已经生成</h3>
-          <p>申请编号：<span class="reference" id="reference"></span>。如果邮件应用没有自动打开，请复制以下内容并发送至 <a href="mailto:jitao.dai@163.com">jitao.dai@163.com</a>。</p>
+          <p>申请编号：<span class="reference" id="reference"></span>。如果邮件应用没有自动打开，请复制以下内容并发送至 <a href="mailto:contact@openflowone.hk">contact@openflowone.hk</a>。</p>
           <textarea id="mail-preview" readonly aria-label="已生成的申请邮件内容"></textarea>
-          <div class="button-row"><button class="button" type="button" id="copy-request">复制申请内容</button><a class="button" id="open-mail" href="mailto:jitao.dai@163.com">再次打开邮件应用</a></div>
+          <div class="button-row"><button class="button" type="button" id="copy-request">复制申请内容</button><a class="button" id="open-mail" href="mailto:contact@openflowone.hk">再次打开邮件应用</a></div>
           <p class="notice" id="copy-status" role="status" aria-live="polite"></p>
         </section>
       </form>
@@ -126,7 +126,7 @@
         <div class="card">
           <h3>直接联系</h3>
           <p>如果浏览器无法打开邮件应用，可以直接发送邮件。请在主题中注明“OpenFlowOne 方案评审”或“采购材料”。</p>
-          <a class="email" href="mailto:jitao.dai@163.com">jitao.dai@163.com</a>
+          <a class="email" href="mailto:contact@openflowone.hk">contact@openflowone.hk</a>
           <p>运营主体：太能控股有限公司</p>
         </div>
       </aside>
@@ -135,9 +135,10 @@
 
   <footer><div class="shell"><span>OpenFlowOne · 联系与预约</span><span><a href="/privacy/">隐私说明</a> · <a href="/government-parks/">政府与园区</a> · <a href="/">主站</a></span></div></footer>
 
+  <script src="/site-contact.js"></script>
   <script>
     (() => {
-      const recipient = 'jitao.dai@163.com';
+      const recipient = OpenFlowSiteContact.publicEmail;
       const form = document.getElementById('request-form');
       const intent = document.getElementById('intent');
       const reviewFields = document.getElementById('review-fields');

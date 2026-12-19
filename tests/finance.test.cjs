@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const path = require('node:path');
+const { publicEmail } = require('../site-contact.js');
 const read = file => readFileSync(path.join(__dirname, '..', file), 'utf8');
 
 test('finance workspace is visible in the homepage navigation and hero', () => {
@@ -30,7 +31,7 @@ test('each finance sample has a material-specific email request', () => {
   for (const material of ['凭证明细示例（CSV）', '科目发生额示例（CSV）']) {
     const link = links.find(item => item.searchParams.get('subject') === '资料索取｜' + material);
     assert.ok(link, material);
-    assert.equal(link.pathname, 'jitao.dai@163.com');
+    assert.equal(link.pathname, publicEmail);
     assert.ok(link.searchParams.get('body').includes(material));
   }
   assert.doesNotMatch(page, /href="[^"]*\.csv"|<a\b[^>]*\bdownload\b/i);

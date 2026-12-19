@@ -181,7 +181,7 @@
   $('email').addEventListener('click',()=>{
     if(!current||!$('draft').value.trim())return;
     const subject='全球销售服务需求｜'+current.product;
-    window.location.href='mailto:jitao.dai@163.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent($('draft').value);
+    window.location.href='mailto:'+window.OpenFlowSiteContact.publicEmail+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent($('draft').value);
   });
   $('copy').addEventListener('click',async()=>{
     const t=$('draft');

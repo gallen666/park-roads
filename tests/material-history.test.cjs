@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const site = path.resolve(__dirname, '..');
+const { publicEmail } = require('../site-contact.js');
 const read = name => fs.readFileSync(path.join(site, name), 'utf8');
 const catalog = read('material-history/index.html');
 
@@ -18,7 +19,7 @@ test('从首页进入 PDTMM 资料中心可找到专题、配套文档和证书�
   for (const [, href, title] of requests) {
     const email = new URL(href.replaceAll('&amp;', '&'));
     assert.equal(email.protocol, 'mailto:');
-    assert.equal(email.pathname, 'jitao.dai@163.com');
+    assert.equal(email.pathname, publicEmail);
     assert.equal(email.searchParams.get('subject'), '资料索取｜' + title);
     assert.ok(email.searchParams.get('body').includes(title));
   }
@@ -46,7 +47,7 @@ test('原网址保留十章体系和五天课程，并提供培训材料索取�
   assert.deepEqual(links.map(link => {
     const draft = new URL(link[1].replaceAll('&amp;', '&'));
     assert.equal(draft.protocol, 'mailto:');
-    assert.equal(draft.pathname, 'jitao.dai@163.com');
+    assert.equal(draft.pathname, publicEmail);
     return draft.searchParams.get('subject');
   }), ['PDTMM 认证师培训课程大纲', 'PDTMM 认证师培训手册', 'CPA-PDTMM 评估师证书样张', 'PDTMM 1.0 标准介绍'].map(name => '资料索取｜' + name));
   assert.doesNotMatch(panel, /报名咨询|openflowone\.com|招生限|早鸟/);
